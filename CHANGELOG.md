@@ -11,7 +11,7 @@ Notable project changes, grouped by date and topic. Writing rules are maintained
 
 ## 2026-11-28 — Clarify the Product Documentation Baseline
 
-**Status:** Working tree — not committed.
+**Status:** Committed — dc2b8bc1.
 
 **Scope:** Correct stale project overview statements before the product showcase is developed.
 
