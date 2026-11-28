@@ -1,0 +1,20 @@
+# Thành viên và đóng góp — Mâm Xanh
+
+Dự án **Mâm Xanh** được thực hiện bởi nhóm 5 thành viên trong môn học **SWP391** tại FPT University.
+
+> **Cơ sở xác minh:** Vai trò và phạm vi đóng góp dưới đây kết hợp giữa **xác nhận trực tiếp từ chủ dự án** và **bằng chứng Issue/Pull Request đã merge** trên repository.
+
+## Bảng đóng góp thành viên
+
+| Thành viên | Tài khoản GitHub | Vai trò chính | Đóng góp nổi bật đã xác minh |
+|---|---|---|---|
+| **Ngo Gia Long** | [@NgaiLong49423](https://github.com/NgaiLong49423) | Project Manager (PM), Business Analyst (BA) & AI Agent Developer | Khởi tạo & thiết lập kiến trúc dự án, phân rã yêu cầu/giao task, lựa chọn công nghệ, nghiên cứu sản phẩm tham khảo; trực tiếp phát triển tính năng **AI Agent**, hỗ trợ code cả Backend/Frontend và review PR (ví dụ: [#214](https://github.com/NgaiLong49423/vegetarian-support-system/issues/214), [PR #245](https://github.com/NgaiLong49423/vegetarian-support-system/pull/245)). |
+| **Dương Thị Ngọc Thơm** | [@ngocthom2212](https://github.com/ngocthom2212) | Fullstack Developer (BE/FE), PR Reviewer & QA Coordinator | Tham gia phát triển cả Backend và Frontend; chịu trách nhiệm chính trong kiểm tra PR, nghiệm thu hoàn thành task/Issue của các thành viên, đôn đốc sửa lỗi và kiểm soát tiến độ chung của nhóm (ví dụ: [#197](https://github.com/NgaiLong49423/vegetarian-support-system/issues/197), [PR #243](https://github.com/NgaiLong49423/vegetarian-support-system/pull/243)). |
+| **Truong Van Khai** | [@onlyKaizz](https://github.com/onlyKaizz) | Backend Developer | Xây dựng nền tảng **Database/Physical ERD & Flyway baseline** ([#63](https://github.com/NgaiLong49423/vegetarian-support-system/issues/63), [PR #66](https://github.com/NgaiLong49423/vegetarian-support-system/pull/66)); triển khai thanh toán **payOS VietQR, webhook & đối soát đơn** ([PR #84](https://github.com/NgaiLong49423/vegetarian-support-system/pull/84), [PR #149](https://github.com/NgaiLong49423/vegetarian-support-system/pull/149), [PR #244](https://github.com/NgaiLong49423/vegetarian-support-system/pull/244)); tích hợp **Azure Blob Storage** cho ảnh công thức ([PR #96](https://github.com/NgaiLong49423/vegetarian-support-system/pull/96), [PR #162](https://github.com/NgaiLong49423/vegetarian-support-system/pull/162)); phát triển **Meal Plan & Shopping List** tổng hợp nguyên liệu ([PR #126](https://github.com/NgaiLong49423/vegetarian-support-system/pull/126), [PR #150](https://github.com/NgaiLong49423/vegetarian-support-system/pull/150)); cùng **AI rate limiting, phân quyền gói & telemetry** ([PR #194](https://github.com/NgaiLong49423/vegetarian-support-system/pull/194), [PR #205](https://github.com/NgaiLong49423/vegetarian-support-system/pull/205), [PR #207](https://github.com/NgaiLong49423/vegetarian-support-system/pull/207)). |
+| **Nguyen Hai Duong** | [@TonyDuongg](https://github.com/TonyDuongg) | Backend Developer | Phát triển các module Backend và trực tiếp phụ trách tích hợp **Google Identity Services (Google OAuth)** cùng dịch vụ **gửi email giao dịch (Brevo SMTP)** của hệ thống (ví dụ: [#70](https://github.com/NgaiLong49423/vegetarian-support-system/issues/70), [PR #241](https://github.com/NgaiLong49423/vegetarian-support-system/pull/241)). |
+| **Nguyễn Hà Cao Kỳ** | [@Gao2511](https://github.com/Gao2511) | UI/UX Designer & Frontend Developer | Thiết kế giao diện UI/UX tổng thể định hình bản sắc trực quan của ứng dụng và đảm nhiệm phần lớn phần cài đặt giao diện Frontend (phối hợp cùng các thành viên trong nhóm ở phần tích hợp API) (ví dụ: [#64](https://github.com/NgaiLong49423/vegetarian-support-system/issues/64), [PR #235](https://github.com/NgaiLong49423/vegetarian-support-system/pull/235)). |
+
+## Quy ước phối hợp
+
+- Quy trình làm việc nhóm, phân công Issue theo Story Points và trách nhiệm owner (bao gồm cả FE/BE và kiểm thử) được quy định tại [CONTRIBUTING.md](../../CONTRIBUTING.md) và [ADR-002](../decisions/002-five-member-team-operating-agreement.md).
+- Bảng theo dõi công việc tập trung nằm trên [GitHub Project #15](https://github.com/users/NgaiLong49423/projects/15).
