@@ -4,7 +4,7 @@ Notable project changes, grouped by date and topic. Writing rules are maintained
 
 ## 2026-11-28 — Classify Document Metadata by Purpose
 
-**Status:** Working tree — not committed.
+**Status:** Committed — 524bf179.
 
 **Scope:** Apply category-based metadata governance while preserving document history and functional schemas.
 
