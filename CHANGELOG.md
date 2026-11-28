@@ -2,6 +2,26 @@
 
 Notable project changes, grouped by date and topic. Writing rules are maintained in [CONTRIBUTING.md](CONTRIBUTING.md#changelog-format). Documentation decisions below describe scope, not implemented or deployed features.
 
+## 2026-11-29 — Complete Vietnamese Product Showcase and README
+
+**Status:** Pending PR — Refs #246, #249, #250, #251, #253, #254, #255.
+
+**Scope:** Present the Mâm Xanh Vietnamese product showcase, verified architecture and technical highlights, confirmed team contributions, and live-stack screenshots while keeping Category A documents free of administrative metadata headers.
+
+### Added
+
+- Add `docs/showcase/` reader-facing documentation (`PRODUCT-OVERVIEW.md`, `SYSTEM-ARCHITECTURE.md`, `ENGINEERING-CHALLENGES.md`, `TEAM-CONTRIBUTIONS.md`, `DEVELOPMENT-HISTORY.md`, `DEMO-GALLERY.md`).
+- Add `docs/showcase/architecture/system-overview.drawio` (and PNG export) and seven verified desktop screenshots (`home.png`, `explore.png`, `member-home.png`, `meal-planner.png`, `nutrition.png`, `shopping-empty.png`, `login.png`).
+
+### Changed
+
+- Redesign root `README.md` as a minimalist Vietnamese product showcase grounded in verified source, test, CI, and isolated Docker Compose evidence.
+- Register `docs/showcase/` and its six Category A documents in `docs/README.md`.
+
+### Fixed
+
+None.
+
 ## 2026-11-28 — Classify Document Metadata by Purpose
 
 **Status:** Committed — 524bf179.

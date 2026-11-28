@@ -59,6 +59,7 @@ Một file có thể chứa nhiều loại thông tin: phân loại theo vai tr�
 | docs/diagrams/UseCase/ | Maintained use-case diagram source and exports | Name by module; do not invent a second requirement source |
 | docs/diagrams/ERD/ | Data-model diagram source and exports | Sync with approved model/migrations |
 | docs/diagrams/C4 Container Diagram/ | Maintained C4 container diagram source and exports | Sync with runtime architecture and container boundaries |
+| docs/showcase/ | Reader-facing product showcase documents, architecture overview and screenshots (Category A) | Keep aligned with verified baseline evidence; no administrative metadata headers |
 | docs/research/ | Reusable, source-backed findings | Record research date and applicability; research does not approve a requirement |
 | .github/ISSUE_TEMPLATE/ | Issue form configuration | Intake forms; not copies of live Issues |
 | .github/ | GitHub configuration and PR template | labels.yml, pull_request_template.md; workflows only when authorized |
@@ -105,6 +106,12 @@ Only entries below are maintained documentation. Read entries by task, not as a 
 | diagrams/ERD/README.md | ERD workspace guide and current data-model scope; see the guide for artifact-specific status | Creating/updating the data model |
 | diagrams/ERD/data-dictionary.md | Data Dictionary & Traceability Matrix for the 22-table model, including column definitions, FR/BR/UC/AC traceability and database constraints | Designing or implementing the database, columns, FKs, constraints and indexes |
 | diagrams/C4 Container Diagram/README.md | C4 container diagram conventions and current diagram review findings; Under Review | Creating/updating container architecture |
+| showcase/PRODUCT-OVERVIEW.md | Reader-facing product overview (Category A) | Reviewing product value and role capabilities |
+| showcase/SYSTEM-ARCHITECTURE.md | Reader-facing system architecture summary (Category A) | Reviewing runtime boundaries and AI Agent structure |
+| showcase/ENGINEERING-CHALLENGES.md | Reader-facing technical challenges and known limits (Category A) | Reviewing technical depth and CI/test evidence |
+| showcase/TEAM-CONTRIBUTIONS.md | Team members and verified contribution links (Category A) | Reviewing team attribution |
+| showcase/DEVELOPMENT-HISTORY.md | Git-verified development milestones (Category A) | Reviewing project timeline |
+| showcase/DEMO-GALLERY.md | Verified frontend screenshot gallery (Category A) | Reviewing visual demo evidence |
 | ../app/mamxanh-frontend/README.md | Frontend setup/state, Playwright commands and contribution guidance | Frontend work |
 | ../app/mamxanh-backend/README.md | Backend setup/state and contribution guidance | Backend work |
 | ../database/README.md | SQL/Flyway ownership and database state | Database work |
