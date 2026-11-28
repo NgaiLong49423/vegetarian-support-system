@@ -1,6 +1,6 @@
 > **Document:** Changelog
 > **File:** `CHANGELOG.md`
-> **Version:** v2.167.0
+> **Version:** v2.168.0
 > **Created:** 2026-06-14
 > **Last Updated:** 2026-11-28<br>
 > **Status:** Active
@@ -8,6 +8,25 @@
 # Changelog
 
 Notable project changes, grouped by date and topic. Writing rules are maintained in [CONTRIBUTING.md](CONTRIBUTING.md#changelog-format). Documentation decisions below describe scope, not implemented or deployed features.
+
+## 2026-11-28 — Clarify the Product Documentation Baseline
+
+**Status:** Working tree — not committed.
+
+**Scope:** Correct stale project overview statements before the product showcase is developed.
+
+### Added
+
+None.
+
+### Changed
+
+- Describe the current authentication implementation and point to authoritative subscription requirements without asserting unverified runtime prices.
+- Clarify that the manual schema snapshot must be checked against the full Flyway migration history.
+
+### Fixed
+
+- Document the actual Frontend and Backend coverage gates and disclose the Backend branch threshold mismatch with repository policy.
 
 ## 2026-11-28 — Reference Demo Recipe Images in Azure Storage
 
