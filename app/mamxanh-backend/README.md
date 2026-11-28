@@ -1,10 +1,3 @@
-> **Document:** Backend Workspace Guide  
-> **File:** `app/mamxanh-backend/README.md`  
-> **Version:** v0.69.0
-> **Created:** 2026-06-14  
-> **Last Updated:** 2026-11-02
-> **Status:** Active  
-
 # Backend Workspace
 
 ## G4 — Session và phục hồi kết quả tối thiểu

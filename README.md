@@ -1,10 +1,3 @@
-> **Document:** Mâm Xanh — Vegetarian Support System Project Overview
-> **File:** `README.md`
-> **Version:** v0.17.0
-> **Created:** 2026-06-14
-> **Last Updated:** 2026-11-28
-> **Status:** Active
-
 # Mâm Xanh — Vegetarian Support System
 
 <p align="center">

@@ -1,10 +1,3 @@
-> **Document:** Contribution Guide  
-> **File:** `CONTRIBUTING.md`  
-> **Version:** v3.15.0
-> **Created:** 2026-06-14  
-> **Last Updated:** 2026-10-15
-> **Status:** Active  
-
 # Hướng Dẫn Đóng Góp
 
 This document is the source of truth for the repository contribution workflow. It applies to human contributors and AI agents. AGENTS.md contains additional agent-specific instructions; ADRs record related decisions and rationale.
@@ -546,7 +539,7 @@ GitHub Issues/Projects manage progress, owners, dates and blockers; linked PRs h
 
 ## Shared Editing Rules
 
-Preserve existing contributor changes and stay within the requested scope. Structural changes to architecture, new database tables or relationships, breaking API changes, or project-wide core dependencies require explicit authorization and decision records according to the [Engineering Autonomy Policy](#engineering-autonomy-policy). Local schema evolution, auxiliary dependencies, and non-breaking API additions needed by an assigned Issue are permitted under autonomous engineering conventions with appropriate tests, migrations, and contract documentation updates. Presentation diagrams under `docs/diagrams/` remain protected and read-only for agents unless explicitly authorized. Follow the [Documentation Language Policy](docs/README.md#documentation-language-policy). Update affected links and metadata, and record meaningful changes in the changelog. Verify against the actual repository and state any failed or unavailable checks.
+Preserve existing contributor changes and stay within the requested scope. Structural changes to architecture, new database tables or relationships, breaking API changes, or project-wide core dependencies require explicit authorization and decision records according to the [Engineering Autonomy Policy](#engineering-autonomy-policy). Local schema evolution, auxiliary dependencies, and non-breaking API additions needed by an assigned Issue are permitted under autonomous engineering conventions with appropriate tests, migrations, and contract documentation updates. Presentation diagrams under `docs/diagrams/` remain protected and read-only for agents unless explicitly authorized. Follow the [Documentation Language Policy](docs/README.md#documentation-language-policy). Update affected links and metadata according to the [Document Metadata Policy](docs/README.md#document-metadata-policy), and record meaningful changes in the changelog. Verify against the actual repository and state any failed or unavailable checks.
 
 ## Changelog Format
 
@@ -560,7 +553,7 @@ Each entry has:
 
 Several distinct topics may share a date. Update the same topic entry while the same work is in progress. When committed, update its status/reference in place instead of copying it into another entry. Keep committed work separate from later uncommitted changes.
 
-Use the evidenced change date (project timezone: Asia/Saigon), not the date on which old history is reformatted. If only a commit/checkpoint date is known, say so in the entry. Never invent dates, PR numbers, commit hashes or release status. Historical document versions may be retained to explain successive decisions; the metadata Version tracks the changelog document, not the application.
+Use the evidenced change date (project timezone: Asia/Saigon), not the date on which old history is reformatted. If only a commit/checkpoint date is known, say so in the entry. Never invent dates, PR numbers, commit hashes or release status. Historical document versions may be retained to explain successive decisions. CHANGELOG has no document-version header; application release versions must be supported by release evidence.
 
 Template (placeholders below are instructions, not real history):
 

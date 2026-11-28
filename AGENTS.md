@@ -1,8 +1,8 @@
 > **Document:** Agent Instructions
 > **File:** `AGENTS.md`
-> **Version:** v3.23.0
+> **Version:** v3.24.0
 > **Created:** 2026-06-29
-> **Last Updated:** 2026-10-15
+> **Last Updated:** 2026-11-28
 > **Status:** Active
 
 # Agent Entry Point
@@ -61,7 +61,7 @@ Skills live at `.agents/skills/<name>/SKILL.md`. For maintained local skills, th
 | Backend implementation/review/validation for Mâm Xanh | mamxanh-backend-development | Project-local Spring/Maven/JPA/Flyway/API guidance; preserves the modular monolith and does not replace `implement-fr-issue` |
 | Stateful PR review, delta re-review, rebuttal or main acceptance | pr-issue-review | Owns review evidence and finding lifecycle; delegates FE/BE mechanics and uses the review-pr-and-accept-issue workflow |
 | Write, review or restructure Markdown documentation | markdown-documentation | Owns shared documentation semantics, authority, traceability and source-of-truth rules; load only the references needed for the task |
-| Add/audit metadata or decide document versions | document-metadata-standardizer | Owns document metadata and versioning only; target maintained registered documents and preserve creation evidence |
+| Add/audit metadata or decide document versions | document-metadata-standardizer | Owns metadata/versioning after applying the A/B/C policy in docs/README.md; preserve Category B creation evidence and Category C functional metadata |
 | Cross-document consistency audit | repo-template-doc-sync-auditor | Use this project's maintained register and adopted contract; ignore skill packages and generated outputs by default |
 | Decompose requirements or maintain/synchronize GitHub Issues | srs-to-github-issues | Current SRS presence defines implementation scope; the skill owns stable-ID requirement-to-Issue mapping, synchronization and Issue execution-state actions |
 | Maintain changelog or prepare release notes | changelog-automatic | Read CONTRIBUTING.md#changelog-format first; use verified evidence and do not infer release/PR/commit facts |
@@ -113,7 +113,7 @@ When the user requests the stateful PR review lifecycle, `review-pr-and-accept-i
 
 Maintained project documentation follows the document lifecycle and registration rules in `docs/README.md`. Scratch and generated working artifacts belong under `.agents/outputs/`, using either the selected skill's declared structure or a task-specific subdirectory. These outputs are not maintained project documentation unless an authorized decision explicitly promotes and registers them. The tracked `.agents/outputs/bugs/` subtree is the approved exception for cross-task bug records and their metadata index; it remains agent output rather than product or requirement authority.
 
-Metadata audits use the maintained register. `SKILL.md` retains YAML frontmatter. Do not add project-document metadata to skill packages, scratch files or generated outputs. Do not scan `.agents/skills/**` or `.agents/outputs/**` to discover supposed project requirements unless the task explicitly targets those locations.
+Metadata audits use the maintained register and classify A/B/C using the Document Metadata Policy in `docs/README.md`. Category A does not require a metadata header or document version; Category B retains required governance fields; Category C retains functional schemas. If uncertain, do not remove metadata. `SKILL.md` retains YAML frontmatter. Do not add project-document metadata to skill packages, scratch files or generated outputs. Do not scan `.agents/skills/**` or `.agents/outputs/**` to discover supposed project requirements unless the task explicitly targets those locations.
 
 ### Diagram artifact protection
 

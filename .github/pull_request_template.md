@@ -1,10 +1,3 @@
-> **Document:** Pull Request Template  
-> **File:** `.github/pull_request_template.md`  
-> **Version:** v2.6.0
-> **Created:** 2026-06-14  
-> **Last Updated:** 2026-10-11
-> **Status:** Template  
-
 # Pull Request
 
 Bắt buộc dùng template này, giữ các mục và checklist; không tự thay bằng format mới. Mục không áp dụng xử lý theo chỉ dẫn bên dưới hoặc ghi `Không áp dụng` kèm lý do.

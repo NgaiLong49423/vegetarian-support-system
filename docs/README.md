@@ -1,8 +1,8 @@
 > **Document:** Repository Layout and Document Register  
 > **File:** `docs/README.md`  
-> **Version:** v4.4.0
+> **Version:** v4.5.0
 > **Created:** 2026-06-14  
-> **Last Updated:** 2026-11-03
+> **Last Updated:** 2026-11-28
 > **Status:** Active  
 
 # Repository Layout and Document Register
@@ -29,6 +29,18 @@ Các tên loại tài liệu như SRS, Architecture, Test Strategy hoặc API Do
 Tên công nghệ, identifier, code, command, path, lifecycle status, tên nguồn/tài liệu bên ngoài và đoạn trích dẫn có thể giữ nguyên ngôn ngữ gốc khi cần bảo toàn khả năng truy vết hoặc đối chiếu. Khi chỉnh sửa, phải giữ nguyên ý nghĩa, decision status và thuật ngữ đã được project xác lập.
 
 Phần này là Source of Truth cho ngôn ngữ tài liệu, `CHANGELOG.md` và Git commit message của repository. Các file governance khác chỉ được dẫn tới đây và nêu ngắn gọn quy tắc thực thi, không lặp lại toàn bộ policy.
+
+## Document Metadata Policy
+
+Phân loại theo mục đích và nguồn thẩm quyền trước khi kiểm tra hoặc chỉnh metadata; tên `README` một mình không quyết định category.
+
+- **Category A — Presentation and reader-facing:** README giới thiệu sản phẩm hoặc workspace, CHANGELOG, CONTRIBUTING, product overview, showcase, gallery, release notes, hướng dẫn sử dụng và PR template. Không thêm khối metadata quản lý tài liệu ở đầu, cuối hoặc dưới dạng bảng thay thế; không yêu cầu document version hoặc version bump. Dùng Git history, PR và register khi cần truy xuất. Nội dung release, license, ngày hoặc thông tin cần thiết cho người đọc vẫn giữ theo ý nghĩa của chúng.
+- **Category B — Governed and authoritative:** SRS, PRD, các định nghĩa FR/BR/NFR, kiến trúc, technology stack, test strategy, ADR, chính sách quản trị, register và tài liệu có yêu cầu vòng đời. Giữ metadata có giá trị quản trị. Bắt buộc `Version`, `Created`, `Last Updated`, `Status` để nhận diện vòng đời và lần sửa có kiểm soát. `Document` và `File` là tùy chọn vì tiêu đề và đường dẫn Git thường đã cung cấp thông tin; `Owner`, `Related Docs` và baseline cũng tùy chọn khi có căn cứ. Các trường tùy chọn đã tồn tại được giữ khi còn hữu ích, không xóa hàng loạt. Không bịa ngày hoặc phiên bản, bảo toàn baseline và lịch sử.
+- **Category C — Machine-readable and agent-specific:** YAML frontmatter của `SKILL.md`, cấu hình agent, OpenAPI, issue form YAML, bug metadata và dữ liệu phục vụ tự động hóa. Giữ nguyên cấu trúc và trường chức năng theo schema tương ứng; không áp dụng quy tắc xóa header của A.
+
+Một file có thể chứa nhiều loại thông tin: phân loại theo vai trò và bảo vệ dữ liệu chức năng. Tài liệu chưa đủ căn cứ được ghi nhận để quyết định, không xóa metadata. Các tài liệu `docs/diagrams/` vẫn chịu ranh giới bảo vệ theo AGENTS.md; các README hướng dẫn quy ước ở đó và index/use-case contract là tài liệu quản trị, không tự phân loại A theo tên file. Archive đã đóng băng được giữ nguyên như bằng chứng lịch sử. Không phân loại tài nguyên runtime/knowledge base là A chỉ vì có tên README.
+
+**Document version** thuộc vòng đời tài liệu Category B; **application version** là phiên bản phát hành sản phẩm, không suy ra từ metadata tài liệu. `Status`/`Scope` của từng changelog entry là nội dung lịch sử và phải được bảo toàn; không nhầm chúng với header Category A.
 
 ## Where a new file belongs
 
@@ -104,8 +116,8 @@ Paths above are relative to docs/. Skill procedures are registered separately in
 
 1. Check whether an existing registered document owns the information. Update that document instead of creating a duplicate.
 2. Choose an allowed folder. If none fits, propose the concrete location and purpose before adding a new maintained category; do not use root as a fallback.
-3. For a new durable document, add metadata and a register entry with purpose, authority and read trigger in the same change. Use a descriptive kebab-case filename; numbered prefixes are reserved for ordered ADRs.
-4. Update incoming relative links and the File metadata when moving a document. Preserve Created and increment its document version appropriately.
+3. For a new durable document, classify it under the Document Metadata Policy and add a register entry with purpose, authority and read trigger in the same change. Add document metadata only when required by its category. Use a descriptive kebab-case filename; numbered prefixes are reserved for ordered ADRs.
+4. Update incoming relative links when moving a document. For Category B, update File metadata, preserve Created and adjust document version when warranted; Category A has no document-version requirement. Preserve Category C schemas.
 5. When a worksheet/draft has fulfilled its purpose, retain confirmed decisions in the authoritative document, remove navigation/Related Docs references and delete only with user authorization. Historical changelog entries may mention retired paths without making them reading targets.
 6. An unregistered file is ignored for documentation discovery, not automatically deleted, rewritten, catalogued or metadata-standardized.
 7. Return audit results in chat. Do not recreate reports directories because an old skill example mentions them. Explicitly requested exports go under `.agents/outputs/<task>/` and never enter this register; the separately governed `.agents/outputs/bugs/` exception is managed by `bug-recording` and is not maintained project documentation.

@@ -1,10 +1,3 @@
-> **Document:** Frontend Workspace Guide (Mâm Xanh)  
-> **File:** `app/mamxanh-frontend/README.md`  
-> **Version:** v1.73.0
-> **Created:** 2026-09-18  
-> **Last Updated:** 2026-11-24
-> **Status:** Active  
-
 # Mâm Xanh Frontend
 
 ### Giao diện Human-in-the-loop của AI Assistant

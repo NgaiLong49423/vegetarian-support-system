@@ -248,6 +248,23 @@ requirements_baseline:
   history: docs/archive/requirements/v1/
   acceptance_criteria_owner: docs/requirements/srs/FUNCTIONAL-REQUIREMENTS.md
   use_case_owner: docs/requirements/use-cases/
+document_metadata_policy:
+  authority: docs/README.md
+  classify_before_action: true
+  category_a:
+    purpose: presentation_and_reader_facing
+    management_header: excluded
+    document_version_bump: not_required
+    history_sources: [git_history, pull_requests, document_register]
+  category_b:
+    purpose: governed_authoritative_documents
+    fields: governed_by_authority_and_document_purpose
+  category_c:
+    purpose: machine_readable_and_agent_specific
+    functional_metadata: preserve
+  ambiguous_classification: retain_existing_metadata_and_report
+  protected_artifacts: obey_diagram_artifact_protection
+
 doc_sync_rules:
   - when: requirements_change
     check: [docs/requirements/SRS.md, docs/requirements/srs/FUNCTIONAL-REQUIREMENTS.md, docs/requirements/srs/BUSINESS-RULES.md, docs/requirements/srs/NON-FUNCTIONAL-REQUIREMENTS.md, docs/requirements/PRD.md, docs/architecture/ARCHITECTURE.md, docs/testing/TEST-STRATEGY.md, README.md, CHANGELOG.md]
