@@ -29,24 +29,19 @@ Người ăn chay thường mất thời gian lọc món theo nguyên liệu có
 </p>
 
 ### 2. Hồ sơ chế độ ăn và theo dõi dinh dưỡng tham khảo
-Mâm Xanh cho phép người dùng khai báo chế độ ăn chay, nguyên liệu dị ứng/tránh và mức độ không thích, đồng thời đánh giá ràng buộc an toàn (`allergen/avoid`, `vegetarian`, `dislike`, nguyên liệu chưa xác minh) qua `DietaryConstraintEvaluator` và `DietarySafetyAssessmentService`. Trong một lần kiểm tra tích hợp với tài khoản Customer seed, sau khi người dùng xác nhận phạm vi hỗ trợ, API `/api/v1/meal-plans/2026-11-23/nutrition` trả HTTP 200 và hiển thị các chỉ số ước tính.
-
-<p align="center">
-  <img src="docs/showcase/screenshots/desktop/nutrition.png" alt="Giao diện theo dõi dinh dưỡng Mâm Xanh" width="850" /><br />
-  <sub><i>Màn hình theo dõi dinh dưỡng (<code>/dinh-duong</code>, Customer seed, 1920×1080) trên stack demo FE–BE–SQL. Giá trị mang tính ước tính cho dữ liệu mẫu, không thay thế kiểm định lâm sàng.</i></sub>
-</p>
+Mâm Xanh cho phép người dùng khai báo chế độ ăn chay, nguyên liệu dị ứng/tránh và mức độ không thích, đồng thời đánh giá ràng buộc an toàn (`allergen/avoid`, `vegetarian`, `dislike`, nguyên liệu chưa xác minh) qua `DietaryConstraintEvaluator` và `DietarySafetyAssessmentService`. Trong lần kiểm tra tích hợp với tài khoản Customer seed, sau khi xác nhận phạm vi hỗ trợ, API `/api/v1/meal-plans/2026-11-23/nutrition` trả HTTP 200 và hiển thị các chỉ số ước tính.
 
 ### 3. Từ lịch ăn tuần đến danh sách mua sắm
-Ứng dụng kết nối lịch ăn 3 bữa (`/ke-hoach`) với danh sách mua sắm (`/di-cho`). Trên stack demo, tài khoản Customer seed đã đăng nhập (HTTP 200), tải lịch ăn 3 bữa theo tuần, tạo danh sách mua sắm mới (`POST /api/v1/shopping-lists` HTTP 201), thêm một mặt hàng custom và đọc lại thành công sau khi tải lại trang (`GET` HTTP 200). Thao tác sửa/xóa mặt hàng chưa được kiểm thử trong đợt demo này.
+Ứng dụng kết nối lịch ăn 3 bữa (`/ke-hoach`) với danh sách mua sắm (`/di-cho`). Trên stack Docker Compose `mamxanh-dev`, tài khoản Customer seed đã đăng nhập (HTTP 200), tải lịch ăn 3 bữa theo tuần và quản lý danh sách mua sắm theo từng nhóm nguyên liệu (`Đậu & Chế phẩm`, `Rau củ`, `Nhóm khác`).
 
 <p align="center">
   <img src="docs/showcase/screenshots/desktop/meal-planner.png" alt="Giao diện lịch ăn tuần Mâm Xanh" width="850" /><br />
-  <sub><i>Lịch ăn 3 bữa theo tuần (<code>/ke-hoach</code>, Customer seed, 1920×1080) với nút tạo danh sách mua sắm và xem dinh dưỡng cả tuần.</i></sub>
+  <sub><i>Lịch ăn 3 bữa theo tuần (<code>/ke-hoach</code>, Customer seed, giao diện sáng 1920×1080) với nút tạo danh sách mua sắm và xem dinh dưỡng cả tuần.</i></sub>
 </p>
 
 <p align="center">
-  <img src="docs/showcase/screenshots/desktop/shopping-empty.png" alt="Giao diện danh sách mua sắm Mâm Xanh" width="850" /><br />
-  <sub><i>Danh sách mua sắm mới được tạo qua UI bởi tài khoản Customer seed (<code>/di-cho</code>, 1920×1080) và giữ nguyên trạng thái sau khi tải lại trang.</i></sub>
+  <img src="docs/showcase/screenshots/desktop/shopping-list.png" alt="Giao diện danh sách mua sắm Mâm Xanh" width="850" /><br />
+  <sub><i>Danh sách mua sắm phân nhóm nguyên liệu (<code>/di-cho</code>, Customer seed, giao diện sáng 1920×1080) trên stack <code>mamxanh-dev</code>.</i></sub>
 </p>
 
 ### 4. Trợ lý AI Agent nội bộ có kiểm soát thao tác
