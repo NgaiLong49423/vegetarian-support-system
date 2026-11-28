@@ -21,6 +21,25 @@ Notable project changes, grouped by date and topic. Writing rules are maintained
 
 - Avoid treating a changelog document version as a product release version or requiring exempt documents to restore metadata headers.
 
+## 2026-11-28 — Clarify the Product Documentation Baseline
+
+**Status:** Committed — dc2b8bc1.
+
+**Scope:** Correct stale project overview statements before the product showcase is developed.
+
+### Added
+
+None.
+
+### Changed
+
+- Describe the current authentication implementation and point to authoritative subscription requirements without asserting unverified runtime prices.
+- Clarify that the manual schema snapshot must be checked against the full Flyway migration history.
+
+### Fixed
+
+- Document the actual Frontend and Backend coverage gates and disclose the Backend branch threshold mismatch with repository policy.
+
 ## 2026-11-28 — Reference Demo Recipe Images in Azure Storage
 
 **Status:** Committed — 89f167ad.
