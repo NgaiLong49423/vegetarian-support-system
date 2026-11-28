@@ -1,51 +1,44 @@
 # Thư viện hình ảnh giao diện — Mâm Xanh
 
-Toàn bộ ảnh dưới đây là ảnh chụp màn hình thật của ứng dụng Frontend ở chế độ giao diện sáng (Light mode) kết nối Backend và SQL Server (không sử dụng ảnh tạo sinh bằng AI). Mỗi ảnh đều ghi rõ route, vai trò đăng nhập, điều kiện môi trường và giới hạn bằng chứng.
+Toàn bộ ảnh dưới đây là ảnh chụp màn hình thật của ứng dụng Mâm Xanh ở chế độ giao diện sáng (Light mode) trong quá trình chạy demo đầy đủ FE–BE–SQL Server (không sử dụng ảnh tạo sinh bằng AI).
 
-## 1. Trang giới thiệu (`/`) — Guest
+## Section 01 — Recipe Discovery (Khám phá & quản lý công thức)
 
-![Trang chủ Mâm Xanh](screenshots/desktop/home.png)
+- **Khám phá công thức:** ![Khám phá công thức](screenshots/desktop/explore.png)
+- **Chi tiết công thức & dinh dưỡng:** ![Chi tiết công thức và dinh dưỡng](screenshots/desktop/recipe-detail-nutrition.png)
+- **Danh mục 209 nguyên liệu:** ![Danh mục nguyên liệu](screenshots/desktop/ingredient-catalog.png)
+- **Công thức đã lưu:** ![Công thức đã lưu](screenshots/desktop/saved-recipes.png)
 
-- **Route / Actor:** `/`, Guest (`1920×1080`, Light mode)
-- **Ngày / Baseline:** 2026-11-29 / `8fcf7fa9a18d6e3b5bf50241b4fbd646b16e7cf2`
-- **Điều kiện & Giới hạn:** Chụp trên stack Docker Compose `mamxanh-dev` (Frontend, Backend, SQL Server healthy) sau khi build mã nguồn mới nhất.
+## Section 02 — Intelligent AI Assistant (Trợ lý AI thông minh)
 
-## 2. Khám phá công thức (`/kham-pha`) — Guest
+- **AI cá nhân hóa đề xuất món ăn (1):** ![AI cá nhân hóa món ăn](screenshots/desktop/ai-personalized-1.png)
+- **AI cá nhân hóa & xác nhận phạm vi dữ liệu (2):** ![AI xác nhận phạm vi và gợi ý](screenshots/desktop/ai-personalized-2.png)
+- **AI điều hướng thông minh:** ![AI điều hướng](screenshots/desktop/ai-navigation.png)
+- **AI hiểu ngữ cảnh công thức:** ![AI hiểu ngữ cảnh công thức](screenshots/desktop/ai-recipe-context.png)
 
-![Khám phá công thức Mâm Xanh](screenshots/desktop/explore.png)
+## Section 03 — Dietary Safety & Personalization (An toàn & cá nhân hóa chế độ ăn)
 
-- **Route / Actor:** `/kham-pha`, Guest (`1920×1080`, Light mode)
-- **Ngày / Baseline:** 2026-11-29 / `8fcf7fa9a18d6e3b5bf50241b4fbd646b16e7cf2`
-- **Điều kiện & Giới hạn:** Tải dữ liệu công thức seed từ Backend API (`/api/v1/recipes/discovery` HTTP 200) cùng bộ lọc trường phái ăn chay, thể loại món, thời gian và nguyên liệu; chờ tải ảnh hoàn tất trước khi chụp.
+- **Cảnh báo xung đột chế độ ăn tổng thể:** ![Cảnh báo tổng thể](screenshots/desktop/dietary-warning-overall.png)
+- **Nhận diện cảnh báo từng nguyên liệu cần tránh:** ![Cảnh báo từng nguyên liệu](screenshots/desktop/dietary-warning-ingredients.png)
 
-## 3. Trang chủ thành viên (`/trang-chu`) — Customer seed
+## Section 04 — Smart Meal Planning (Lập kế hoạch ăn uống thông minh)
 
-![Trang chủ thành viên Mâm Xanh](screenshots/desktop/member-home.png)
+- **AI đề xuất thực đơn theo nhu cầu dinh dưỡng:** ![AI đề xuất thực đơn](screenshots/desktop/ai-meal-suggestion.png)
+- **Quản lý lịch ăn cá nhân:** ![Lịch ăn cá nhân](screenshots/desktop/meal-planner.png)
+- **Phân tích dinh dưỡng tổng thể:** ![Phân tích dinh dưỡng](screenshots/desktop/nutrition-analytics.png)
+- **Danh sách mua sắm tổng hợp từ thực đơn:** ![Danh sách mua sắm](screenshots/desktop/shopping-list.png)
 
-- **Route / Actor:** `/trang-chu`, Customer seed (`1920×1080`, Light mode)
-- **Ngày / Baseline:** 2026-11-29 / `8fcf7fa9a18d6e3b5bf50241b4fbd646b16e7cf2`
-- **Điều kiện & Giới hạn:** Sau khi đăng nhập bằng tài khoản `demo-customer@mamxanh.local`; hiển thị thanh tìm kiếm nguyên liệu, bộ lọc chế độ ăn, lối tắt góc bếp và các thẻ điều hướng lịch ăn/dinh dưỡng/khẩu vị.
+## Section 05 — Expert & Community Ecosystem (Hệ sinh thái chuyên gia & cộng đồng)
 
-## 4. Lịch ăn tuần (`/ke-hoach`) — Customer seed
+- **Cộng đồng chuyên gia ẩm thực chay:** ![Cộng đồng chuyên gia](screenshots/desktop/expert-community.png)
+- **Công cụ xuất bản công thức mới:** ![Đăng công thức](screenshots/desktop/create-recipe.png)
 
-![Lịch ăn tuần Mâm Xanh](screenshots/desktop/meal-planner.png)
+## Section 06 — AI Subscription & Billing (Quản lý gói dịch vụ & thanh toán AI)
 
-- **Route / Actor:** `/ke-hoach`, Customer seed (`1920×1080`, Light mode)
-- **Ngày / Baseline:** 2026-11-29 / `8fcf7fa9a18d6e3b5bf50241b4fbd646b16e7cf2`
-- **Điều kiện & Giới hạn:** Hiển thị lịch ăn 3 bữa (Sáng, Trưa, Tối) cho tuần seed `23/11/2026 - 29/11/2026` cùng các thao tác chuyển/thay món, tạo danh sách mua sắm và xem dinh dưỡng cả tuần.
+- **Gói FREE / PLUS / PRO & Hạn mức token / AI Credit:** ![Quản lý gói AI](screenshots/desktop/ai-subscription-billing.png)
 
-## 5. Danh sách mua sắm (`/di-cho`) — Customer seed
+## Màn hình bổ sung (Landing & Auth)
 
-![Danh sách mua sắm Mâm Xanh](screenshots/desktop/shopping-list.png)
-
-- **Route / Actor:** `/di-cho`, Customer seed (`1920×1080`, Light mode)
-- **Ngày / Baseline:** 2026-11-29 / `8fcf7fa9a18d6e3b5bf50241b4fbd646b16e7cf2`
-- **Điều kiện & Giới hạn:** Danh sách `"Đi chợ tuần này"` trên stack `mamxanh-dev` hiển thị các mặt hàng phân nhóm theo `Đậu & Chế phẩm`, `Rau củ` và `Nhóm khác`.
-
-## 6. Đăng nhập (`/dang-nhap`) — Guest
-
-![Màn hình đăng nhập Mâm Xanh](screenshots/desktop/login.png)
-
-- **Route / Actor:** `/dang-nhap`, Guest (`1920×1080`)
-- **Ngày / Baseline:** 2026-11-29 / `8fcf7fa9a18d6e3b5bf50241b4fbd646b16e7cf2`
-- **Điều kiện & Giới hạn:** Stack Compose FE/BE/SQL healthy; form để trống. Chỉ chứng minh giao diện đăng nhập hiển thị, chưa chứng minh Google OAuth live.
+- **Trang chủ Guest (`/`):** ![Trang chủ](screenshots/desktop/home.png)
+- **Trang chủ thành viên (`/trang-chu`):** ![Trang chủ thành viên](screenshots/desktop/member-home.png)
+- **Đăng nhập (`/dang-nhap`):** ![Đăng nhập](screenshots/desktop/login.png)
