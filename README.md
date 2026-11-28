@@ -172,8 +172,8 @@ Xem thêm tại [Tổng quan sản phẩm](docs/showcase/PRODUCT-OVERVIEW.md) v�
 ## Kiến trúc hệ thống & Điểm nhấn kỹ thuật
 
 <p align="center">
-  <img src="docs/showcase/architecture/system-overview.drawio.png" alt="Sơ đồ tổng quan kiến trúc Mâm Xanh" width="850" /><br />
-  <sub><i>Kiến trúc tổng quan: Browser → Frontend (React/Vite) → Backend Modular Monolith (Spring Boot) → SQL Server và các tích hợp bên ngoài khi cấu hình.</i></sub>
+  <img src="docs/diagrams/C4%20Container%20Diagram/C4%20Container%20Diagram%20%E2%80%93%20Vegetarian%20Support%20System.drawio.png" alt="Sơ đồ C4 Container Diagram — Mâm Xanh" width="850" /><br />
+  <sub><i>C4 Container Diagram do nhóm thiết kế: Frontend (React/TypeScript) → Backend Modular Monolith (Spring Boot / Java 21) → SQL Server, Azure Blob Storage và các dịch vụ tích hợp ngoài.</i></sub>
 </p>
 
 | Lớp / Khu vực | Công nghệ xác nhận trong manifest & docs | Ghi chú kiến trúc |

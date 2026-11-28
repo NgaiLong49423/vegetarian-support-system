@@ -2,11 +2,11 @@
 
 Tài liệu này tóm tắt cấu trúc runtime, ranh giới tin cậy và cách tổ chức mã nguồn thực tế của **Mâm Xanh** dựa trên [Architecture Document](../architecture/ARCHITECTURE.md), [Technology Stack](../architecture/TECHNOLOGY-STACK.md), [OpenAPI snapshot](../api/openapi.yaml) và mã nguồn hiện hành.
 
-## Sơ đồ tổng quan
+## Sơ đồ tổng quan (C4 Container Diagram)
 
-![Sơ đồ tổng quan kiến trúc Mâm Xanh](architecture/system-overview.drawio.png)
+![Sơ đồ C4 Container Diagram — Mâm Xanh](../diagrams/C4%20Container%20Diagram/C4%20Container%20Diagram%20%E2%80%93%20Vegetarian%20Support%20System.drawio.png)
 
-*Sơ đồ mô tả luồng Browser → Frontend → Backend (Modular Monolith) → SQL Server và các tích hợp bên ngoài qua Backend khi được cấu hình. Không tự đồng nhất cấu trúc thiết kế với trạng thái mọi tích hợp đã chạy live.*
+*Sơ đồ C4 Container Diagram do nhóm thiết kế (nguồn tại [C4 Container Diagram/](../diagrams/C4%20Container%20Diagram/README.md)), mô tả ranh giới giữa Frontend, Backend (Modular Monolith), SQL Server, Azure Blob Storage và các dịch vụ tích hợp bên ngoài khi được cấu hình.*
 
 ## Các thành phần chính
 
