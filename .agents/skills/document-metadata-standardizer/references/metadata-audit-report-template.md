@@ -1,6 +1,6 @@
 # Metadata Audit Report Template
 
-Use this template when auditing document metadata.
+Use this template after classifying each document under `docs/README.md`. Category A missing management metadata is not a finding; Category C functional metadata must be preserved.
 
 Default output path only when the repository already uses it:
 
@@ -41,10 +41,10 @@ Otherwise return the report in the current task or propose a destination instead
 
 | File | Role | Metadata Status | Notes |
 |---|---|---|---|
-| `README.md` | Project overview | Complete / Missing / Invalid | |
+| `README.md` | Category A presentation | Exempt | No management header required |
 | `docs/requirements/SRS.md` | Requirements | Complete / Missing / Invalid | |
-| `CHANGELOG.md` | Version history | Complete / Missing / Invalid | |
-| `CONTRIBUTING.md` | Contribution rules | Complete / Missing / Invalid | |
+| `CHANGELOG.md` | Category A history | Exempt | Preserve entry-level history |
+| `CONTRIBUTING.md` | Category A guide | Exempt | No document-version bump required |
 | `AGENTS.md` | Agent governance | Complete / Missing / Invalid | |
 
 ## Findings
@@ -52,7 +52,7 @@ Otherwise return the report in the current task or propose a destination instead
 | ID | Severity | File | Problem | Evidence | Recommended Fix |
 |---|---|---|---|---|---|
 | META-001 | Major | `docs/requirements/SRS.md` | Missing Version | Metadata block has no Version field | Add version according to repository policy |
-| META-002 | Minor | `README.md` | Invalid date format | Created is `29/6` | Normalize after confirming the actual date |
+| META-002 | Minor | `docs/requirements/SRS.md` | Invalid date format | A required date has an inconsistent format | Normalize after confirming the actual date |
 | META-003 | Major | `docs/requirements/SRS.md` | Version/status policy conflict | Repository defines v0 as draft but file is `v0.3.0` + `Active` | Ask whether status or version policy should change |
 | META-004 | Critical | `docs/archive/SRS-v1.0.0.md` | Historical baseline represented as current | Archive convention says archived snapshots are not active | Correct document status without rewriting historical content |
 | META-005 | Major | `docs/requirements/SRS.md` | Created date unknown | No reliable creation evidence found | Leave unresolved; do not use current date as a substitute |
@@ -61,7 +61,7 @@ Otherwise return the report in the current task or propose a destination instead
 
 | File | Current Version | Recommended Version | Decision | Reason |
 |---|---|---|---|---|
-| `README.md` | v1.0.0 | v1.0.1 | PATCH | Metadata path correction only |
+| `README.md` | Exempt | Exempt | No bump | Category A |
 | `docs/requirements/SRS.md` | v1.2.0 | v1.3.0 | MINOR | Approved localized lifecycle/content update; no baseline migration |
 | `docs/requirements/SRS.md` | v1.9.0 | v2.0.0 | MAJOR candidate | Approved broad baseline migration/restructure |
 
@@ -69,7 +69,7 @@ Otherwise return the report in the current task or propose a destination instead
 
 | File | Created | Last Updated | Result | Notes |
 |---|---|---|---|---|
-| `README.md` | 2026-06-29 | 2026-09-13 | OK | |
+| `README.md` | N/A | N/A | Exempt | Category A |
 | `docs/requirements/SRS.md` | Unknown | 2026-09-13 | Unresolved | Do not fabricate Created |
 
 ## Document Status vs Requirement Lifecycle

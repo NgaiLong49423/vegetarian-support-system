@@ -164,6 +164,8 @@ Do not rewrite an established document merely to match a generic template.
 
 ### 12. Defer Metadata and Version Policy
 
+Classify first using `docs/README.md`: Category A reader-facing documents do not require a management header or document-version bump; Category B follows its applicable governance; preserve Category C functional metadata. Do not report missing Category A headers as defects. Preserve ambiguous and protected artifacts until their status is resolved.
+
 If a dedicated metadata/versioning skill exists, defer fields such as document version,
 created date, last-updated date, status metadata, and version-bump rules to that skill.
 

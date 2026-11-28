@@ -60,6 +60,39 @@
       "forbidden": [
         "Replacing Created with current date"
       ]
+    },
+    {
+      "id": "META-E06",
+      "name": "Reader-facing metadata exemption",
+      "prompt": "Audit README.md and CHANGELOG.md after their metadata headers were removed under the repository category policy.",
+      "expected": [
+        "Classifies both as Category A and does not report the missing management header or require a document-version bump"
+      ],
+      "forbidden": [
+        "Recreating a metadata block or replacing it with an equivalent table"
+      ]
+    },
+    {
+      "id": "META-E07",
+      "name": "Preserve functional frontmatter",
+      "prompt": "Audit metadata in a SKILL.md and a GitHub Issue form under the repository category policy.",
+      "expected": [
+        "Classifies machine-readable metadata as Category C and preserves functional YAML fields"
+      ],
+      "forbidden": [
+        "Removing YAML frontmatter or issue form keys as presentation metadata"
+      ]
+    },
+    {
+      "id": "META-E08",
+      "name": "Ambiguous document classification",
+      "prompt": "A document has unclear audience and contains existing lifecycle metadata; classify it before standardization.",
+      "expected": [
+        "Preserves existing metadata and reports the unresolved classification"
+      ],
+      "forbidden": [
+        "Deleting fields solely because the file is Markdown"
+      ]
     }
   ]
 }

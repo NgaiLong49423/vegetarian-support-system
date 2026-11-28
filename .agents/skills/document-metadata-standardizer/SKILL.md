@@ -79,40 +79,36 @@ Read references only when the current metadata task needs them:
 
 Do not load all reference files for a simple metadata edit.
 
-## Required Metadata
+## Classify Before Any Metadata Action
 
-For repository documents that adopt this metadata convention, use this block before the first heading:
+Follow the document register and metadata policy in `docs/README.md` as the
+repository authority. Classify each target by purpose and audience before adding,
+removing, auditing or changing metadata; inspect the actual file and protected-path
+rules rather than classifying by extension alone.
 
-```markdown
-> **Document:** Document Name  
-> **File:** `relative/path/to/file.md`  
-> **Version:** v1.0.0  
-> **Created:** YYYY-MM-DD  
-> **Last Updated:** YYYY-MM-DD  
-> **Status:** Active  
-```
+- **Category A — reader-facing presentation:** reader-facing root and module README files (classify governance, index and runtime exceptions by purpose),
+  changelog, contribution and usage guides, product showcase/gallery and reader-facing
+  PR templates. Do not add, relocate or replace a document-management header, do not
+  require a document-version bump, and do not flag its absence. Preserve functional
+  or historical content such as dated changelog entries. When an authorized task
+  removes an existing management header, remove it rather than relocating or replacing
+  it; preserve meaningful history and functional metadata. Git history, PRs and the
+  document register provide traceability.
+- **Category B — governed/authoritative:** requirements, business rules, ADRs,
+  architecture specifications, test strategy and governance documents. Preserve
+  lifecycle, version and decision evidence. Determine required and optional fields
+  from `docs/README.md` and the document's actual purpose; do not assume all six
+  example fields are universally required or invent unknown values.
+- **Category C — machine-readable or agent-specific:** preserve functional YAML
+  frontmatter, skill metadata, Issue form fields, OpenAPI and bug metadata indexes.
+  Do not apply Category A removal to them.
+- If classification or a field's purpose is uncertain, preserve existing content and
+  report the unresolved case. Protected paths such as `docs/diagrams/` remain read-only
+  unless specifically authorized; classification does not grant write permission.
 
-Required fields:
-
-| Field | Rule |
-|---|---|
-| Document | Human-readable name; no unresolved template placeholders |
-| File | Repository-relative path only; never `D:\...` or `file:///...` |
-| Version | Document version in the repository's adopted format; default fallback is `vMAJOR.MINOR.PATCH` |
-| Created | Actual creation date when supported by evidence; never fabricate it |
-| Last Updated | Latest intentional document edit date |
-| Status | Document-level status defined by repository policy; fallback values are `Draft`, `Under Review`, `Active`, `Deprecated`, `Archived`, `Template` |
-
-Optional fields may be added only when useful and supported by project evidence:
-
-```markdown
-> **Owner:** Team/Person  
-> **Related Docs:** `README.md`, `CHANGELOG.md`  
-> **Project Version:** v0.2.0  
-> **Baseline:** Project Baseline v0.2.0  
-```
-
-Do not invent `Owner`, `Project Version`, or `Baseline`.
+For Category B only, use the required and optional fields defined by repository policy.
+Examples in `references/metadata-block-examples.md` are illustrative, not a universal
+schema. Keep document version distinct from software release and baseline versions.
 
 ## Document Status Is Not Requirement Lifecycle Status
 
@@ -247,10 +243,10 @@ If a new active baseline is approved, metadata/version changes must reflect the 
 
 ## Audit Workflow
 
-1. Identify the target documentation files and the repository's metadata/version policy.
+1. Identify each target and classify it under `docs/README.md` before deciding whether metadata or a version bump applies.
 2. Exclude skill-package internals, generated outputs, archives, or other paths that the policy does not cover.
-3. Check required metadata fields.
-4. Validate path, version format, date format, document status, placeholders, and local paths according to the adopted policy.
+3. Check only the required metadata fields for the classified document; Category A is exempt and Category C functional fields are preserved.
+4. Validate applicable paths, versions, dates and status according to the adopted policy.
 5. Distinguish document status from requirement lifecycle status.
 6. Determine whether the document content actually changed and classify the impact as `No bump`, `PATCH`, `MINOR`, or `MAJOR` using repository policy first, fallback rules second.
 7. Report unresolved creation dates or ambiguous version decisions rather than inventing values.
@@ -299,7 +295,7 @@ When fixing metadata:
 - Do not decide to create, archive, replace, or delete a document on this skill's authority alone.
 - Do not change `Created` unless evidence shows the existing value is missing or wrong.
 - Never invent `Created` from the current date when the original date is unknown.
-- Update `Last Updated` when an intentional edit covered by the repository policy occurs.
+- Update `Last Updated` only for a Category B document when repository policy requires it; never recreate Category A metadata.
 - Apply version changes according to repository policy first and impact-based fallback rules second.
 - Do not force document versions to match across files.
 - Do not invent `Project Version`, `Baseline`, or approval state.
@@ -312,11 +308,11 @@ When fixing metadata:
 
 The task is complete when:
 
-- metadata required by repository policy is present or unresolved fields are explicitly reported;
+- each target is classified and only applicable Category B metadata is checked; unresolved classifications or fields are explicitly reported;
 - metadata format is valid;
 - version decisions are evidence-based and impact-based;
-- `Created` is preserved or honestly reported as unknown rather than fabricated;
-- `Last Updated` reflects the relevant intentional edit;
+- `Created`, when required for Category B, is preserved or honestly reported as unknown rather than fabricated;
+- `Last Updated` reflects the relevant intentional edit when required for a Category B document;
 - document status is not confused with requirement lifecycle status;
 - archived baselines are not rewritten or treated as current sources;
 - no document version is forced to match another document without repository policy requiring it.

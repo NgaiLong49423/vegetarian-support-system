@@ -57,6 +57,10 @@ Do not infer that `v0.x.x` means draft unless the repository adopts that convent
 
 If the repository does use that convention, promotion to a stable version requires approval according to repository governance.
 
+## Category Boundary
+
+Classify via `docs/README.md` first. Category A never requires a document-version bump or management header. Apply the rules below only where Category B policy requires versioning. Preserve Category C functional metadata and report ambiguous cases without removing fields.
+
 ## No Version Bump
 
 No bump when there was no intentional maintained-document change.

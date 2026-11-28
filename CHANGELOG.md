@@ -1,13 +1,25 @@
-> **Document:** Changelog
-> **File:** `CHANGELOG.md`
-> **Version:** v2.167.0
-> **Created:** 2026-06-14
-> **Last Updated:** 2026-11-28<br>
-> **Status:** Active
-
 # Changelog
 
 Notable project changes, grouped by date and topic. Writing rules are maintained in [CONTRIBUTING.md](CONTRIBUTING.md#changelog-format). Documentation decisions below describe scope, not implemented or deployed features.
+
+## 2026-11-28 — Classify Document Metadata by Purpose
+
+**Status:** Working tree — not committed.
+
+**Scope:** Apply category-based metadata governance while preserving document history and functional schemas.
+
+### Added
+
+- Define presentation, governed and machine-readable document categories in the maintained document policy.
+
+### Changed
+
+- Remove document-management headers from reader-facing entry points and contribution templates.
+- Align the repository contract and agent skills with category-aware metadata checks.
+
+### Fixed
+
+- Avoid treating a changelog document version as a product release version or requiring exempt documents to restore metadata headers.
 
 ## 2026-11-28 — Reference Demo Recipe Images in Azure Storage
 

@@ -1,10 +1,3 @@
-> **Document:** Database Workspace Guide  
-> **File:** `database/README.md`  
-> **Version:** v0.42.0<br>
-> **Created:** 2026-06-14  
-> **Last Updated:** 2026-11-28<br>
-> **Status:** Active  
-
 # Database Workspace
 
 ## Migration V46 — Tăng độ chính xác khẩu phần nguồn công thức

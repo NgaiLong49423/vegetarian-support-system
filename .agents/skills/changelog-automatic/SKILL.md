@@ -74,6 +74,8 @@ or decision rationale.
 
 ### Document metadata
 
+Classify first using `docs/README.md`: Category A reader-facing documents do not require a management header or document-version bump; Category B follows its applicable governance; preserve Category C functional metadata. Do not report missing Category A headers as defects. Preserve ambiguous and protected artifacts until their status is resolved.
+
 Document metadata and document-version decisions belong to the repository's metadata
 procedure or a dedicated metadata-standardization skill when available.
 
