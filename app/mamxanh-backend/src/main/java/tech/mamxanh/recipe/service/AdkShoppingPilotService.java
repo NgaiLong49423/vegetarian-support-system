@@ -598,6 +598,12 @@ public class AdkShoppingPilotService implements AutoCloseable {
         }
 
         ShoppingListResponse created = tools.committedCreate();
+        if (created == null) {
+            AiChatResponse recovered = recoverJournalResultIfNeeded(request, handle, state, mode, tools);
+            if (recovered != null) {
+                return recovered;
+            }
+        }
         ShoppingListResponse readBack = tools.verifiedRead();
         if (created != null && readBack == null) {
             List<AssistantStep> steps = new ArrayList<>(tools.steps());
@@ -645,16 +651,31 @@ public class AdkShoppingPilotService implements AutoCloseable {
                 truthfulAnswer);
     }
 
+    private AiChatResponse recoverJournalResultIfNeeded(AiChatRequest request, AiAssistantSessionStore.SessionHandle handle,
+            PilotSessionState state, ExecutionMode mode, AdkShoppingPilotTools tools) {
+        if (journal == null || request.clientRequestId() == null) {
+            return null;
+        }
+        var outcome = journal.find(state.userId, request.clientRequestId());
+        if (outcome == null || !"SUCCEEDED".equals(outcome.state())) {
+            return null;
+        }
+        state.invalidatePendingAndCloseRunner();
+        return buildResponse(request, handle.id(), mode,
+                "PARTIAL_FAILURE", handle.expiresAt(), List.of(new AssistantStep(1, "create_shopping_list", "SUCCEEDED",
+                "Danh sách đã commit. Không chạy lại thao tác tạo.", Map.of("id", outcome.shoppingListId()))),
+                tools.sources(), null, null, "Danh sách #" + outcome.shoppingListId() + " đã được tạo. Bước tiếp theo gặp sự cố. Không gửi lại thao tác ghi.");
+    }
+
     private AiChatResponse handleRunFailure(AiChatRequest request, AiAssistantSessionStore.SessionHandle handle,
             PilotSessionState state, ExecutionMode mode, AdkShoppingPilotTools tools, RuntimeException failure) {
         Throwable root = unwrap(failure);
         ShoppingListResponse created = tools.committedCreate();
-        if (created == null && journal != null) {
-            var outcome = journal.find(state.userId, request.clientRequestId());
-            if ("SUCCEEDED".equals(outcome.state())) return buildResponse(request, handle.id(), mode,
-                    "PARTIAL_FAILURE", handle.expiresAt(), List.of(new AssistantStep(1, "create_shopping_list", "SUCCEEDED",
-                    "Danh sách đã commit. Không chạy lại thao tác tạo.", Map.of("id", outcome.shoppingListId()))),
-                    tools.sources(), null, null, "Danh sách #" + outcome.shoppingListId() + " đã được tạo. Bước tiếp theo gặp sự cố. Không gửi lại thao tác ghi.");
+        if (created == null) {
+            AiChatResponse recovered = recoverJournalResultIfNeeded(request, handle, state, mode, tools);
+            if (recovered != null) {
+                return recovered;
+            }
         }
         if (created == null && state.cancelled) return buildResponse(request, handle.id(), mode, "CANCELLED",
                 handle.expiresAt(), List.of(), tools.sources(), null, null, "Đã dừng trước bước ghi. Chưa tạo danh sách.");

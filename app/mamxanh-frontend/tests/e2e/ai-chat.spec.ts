@@ -536,6 +536,7 @@ test('Guest usage details explain the monthly limit for the anonymous identity',
 
   await page.goto('/trang-chu');
   await page.getByRole('button', { name: 'Mở khung chat hỗ trợ AI' }).click();
+  await page.getByRole('button', { name: /Gemini Flash-Lite/ }).click();
   await page.getByRole('button', { name: 'Xem hạn mức sử dụng' }).click();
 
   await expect(page.getByText('Tính theo tháng cho định danh Guest')).toBeVisible();
