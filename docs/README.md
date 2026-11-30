@@ -1,8 +1,8 @@
 > **Document:** Repository Layout and Document Register  
 > **File:** `docs/README.md`  
-> **Version:** v4.5.0
+> **Version:** v4.6.0
 > **Created:** 2026-06-14  
-> **Last Updated:** 2026-11-28
+> **Last Updated:** 2026-11-30
 > **Status:** Active  
 
 # Repository Layout and Document Register
@@ -55,6 +55,7 @@ Một file có thể chứa nhiều loại thông tin: phân loại theo vai tr�
 | docs/testing/ | Project-level verification strategy | Strategy and quality evidence policy, not a test-case catalog or claim that tests exist |
 | docs/api/ | Maintained API integration guide and OpenAPI contract | Generated OpenAPI owns runtime endpoint contract; committed `openapi.yaml` is the generated snapshot validated against runtime in CI; API.md owns shared integration conventions |
 | docs/decisions/ | Durable project/workflow decisions and rationale | Numbered ADR with context, decision, consequences and unresolved points |
+| docs/demo/ | Local demo runbooks and sample data for demonstrations | Keep sample credentials environment-backed; never store passwords or password hashes in demo files |
 | docs/diagrams/Activity/ | Maintained activity diagram source and exports | Name by feature; link to the relevant SRS identifiers |
 | docs/diagrams/UseCase/ | Maintained use-case diagram source and exports | Name by module; do not invent a second requirement source |
 | docs/diagrams/ERD/ | Data-model diagram source and exports | Sync with approved model/migrations |
@@ -101,6 +102,8 @@ Only entries below are maintained documentation. Read entries by task, not as a 
 | decisions/WORKFLOW-SOURCES.md | Evidence behind workflow conventions | Reconsidering a workflow decision |
 | research/similar-products-benchmark.md | Dated external research, non-authoritative | Relevant product comparison |
 | research/ai-streaming-sse-evaluation.md | Technical architecture, feasibility, and trade-off evaluation for AI Assistant SSE Streaming; Active | Planning or implementing real-time streaming for AI chat |
+| demo/DEMO_ACCOUNTS.txt | Local demo account identifiers and fixture overview; password is supplied through the Backend environment, not stored in this file | Preparing a local demo |
+| demo/bai-dang-cong-thuc-demo.txt | Illustrative recipe-post sample for manual entry through the Expert UI | Demonstrating recipe authoring |
 | diagrams/Activity/README.md | Activity diagram conventions | Creating/updating activity diagrams |
 | diagrams/UseCase/README.md | Use-case diagram conventions | Creating/updating use-case diagrams |
 | diagrams/ERD/README.md | ERD workspace guide and current data-model scope; see the guide for artifact-specific status | Creating/updating the data model |
