@@ -7,7 +7,32 @@
   </p>
 </div>
 
-**Mâm Xanh** là ứng dụng web giúp người ăn chay giải quyết trọn vẹn chu trình từ **khám phá công thức**, **kiểm tra an toàn dị ứng**, **nhận gợi ý từ Trợ lý AI**, đến **lập lịch ăn 3 bữa** và **tổng hợp danh sách mua sắm**.
+## Giới thiệu Mâm Xanh (About the Product)
+
+**Mâm Xanh** là nền tảng web hỗ trợ mỗi người xây dựng và duy trì chế độ ăn chay phù hợp với lựa chọn, sở thích và nhu cầu đã khai báo. Thay vì chỉ tra cứu món ăn, người dùng có thể nối các bước **khám phá công thức → chọn món theo hồ sơ → lập thực đơn → xem dinh dưỡng tham khảo → chuẩn bị danh sách mua sắm** trong cùng một sản phẩm.
+
+Mâm Xanh hướng đến người đang hoặc mới bắt đầu ăn chay; người có sở thích, nguyên liệu cần tránh hoặc dị ứng cần lưu ý; người bận rộn muốn sắp xếp bữa ăn; và chuyên gia ẩm thực chay muốn chia sẻ công thức. Đây là các nhóm người dùng mục tiêu, không phải vai trò phân quyền trong hệ thống.
+
+### Những khó khăn Mâm Xanh hỗ trợ
+
+| Khó khăn thường gặp | Cách Mâm Xanh hỗ trợ |
+|---|---|
+| Khó tìm món hợp kiểu ăn chay và khẩu vị | Tìm kiếm, lọc, lưu công thức và khai báo hồ sơ ăn uống để tham khảo khi chọn món. |
+| Khó nhận biết nguyên liệu có thể xung đột với hồ sơ | Đối chiếu nguyên liệu công thức với thông tin dị ứng, kiêng tránh và sở thích đã khai báo để đưa ra cảnh báo phù hợp. |
+| Khó hình dung dinh dưỡng khi tự ghép các món | Lập lịch ăn ba bữa và xem các ước tính dinh dưỡng dựa trên dữ liệu nguyên liệu hiện có. |
+| Tốn thời gian chuyển thực đơn thành việc đi chợ | Tổng hợp nguyên liệu từ kế hoạch ăn vào danh sách mua sắm để người dùng tiếp tục quản lý. |
+
+### Năng lực sản phẩm
+
+| Năng lực | Giá trị cho người dùng |
+|---|---|
+| Công thức và hồ sơ ăn uống | Khám phá, lọc và lưu món; ghi nhận kiểu ăn chay, sở thích và nguyên liệu cần tránh. |
+| Cảnh báo theo nguyên liệu | Hiển thị cảnh báo khi công thức có nguyên liệu được đối chiếu với hồ sơ cá nhân; đây là hỗ trợ tham khảo, không phải xác nhận món ăn an toàn. |
+| Trợ lý AI | Hỗ trợ gợi ý từ công thức công khai hiện có theo hồ sơ đủ điều kiện, có xét kiểu ăn chay và nguyên liệu cần tránh đã khai báo; giải đáp cách sử dụng/nghiệp vụ hệ thống; và điều hướng đến trang chức năng phù hợp. Người dùng vẫn cần kiểm tra công thức; việc dùng ngữ cảnh cá nhân tuân theo cơ chế xác nhận và quyền truy cập của hệ thống. |
+| Kế hoạch và dinh dưỡng | Quản lý thực đơn theo ngày/tuần với ba bữa mỗi ngày và xem chỉ số dinh dưỡng ước tính để tham khảo. |
+| Danh sách mua sắm và cộng đồng | Gom nguyên liệu cho việc mua sắm; theo dõi chuyên gia và khám phá công thức do chuyên gia chia sẻ. Hệ thống cũng quản lý gói dịch vụ, hạn mức AI và AI Credit. |
+
+**Giá trị cốt lõi:** *Ăn chay dễ dàng hơn, chủ động hơn và phù hợp hơn với mỗi cá nhân.*
 
 > **Lưu ý phạm vi:** Đây là sản phẩm học thuật được phát triển trong môn SWP391 (demo nội bộ, chưa phải bản thương mại production-ready). Các chỉ số dinh dưỡng mang tính ước tính tham khảo; cảnh báo dị ứng hỗ trợ kiểm tra theo dữ liệu khai báo và không thay thế tư vấn y khoa.
 
