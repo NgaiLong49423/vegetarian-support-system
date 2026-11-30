@@ -1,193 +1,124 @@
-import { useMemo, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
-import { Search, SlidersHorizontal, X } from 'lucide-react';
+import { useState } from 'react';
+import {
+  ChevronDown,
+  Filter,
+  Search,
+  SlidersHorizontal,
+  X,
+} from 'lucide-react';
 import { PageContainer } from '../components/Layout';
-import { RecipeCard } from '../components/RecipeCard';
-import { Badge, Button, EmptyState } from '../components/ui';
-import { recipes } from '../data/mockData';
-import type { DietTag, Difficulty } from '../types';
-
-const dietFilters: DietTag[] = ['Thuần Chay', 'Lacto', 'Ovo', 'Lacto-Ovo'];
-const difficultyFilters: Difficulty[] = ['Dễ', 'Trung bình', 'Khó'];
-const categoryFilters = ['Món mặn', 'Món nước', 'Món canh', 'Salad', 'Khai vị', 'Bữa sáng', 'Tráng miệng'];
-const timeFilters = [
-  { label: 'Dưới 20 phút', max: 20 },
-  { label: '20 – 40 phút', max: 40 },
-  { label: 'Trên 40 phút', max: Infinity },
-];
-const sortOptions = [
-  { value: 'popular', label: 'Phổ biến nhất' },
-  { value: 'rating', label: 'Đánh giá cao' },
-  { value: 'time', label: 'Nấu nhanh nhất' },
-  { value: 'calories', label: 'Ít calo nhất' },
-];
-
-function FilterGroup({ title, children }: { title: string; children: React.ReactNode }) {
-  return (
-    <div className="border-b border-brand-50 py-4 last:border-0">
-      <h4 className="mb-3 text-xs font-bold uppercase tracking-wider text-ink-soft">{title}</h4>
-      <div className="flex flex-wrap gap-2">{children}</div>
-    </div>
-  );
-}
-
-function Chip({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) {
-  return (
-    <button
-      onClick={onClick}
-      className={`rounded-full border px-3 py-1.5 text-sm font-medium transition-colors ${
-        active
-          ? 'border-brand-600 bg-brand-600 text-white'
-          : 'border-brand-200 bg-white text-ink-soft hover:border-brand-300 hover:text-brand-700'
-      }`}
-    >
-      {children}
-    </button>
-  );
-}
+import { Button, EmptyState } from '../components/ui';
+import { PublicRecipeCard, PublicRecipeSkeleton } from '../components/PublicRecipeCard';
+import { ActiveFilters, FilterPanel, ResultPagination, SortControls, useRecipeSearch } from '../components/RecipeSearch';
+import type { RecipePost } from '../api/recipes';
 
 export function Explore() {
-  const [params] = useSearchParams();
-  const [query, setQuery] = useState(params.get('q') ?? '');
-  const [diet, setDiet] = useState<DietTag | null>(null);
-  const [difficulty, setDifficulty] = useState<Difficulty | null>(null);
-  const [category, setCategory] = useState<string | null>(null);
-  const [timeMax, setTimeMax] = useState<number | null>(null);
-  const [sort, setSort] = useState('popular');
-  const [showFilters, setShowFilters] = useState(false);
-
-  const filtered = useMemo(() => {
-    let list = recipes.filter((r) => {
-      if (query && !r.name.toLowerCase().includes(query.toLowerCase()) && !r.tags.join(' ').toLowerCase().includes(query.toLowerCase())) return false;
-      if (diet && r.diet !== diet) return false;
-      if (difficulty && r.difficulty !== difficulty) return false;
-      if (category && r.category !== category) return false;
-      if (timeMax !== null && r.prepTime + r.cookTime > timeMax) return false;
-      return true;
-    });
-    list = [...list].sort((a, b) => {
-      if (sort === 'rating') return b.rating - a.rating;
-      if (sort === 'time') return a.prepTime + a.cookTime - (b.prepTime + b.cookTime);
-      if (sort === 'calories') return a.calories - b.calories;
-      return b.reviews - a.reviews;
-    });
-    return list;
-  }, [query, diet, difficulty, category, timeMax, sort]);
-
-  const activeCount = [diet, difficulty, category, timeMax].filter((x) => x !== null).length;
-  const reset = () => {
-    setDiet(null);
-    setDifficulty(null);
-    setCategory(null);
-    setTimeMax(null);
-  };
-
-  const filterPanel = (
-    <div className="rounded-2xl border border-brand-100 bg-white p-5">
-      <div className="mb-2 flex items-center justify-between">
-        <h3 className="flex items-center gap-2 font-bold text-ink">
-          <SlidersHorizontal className="h-[18px] w-[18px] text-brand-600" /> Bộ lọc
-        </h3>
-        {activeCount > 0 && (
-          <button onClick={reset} className="text-xs font-semibold text-brand-600 hover:underline">
-            Xoá lọc ({activeCount})
-          </button>
-        )}
-      </div>
-      <FilterGroup title="Chế độ ăn chay">
-        {dietFilters.map((d) => (
-          <Chip key={d} active={diet === d} onClick={() => setDiet(diet === d ? null : d)}>{d}</Chip>
-        ))}
-      </FilterGroup>
-      <FilterGroup title="Loại món">
-        {categoryFilters.map((c) => (
-          <Chip key={c} active={category === c} onClick={() => setCategory(category === c ? null : c)}>{c}</Chip>
-        ))}
-      </FilterGroup>
-      <FilterGroup title="Thời gian nấu">
-        {timeFilters.map((t) => (
-          <Chip key={t.label} active={timeMax === t.max} onClick={() => setTimeMax(timeMax === t.max ? null : t.max)}>{t.label}</Chip>
-        ))}
-      </FilterGroup>
-      <FilterGroup title="Mức độ khó">
-        {difficultyFilters.map((d) => (
-          <Chip key={d} active={difficulty === d} onClick={() => setDifficulty(difficulty === d ? null : d)}>{d}</Chip>
-        ))}
-      </FilterGroup>
-    </div>
-  );
+  const search = useRecipeSearch(12);
+  const { query, updateQuery, options, result, loading, error, retry, resetFilters, activeFilterCount, presetIngredientError, filterPanelProps } = search;
+  const [filtersOpen, setFiltersOpen] = useState(false);
 
   return (
-    <PageContainer className="py-8">
-      <div className="mb-6">
-        <p className="mb-1 text-xs font-bold uppercase tracking-[0.15em] text-brand-600">Khám phá</p>
-        <h1 className="text-3xl font-extrabold tracking-tight text-ink">Khám phá công thức chay</h1>
-        <p className="mt-1 text-ink-muted">Hơn 1.800 công thức thuần thực vật cân bằng vi chất, chọn lọc từ cộng đồng.</p>
-      </div>
+    <PageContainer className="py-5 sm:py-6">
+      <header className="mb-4 sm:mb-5">
+        <p className="text-xs text-ink-muted">Mâm Xanh / Công thức</p>
+        <h1 className="mt-2 text-2xl font-semibold tracking-tight text-ink">Khám phá công thức chay</h1>
+        <p className="mt-1 text-xs leading-5 text-ink-muted">Tìm món phù hợp với nguyên liệu và thời gian bạn có.</p>
+        {presetIngredientError && <p role="status" className="mt-2 text-sm text-amber-800">Không tìm thấy nguyên liệu được chọn trong danh mục hiện tại.</p>}
 
-      {/* search + sort */}
-      <div className="mb-6 flex flex-col gap-3 sm:flex-row">
-        <div className="flex flex-1 items-center gap-2 rounded-xl border border-brand-200 bg-white px-3">
-          <Search className="h-5 w-5 shrink-0 text-ink-muted" />
+        <div className="mt-4 flex max-w-3xl items-center gap-2 rounded-full border border-brand-200 bg-paper px-4 py-1.5 transition-all duration-200 focus-within:border-brand-600 focus-within:ring-2 focus-within:ring-brand-500/20">
+          <Search aria-hidden="true" className="h-5 w-5 shrink-0 text-brand-600" />
           <input
+            aria-label="Từ khóa"
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Tìm món chay hoặc nguyên liệu..."
-            className="w-full bg-transparent py-2.5 text-sm outline-none placeholder:text-ink-muted"
+            onChange={(event) => updateQuery(event.target.value)}
+            placeholder="Tìm tên món hoặc nguyên liệu..."
+            className="min-w-0 flex-1 bg-transparent py-2 text-base sm:text-sm text-ink outline-none placeholder:text-ink-muted"
           />
-          {query && (
-            <button onClick={() => setQuery('')} className="text-ink-muted hover:text-brand-600">
-              <X className="h-4 w-4" />
-            </button>
-          )}
+          {query && <button type="button" onClick={() => updateQuery('')} aria-label="Xóa từ khóa" className="rounded-full p-1.5 text-ink-muted transition-colors hover:bg-brand-100 hover:text-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"><X className="h-4 w-4" /></button>}
         </div>
-        <div className="flex gap-2">
-          <Button variant="outline" className="lg:hidden" onClick={() => setShowFilters((v) => !v)}>
-            <SlidersHorizontal className="h-4 w-4" /> Lọc {activeCount > 0 && `(${activeCount})`}
-          </Button>
-          <select
-            value={sort}
-            onChange={(e) => setSort(e.target.value)}
-            className="rounded-xl border border-brand-200 bg-white px-3 py-2.5 text-sm font-medium text-ink-soft outline-none focus:border-brand-400"
-          >
-            {sortOptions.map((o) => (
-              <option key={o.value} value={o.value}>{o.label}</option>
-            ))}
-          </select>
-        </div>
+      </header>
+
+      <div className="mb-4 flex items-center justify-between gap-2 lg:hidden">
+        <button
+          type="button"
+          aria-expanded={filtersOpen}
+          aria-controls="mobile-recipe-filters"
+          onClick={() => setFiltersOpen((open) => !open)}
+          className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-brand-100 bg-paper px-3.5 text-sm font-semibold text-ink shadow-sm hover:border-brand-300 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-100"
+        >
+          <SlidersHorizontal className="h-4 w-4 text-brand-600" />
+          Bộ lọc{activeFilterCount > 0 && <span className="rounded-full bg-brand-600 px-2 py-0.5 text-xs text-on-brand">{activeFilterCount}</span>}
+          <ChevronDown className={`h-4 w-4 transition-transform ${filtersOpen ? 'rotate-180' : ''}`} />
+        </button>
+        <span className="truncate text-xs text-ink-muted">Điều kiện lọc kết hợp với nhau</span>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-[280px_1fr]">
-        <aside className="hidden lg:block">
-          <div className="sticky top-20">{filterPanel}</div>
-        </aside>
-        {showFilters && <div className="lg:hidden">{filterPanel}</div>}
-
-        <div>
-          <div className="mb-4 flex items-center gap-3 text-sm text-ink-muted">
-            <span><strong className="text-ink">{filtered.length}</strong> công thức</span>
-            {activeCount > 0 && (
-              <div className="flex flex-wrap gap-1.5">
-                {diet && <Badge tone="leaf">{diet}</Badge>}
-                {category && <Badge>{category}</Badge>}
-                {difficulty && <Badge>{difficulty}</Badge>}
-              </div>
-            )}
-          </div>
-          {filtered.length === 0 ? (
-            <EmptyState
-              title="Không tìm thấy công thức phù hợp"
-              description="Thử điều chỉnh bộ lọc hoặc từ khoá tìm kiếm để khám phá nhiều món chay hơn nhé."
-              action={<Button variant="secondary" onClick={reset}>Xoá tất cả bộ lọc</Button>}
-            />
-          ) : (
-            <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-              {filtered.map((r) => (
-                <RecipeCard key={r.id} recipe={r} />
-              ))}
+      {filtersOpen && (
+        <div className="fixed inset-0 z-40 flex items-end justify-center lg:hidden">
+          <button
+            type="button"
+            aria-label="Đóng nền bộ lọc"
+            onClick={() => setFiltersOpen(false)}
+            className="modal-backdrop-enter absolute inset-0 h-full w-full bg-black/65 backdrop-blur-xs"
+          />
+          <section
+            id="mobile-recipe-filters"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Bộ lọc tìm kiếm di động"
+            className="mobile-sheet-enter relative flex max-h-[86dvh] w-full flex-col overflow-hidden rounded-t-3xl border-t border-brand-100 bg-cream shadow-2xl"
+          >
+            <div className="flex items-center justify-between border-b border-brand-100 bg-paper px-4 pt-3 pb-2.5">
+              <span aria-hidden="true" className="modal-drag-pill absolute left-1/2 top-1.5 h-1 w-10 -translate-x-1/2 rounded-full" />
+              <p className="pt-1 text-sm font-extrabold text-ink">Bộ lọc tìm kiếm</p>
+              <button
+                type="button"
+                aria-label="Đóng bộ lọc"
+                onClick={() => setFiltersOpen(false)}
+                className="flex h-8 w-8 items-center justify-center rounded-lg text-ink-muted hover:bg-brand-100 hover:text-ink"
+              >
+                <X className="h-4 w-4" />
+              </button>
             </div>
-          )}
+            <div className="flex-1 overflow-y-auto p-3">
+              <FilterPanel {...filterPanelProps} idSuffix="mobile" />
+            </div>
+            <div className="border-t border-brand-100 bg-paper p-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
+              <Button className="w-full justify-center" onClick={() => setFiltersOpen(false)}>
+                Xem kết quả{result ? ` (${result.items.length})` : ''}
+              </Button>
+            </div>
+          </section>
         </div>
+      )}
+
+      <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_250px]">
+        <section aria-label="Kết quả công thức" className="min-w-0">
+          <div className="mb-4 flex flex-col gap-2.5 rounded-2xl border border-brand-100 bg-paper px-4 py-3 shadow-sm sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-3">
+            <div>
+              <p className="text-sm font-bold text-ink">{loading ? 'Đang tìm công thức…' : 'Kết quả công thức'}</p>
+              {activeFilterCount > 1 && <p className="mt-0.5 text-xs text-ink-muted">Công thức cần đáp ứng tất cả điều kiện đang chọn.</p>}
+            </div>
+            <SortControls search={search} />
+          </div>
+
+          <ActiveFilters search={search} />
+
+          {loading ? <div role="status" aria-label="Đang tải công thức" className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 sm:gap-4 xl:grid-cols-4"><PublicRecipeSkeleton count={8} /></div>
+            : error ? <EmptyState title="Không tải được công thức" description="Kiểm tra kết nối rồi thử tải lại danh sách công thức." action={<Button variant="secondary" onClick={retry}>Thử lại</Button>} />
+              : result && result.items.length > 0 ? <>
+                <div className="grid grid-cols-2 gap-x-3.5 gap-y-5 sm:grid-cols-3 sm:gap-x-4 sm:gap-y-6 xl:grid-cols-4">
+                  {result.items.map((recipe: RecipePost) => <div key={recipe.id} className="min-w-0"><PublicRecipeCard recipe={recipe} options={options} /></div>)}
+                </div>
+                <ResultPagination search={search} />
+              </>
+                : <EmptyState title="Không tìm thấy công thức phù hợp" description="Thử đổi từ khóa hoặc điều kiện lọc để xem thêm công thức." action={<Button variant="secondary" onClick={resetFilters}>Đặt lại tìm kiếm</Button>} />}
+        </section>
+
+        <aside className="sticky top-20 hidden lg:block">
+          <div className="mb-3 flex items-center gap-2 px-1 text-sm font-bold text-ink"><Filter className="h-4 w-4 text-brand-600" />Bộ lọc tìm kiếm</div>
+          <FilterPanel {...filterPanelProps} idSuffix="desktop" />
+        </aside>
       </div>
     </PageContainer>
   );

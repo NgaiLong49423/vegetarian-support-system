@@ -1,12 +1,12 @@
 # Metadata Block Examples
 
-This reference provides examples for repositories that adopt the quote-block document metadata convention.
+This reference illustrates Category B metadata. Classify according to `docs/README.md` first; Category A has no document-management header and Category C retains functional metadata.
 
 Use repository policy first. These examples are defaults, not universal schemas.
 
 ## General Rules
 
-- Put the metadata block before the first main heading when the repository uses this convention.
+- For Category B only, place a metadata block according to repository policy and the document purpose.
 - Use repository-relative paths only.
 - Do not use local absolute paths such as `D:\...` or `file:///d:/...`.
 - Do not force all documents to share the same document version.
@@ -16,16 +16,7 @@ Use repository policy first. These examples are defaults, not universal schemas.
 
 ## README.md
 
-```markdown
-> **Document:** Project README  
-> **File:** `README.md`  
-> **Version:** v1.0.0  
-> **Created:** 2026-06-29  
-> **Last Updated:** 2026-06-29  
-> **Status:** Active  
-
-# Project Name
-```
+Category A: start with the reader-facing title or content; do not add a management metadata block or require a document-version bump. Preserve functional fields and historical entries.
 
 ## SRS.md
 
@@ -81,31 +72,11 @@ PRD and SRS may have different document versions.
 
 ## CHANGELOG.md
 
-```markdown
-> **Document:** Changelog  
-> **File:** `CHANGELOG.md`  
-> **Version:** v1.0.0  
-> **Created:** 2026-06-29  
-> **Last Updated:** 2026-06-29  
-> **Status:** Active  
-
-# Changelog
-```
-
-The changelog document version is separate from software release versions listed inside the file.
+Category A: start with the reader-facing title or content; do not add a management metadata block or require a document-version bump. Preserve functional fields and historical entries.
 
 ## CONTRIBUTING.md
 
-```markdown
-> **Document:** Contribution Guide  
-> **File:** `CONTRIBUTING.md`  
-> **Version:** v1.0.0  
-> **Created:** 2026-06-29  
-> **Last Updated:** 2026-06-29  
-> **Status:** Active  
-
-# Contributing Guide
-```
+Category A: start with the reader-facing title or content; do not add a management metadata block or require a document-version bump. Preserve functional fields and historical entries.
 
 ## AGENTS.md
 
@@ -124,18 +95,7 @@ Do not copy full requirements or workflow documents into AGENTS.md merely to mak
 
 ## Database README
 
-```markdown
-> **Document:** Database Documentation  
-> **File:** `database/README.md`  
-> **Version:** v1.0.0  
-> **Created:** 2026-06-29  
-> **Last Updated:** 2026-06-29  
-> **Status:** Active  
-
-# Database Documentation
-```
-
-Do not add this Markdown metadata block to `.sql` files unless explicitly requested.
+Category A: start with the reader-facing title or content; do not add a management metadata block or require a document-version bump. Preserve functional fields and historical entries.
 
 ## Skill Document
 
@@ -145,7 +105,8 @@ Do not add this Markdown metadata block to `.sql` files unless explicitly reques
 ---
 name: example-skill
 description: ...
-version: v1.0.0
+metadata:
+  example-version: v1.0.0
 ---
 ```
 
@@ -153,18 +114,9 @@ Do not prepend the generic document metadata block above YAML frontmatter.
 
 By default, this skill should not bulk-standardize `.agents/skills/**` internals.
 
-## Template Document
+## README Template
 
-```markdown
-> **Document:** README Template  
-> **File:** `docs/templates/README_TEMPLATE.md`  
-> **Version:** v1.0.0  
-> **Created:** 2026-06-29  
-> **Last Updated:** 2026-06-29  
-> **Status:** Template  
-
-# README Template
-```
+A reader-facing README template is Category A: start with its title or content, without a document-management header. Classify other templates by purpose and preserve functional configuration.
 
 ## Archived Document
 

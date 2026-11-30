@@ -1,217 +1,484 @@
-import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { useEffect, useState } from "react"
+
+import { Link, useNavigate } from "react-router-dom"
+
 import {
+  Activity,
   ArrowRight,
+  Bookmark,
+  CalendarDays,
+  ChefHat,
   Leaf,
   Search,
-  Sparkles,
-  Salad,
-  Soup,
-  UtensilsCrossed,
-  ChefHat,
-  CalendarCheck,
   ShoppingBasket,
-  Activity,
-} from 'lucide-react';
-import { PageContainer } from '../components/Layout';
-import { RecipeCard } from '../components/RecipeCard';
-import { PostCard } from '../components/PostCard';
-import { Badge, Button, SectionHeading } from '../components/ui';
-import { categories, posts, recipes } from '../data/mockData';
+  SlidersHorizontal,
+  Sparkles,
+} from "lucide-react"
 
-const categoryIcons = [Salad, Leaf, Soup, UtensilsCrossed];
+import { PageContainer } from "../components/Layout"
 
-const quickLinks = [
-  { icon: ChefHat, label: 'Khám phá công thức', desc: 'Hơn 1.800 món chay', to: '/kham-pha', tone: 'bg-brand-100 text-brand-600' },
-  { icon: CalendarCheck, label: 'Kế hoạch bữa ăn', desc: 'Thực đơn 7 ngày', to: '/ke-hoach', tone: 'bg-leaf-100 text-leaf-600' },
-  { icon: ShoppingBasket, label: 'Danh sách đi chợ', desc: 'Tự động tổng hợp', to: '/di-cho', tone: 'bg-amber-100 text-amber-600' },
-  { icon: Activity, label: 'Theo dõi dinh dưỡng', desc: 'Cân bằng vi chất', to: '/dinh-duong', tone: 'bg-brand-100 text-brand-600' },
-];
+import {
+  AiButton,
+  Badge,
+  BorderGlow,
+  Button,
+  Card,
+  RippleDistortion,
+} from "../components/ui"
+
+import {
+  PublicRecipeCard,
+  PublicRecipeSkeleton,
+} from "../components/PublicRecipeCard"
+
+
+import { useAuth } from "../components/AuthContext"
+
+import {
+  recipesApi,
+  type RecipeFormOptions,
+  type RecipePost,
+} from "../api/recipes"
+
+
+const shortcuts = [
+  { to: "/kham-pha", label: "Khám phá công thức", icon: ChefHat },
+
+  { to: "/ho-so", label: "Công thức đã lưu", icon: Bookmark },
+
+  { to: "/ke-hoach", label: "Lịch ăn trong tuần", icon: CalendarDays },
+
+  { to: "/di-cho", label: "Danh sách mua sắm", icon: ShoppingBasket },
+]
 
 export function Home() {
-  const navigate = useNavigate();
-  const [query, setQuery] = useState('');
+  const { account } = useAuth()
+
+  const navigate = useNavigate()
+
+  const [query, setQuery] = useState("")
+
+  const [newRecipes, setNewRecipes] = useState<RecipePost[]>([])
+
+  const [popularRecipes, setPopularRecipes] = useState<RecipePost[]>([])
+
+  const [options, setOptions] = useState<RecipeFormOptions | null>(null)
+
+  const [loading, setLoading] = useState(true)
+
+  const [newError, setNewError] = useState(false)
+
+  const [popularError, setPopularError] = useState(false)
+
+  const [retry, setRetry] = useState(0)
+
+  useEffect(() => {
+    let active = true
+
+    setLoading(true)
+
+    const base = {
+      keyword: "",
+
+      page: 0,
+
+      size: 8,
+
+      viewPeriod: "ALL_TIME" as const,
+    }
+
+    void Promise.allSettled([
+      recipesApi.searchPublic({ ...base, sort: "NEWEST" }),
+
+      recipesApi.searchPublic({ ...base, sort: "MOST_LIKED" }),
+
+      recipesApi.getFormOptions(),
+    ]).then(([latest, popular, reference]) => {
+      if (!active) return
+
+      setNewError(latest.status === "rejected")
+
+      setPopularError(popular.status === "rejected")
+
+      setNewRecipes(latest.status === "fulfilled" ? latest.value.items : [])
+
+      setPopularRecipes(
+        popular.status === "fulfilled" ? popular.value.items : [],
+      )
+
+      setOptions(reference.status === "fulfilled" ? reference.value : null)
+
+      setLoading(false)
+    })
+
+    return () => {
+      active = false
+    }
+  }, [retry])
 
   return (
     <>
-      {/* Hero */}
-      <section className="relative overflow-hidden border-b border-brand-100">
-        <div className="pointer-events-none absolute -left-20 -top-32 h-96 w-96 rounded-full bg-brand-200/30 blur-3xl" />
-        <div className="pointer-events-none absolute -right-24 top-40 h-96 w-96 rounded-full bg-amber-200/25 blur-3xl" />
-        <PageContainer className="relative py-16 text-center sm:py-24">
-          <Badge tone="brand" className="mx-auto mb-6">
+      {/* Hero with interactive water ripple distortion & grey tone */}
+      <section className="relative overflow-hidden border-b border-brand-100 bg-zinc-900 shadow-md">
+        <div className="absolute inset-0 z-0">
+          <RippleDistortion
+            src="/hero-art.jpg"
+            brushSize={110}
+            strength={0.22}
+            swirl={1}
+            rings={4}
+            grayscale={false}
+            spread={3}
+            fade={3}
+            spacing={12}
+            tint="#52525b"
+            tintAmount={0.18}
+            trigger="both"
+            quality="medium"
+          />
+        </div>
+
+        <div className="pointer-events-none absolute inset-0 z-0 bg-gradient-to-b from-zinc-800/75 via-zinc-700/65 to-zinc-900/90" />
+
+        <PageContainer className="relative z-10 py-10 text-center sm:py-20">
+          <Badge
+            tone="brand"
+            className="home-hero-badge mx-auto mb-4 shadow-sm backdrop-blur-sm"
+          >
             <Leaf className="h-3.5 w-3.5" />
-            Hệ chuẩn dinh dưỡng thuần thực vật Việt Nam
+            Mâm Xanh · Ẩm thực thuần lành
           </Badge>
-          <h1 className="mx-auto max-w-3xl text-4xl font-extrabold leading-[1.05] tracking-tight text-ink sm:text-6xl">
-            Sống Xanh An Lành,{' '}
-            <span className="bg-gradient-to-r from-brand-600 via-brand-500 to-amber-500 bg-clip-text text-transparent">
+          <h1 className="mx-auto text-2xl font-extrabold leading-[1.2] tracking-tight text-white drop-shadow-sm sm:text-5xl sm:leading-[1.15]">
+            <span className="block">Sống Xanh An Lành,</span>
+            <span className="block bg-gradient-to-r from-brand-500 via-brand-400 to-amber-400 bg-clip-text pt-1 pb-2 text-transparent">
               Cân Bằng Vi Chất
             </span>
           </h1>
-          <p className="mx-auto mt-5 max-w-2xl text-base text-ink-soft sm:text-lg">
-            Hệ sinh thái hơn 1.800+ công thức thuần thực vật được chứng nhận vi chất bởi chuyên gia.
-            Nấu ngon, đủ chất, nuôi dưỡng thân tâm và trọn vẹn an yên mỗi ngày.
+          <p className="mx-auto mt-3 max-w-2xl text-sm font-medium text-zinc-300 sm:text-base">
+            Khám phá công thức thuần thực vật và xây dựng thói quen ăn chay phù
+            hợp với bạn.
           </p>
-
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              navigate(`/kham-pha${query ? `?q=${encodeURIComponent(query)}` : ''}`);
-            }}
-            className="mx-auto mt-8 flex max-w-2xl items-center gap-2 rounded-2xl border border-brand-200 bg-white p-2 shadow-lg shadow-brand-900/5"
-          >
-            <Search className="ml-3 h-5 w-5 shrink-0 text-ink-muted" />
-            <input
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Nhập nguyên liệu sẵn có hoặc món chay bạn đang tìm kiếm..."
-              className="min-w-0 flex-1 bg-transparent px-1 py-2 text-sm text-ink outline-none placeholder:text-ink-muted"
-            />
-            <Button type="submit" size="md" className="shrink-0">
-              <Sparkles className="h-4 w-4" />
-              <span className="hidden sm:inline">Tìm với Gemini AI</span>
-              <span className="sm:hidden">Tìm</span>
-            </Button>
-          </form>
-
-          <div className="mt-5 flex flex-wrap items-center justify-center gap-2 text-xs text-ink-muted">
-            <span className="font-semibold">Gợi ý:</span>
-            {['Đậu hũ sốt nấm', 'Phở chay', 'Salad quinoa', 'Cà ri chay'].map((s) => (
-              <button
-                key={s}
-                onClick={() => navigate(`/kham-pha?q=${encodeURIComponent(s)}`)}
-                className="rounded-full border border-brand-100 bg-white px-3 py-1 font-medium transition-colors hover:border-brand-300 hover:text-brand-600"
-              >
-                {s}
-              </button>
-            ))}
-          </div>
         </PageContainer>
       </section>
 
-      {/* Categories */}
-      <PageContainer className="py-14">
-        <SectionHeading
-          eyebrow="Chế độ ăn phù hợp"
-          title="Chế độ chay phù hợp với bạn"
-          action={
-            <Link to="/kham-pha" className="hidden items-center gap-1 text-sm font-semibold text-brand-600 hover:text-brand-700 sm:inline-flex">
-              Xem tất cả <ArrowRight className="h-4 w-4" />
-            </Link>
-          }
-        />
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {categories.map((cat, i) => {
-            const Icon = categoryIcons[i];
-            return (
-              <Link
-                key={cat.id}
-                to="/kham-pha"
-                className="group rounded-2xl border border-brand-100 bg-white p-5 transition-all hover:-translate-y-1 hover:border-brand-200 hover:shadow-lg hover:shadow-brand-900/5"
+      {/* Main dashboard with ambient background & spacious balanced layout */}
+      <div className="relative overflow-hidden">
+        <PageContainer className="relative z-10 space-y-5 py-6 sm:space-y-7 sm:py-10 pb-10 sm:pb-16">
+          {/* Row 1: Search + BorderGlow AI Assistant (8 cols) & User Kitchen Shortcuts (4 cols) */}
+          <div className="grid items-stretch gap-6 lg:grid-cols-12">
+            <div className="flex flex-col justify-between gap-6 lg:col-span-8">
+              <Card className="p-4 sm:p-7">
+                <h2 className="text-xl font-bold tracking-tight text-ink sm:text-2xl">
+                  Hôm nay bạn muốn nấu gì?
+                </h2>
+                <p className="mt-1.5 text-sm leading-6 text-ink-muted">
+                  Một bữa chay ngon bắt đầu từ nguyên liệu bạn có.
+                </p>
+                <form
+                  onSubmit={(event) => {
+                    event.preventDefault()
+
+                    navigate(
+                      `/kham-pha${
+                        query.trim()
+                          ? `?q=${encodeURIComponent(query.trim())}`
+                          : ""
+                      }`,
+                    )
+                  }}
+                  className="mt-4 flex items-center gap-2 rounded-full border border-brand-200 bg-cream-soft pl-4 pr-2"
+                >
+                  <Search className="h-4 w-4 shrink-0 text-ink-muted" />
+                  <input
+                    aria-label="Tìm công thức trang chủ"
+                    value={query}
+                    onChange={(event) => setQuery(event.target.value)}
+                    placeholder="Tìm món hoặc nguyên liệu..."
+                    className="min-w-0 flex-1 bg-transparent py-3.5 text-sm text-ink outline-none placeholder:text-ink-muted"
+                  />
+                  <AiButton type="submit" size="sm">
+                    Tìm
+                  </AiButton>
+                </form>
+                {options && (
+                  <div className="mobile-scroll-x mt-4 flex flex-nowrap gap-2 pb-1 sm:flex-wrap sm:pb-0">
+                    {options.vegetarianTypes.map((choice) => (
+                      <Link
+                        key={choice.code}
+                        to={`/kham-pha?vegetarianType=${encodeURIComponent(choice.code)}`}
+                        className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-brand-200 bg-cream-soft/60 px-3 py-1.5 text-xs font-medium text-ink-soft transition-colors hover:border-brand-600 hover:text-brand-600"
+                      >
+                        <Leaf className="h-3.5 w-3.5 text-leaf-700" />
+                        {choice.label}
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </Card>
+
+              <BorderGlow
+                data-testid="border-glow-card"
+                borderRadius={20}
+                backgroundColor="var(--color-paper)"
+                orbitSpeed={8}
+                className="p-6"
               >
-                <div className="mb-4 flex items-center justify-between">
-                  <span className={`flex h-11 w-11 items-center justify-center rounded-xl ${cat.tone === 'leaf' ? 'bg-leaf-100 text-leaf-600' : 'bg-brand-100 text-brand-600'}`}>
-                    <Icon className="h-[22px] w-[22px]" />
+                <div className="relative flex flex-col items-start gap-4 sm:flex-row sm:items-center">
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-brand-600 text-on-brand shadow-lg shadow-brand-600/30">
+                    <Sparkles className="h-6 w-6" />
                   </span>
-                  <Badge tone={cat.tone === 'leaf' ? 'leaf' : 'brand'}>{cat.count} món</Badge>
+                  <div className="flex-1">
+                    <h3 className="text-base font-extrabold text-ink sm:text-lg">
+                      Trợ lý dinh dưỡng và gợi ý thực đơn
+                    </h3>
+                    <p className="mt-1 text-xs leading-5 text-ink-soft sm:text-sm">
+                      Phân bổ món ăn hài hòa cho cả 3 bữa, cân bằng năng lượng
+                      và dưỡng chất phù hợp với bạn.
+                    </p>
+                  </div>
+                  <AiButton size="sm" className="w-full justify-center sm:w-auto" onClick={() => navigate("/ke-hoach")}>
+                    Gợi ý thực đơn của tôi
+                  </AiButton>
                 </div>
-                <h3 className="mb-1 font-bold text-ink group-hover:text-brand-700">{cat.name}</h3>
-                <p className="text-sm text-ink-muted">{cat.desc}</p>
-              </Link>
-            );
-          })}
-        </div>
-      </PageContainer>
-
-      {/* AI banner */}
-      <PageContainer>
-        <div className="relative overflow-hidden rounded-3xl border border-brand-200 bg-gradient-to-r from-brand-50 via-white to-amber-50 p-8 sm:p-10">
-          <div className="pointer-events-none absolute -right-10 -top-10 h-48 w-48 rounded-full bg-brand-200/30 blur-2xl" />
-          <div className="relative flex flex-col items-start gap-6 lg:flex-row lg:items-center">
-            <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-brand-600 text-white shadow-lg shadow-brand-600/30">
-              <Sparkles className="h-7 w-7" />
-            </span>
-            <div className="flex-1">
-              <h3 className="text-xl font-extrabold text-ink sm:text-2xl">
-                Không biết hôm nay ăn gì? Trợ lý Gemini AI hỗ trợ tận tay!
-              </h3>
-              <p className="mt-1 text-sm text-ink-soft">
-                Gợi ý thực đơn cân bằng vi chất dựa trên nguyên liệu sẵn có và sở thích của bạn.
-              </p>
+              </BorderGlow>
             </div>
-            <div className="flex flex-wrap gap-3">
-              <Button variant="outline" onClick={() => navigate('/kham-pha')}>Khám phá ngay</Button>
-              <Button onClick={() => navigate('/ke-hoach')}>
-                <Sparkles className="h-4 w-4" /> Gợi ý thực đơn của tôi
-              </Button>
-            </div>
-          </div>
-        </div>
-      </PageContainer>
 
-      {/* Quick links */}
-      <PageContainer className="py-14">
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {quickLinks.map((q) => (
-            <Link
-              key={q.label}
-              to={q.to}
-              className="group flex items-center gap-4 rounded-2xl border border-brand-100 bg-white p-4 transition-all hover:-translate-y-0.5 hover:border-brand-200 hover:shadow-md"
-            >
-              <span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl ${q.tone}`}>
-                <q.icon className="h-6 w-6" />
-              </span>
-              <div>
-                <p className="font-bold text-ink group-hover:text-brand-700">{q.label}</p>
-                <p className="text-xs text-ink-muted">{q.desc}</p>
+            <Card className="flex flex-col justify-between p-4 sm:p-6 lg:col-span-4">
+              <div className="flex items-center gap-4 border-b border-brand-100 pb-5">
+                {account?.avatarUrl ? (
+                  <img
+                    src={account.avatarUrl}
+                    alt=""
+                    className="h-14 w-14 shrink-0 rounded-full object-cover ring-2 ring-brand-200"
+                  />
+                ) : (
+                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-raised text-xl font-semibold text-brand-600">
+                    {account?.displayName.trim().charAt(0).toUpperCase() ?? (
+                      <Leaf className="h-6 w-6" />
+                    )}
+                  </div>
+                )}
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-base font-bold text-ink">
+                    {account?.displayName ?? "Chào bạn đến Mâm Xanh"}
+                  </p>
+                  <p className="mt-0.5 text-xs leading-5 text-ink-muted">
+                    {account
+                      ? account.role === "EXPERT"
+                        ? "Chuyên gia ẩm thực"
+                        : account.role === "ADMIN"
+                          ? "Quản trị viên"
+                          : "Góc bếp của bạn"
+                      : "Khám phá món chay cho bữa ăn mỗi ngày."}
+                  </p>
+                  {!account && (
+                    <Link
+                      to="/dang-nhap"
+                      className="mt-2.5 inline-block rounded-full bg-brand-600 px-4 py-1.5 text-xs font-semibold text-on-brand hover:bg-brand-500"
+                    >
+                      Đăng nhập tài khoản
+                    </Link>
+                  )}
+                </div>
               </div>
-              <ArrowRight className="ml-auto h-4 w-4 text-ink-muted transition-transform group-hover:translate-x-1 group-hover:text-brand-600" />
-            </Link>
-          ))}
-        </div>
-      </PageContainer>
 
-      {/* Featured recipes */}
-      <PageContainer>
-        <SectionHeading
-          eyebrow="Thực đơn hay tuyển"
-          title="Thực đơn thay tinh tuyển"
-          action={
-            <Link to="/kham-pha" className="hidden items-center gap-1 text-sm font-semibold text-brand-600 hover:text-brand-700 sm:inline-flex">
-              Xem tất cả <ArrowRight className="h-4 w-4" />
-            </Link>
-          }
-        />
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {recipes.map((r) => (
-            <RecipeCard key={r.id} recipe={r} />
-          ))}
-        </div>
-        <div className="mt-8 flex justify-center">
-          <Button variant="outline" size="lg" onClick={() => navigate('/kham-pha')}>
-            Xem thêm 34 công thức khác
-          </Button>
-        </div>
-      </PageContainer>
+              <div className="mt-5">
+                <h2 className="mb-3 text-sm font-semibold text-ink">
+                  Góc bếp của tôi
+                </h2>
+                <nav
+                  aria-label="Lối tắt trang chủ"
+                  className="grid grid-cols-2 gap-2.5"
+                >
+                  {shortcuts.map((shortcut) => (
+                    <Link
+                      key={shortcut.to}
+                      to={shortcut.to}
+                      className="flex flex-col items-start gap-2 rounded-xl border border-brand-100 bg-cream-soft/70 p-3.5 text-xs font-medium text-ink-soft transition-colors hover:border-brand-300 hover:bg-raised hover:text-brand-600"
+                    >
+                      <shortcut.icon className="h-4 w-4 text-brand-600" />
+                      <span>{shortcut.label}</span>
+                    </Link>
+                  ))}
+                </nav>
+              </div>
+            </Card>
+          </div>
 
-      {/* Blog */}
-      <PageContainer className="py-14">
-        <SectionHeading
-          eyebrow="Kiến thức cộng đồng"
-          title={<>Bài viết blog chay <span className="text-brand-600">hot nhất</span></>}
-          action={
-            <Link to="/cong-dong" className="hidden items-center gap-1 text-sm font-semibold text-brand-600 hover:text-brand-700 sm:inline-flex">
-              Xem tất cả bài viết <ArrowRight className="h-4 w-4" />
-            </Link>
-          }
-        />
-        <div className="grid gap-5 md:grid-cols-3">
-          {posts.map((p) => (
-            <PostCard key={p.id} post={p} />
-          ))}
-        </div>
-      </PageContainer>
+          {/* Row 2: 3 Equal Feature Cards across full width */}
+          <div className="grid gap-6 md:grid-cols-3">
+            <Card hover className="flex flex-col justify-between p-6">
+              <div>
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-100 text-brand-600">
+                  <CalendarDays className="h-5 w-5" />
+                </div>
+                <h2 className="mt-4 text-base font-bold text-ink">
+                  Bữa ăn cho cả tuần
+                </h2>
+                <p className="mt-1.5 text-xs leading-5 text-ink-muted sm:text-sm">
+                  Xem lịch ăn và những công thức đã được lên kế hoạch cho cả gia
+                  đình.
+                </p>
+              </div>
+              <Link
+                to="/ke-hoach"
+                className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-brand-600 hover:text-brand-500 sm:text-sm"
+              >
+                Mở lịch ăn
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </Card>
+
+            <Card hover className="flex flex-col justify-between p-6">
+              <div>
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-leaf-100 text-leaf-700">
+                  <Activity className="h-5 w-5" />
+                </div>
+                <h2 className="mt-4 text-base font-bold text-ink">
+                  Hiểu nhu cầu dinh dưỡng
+                </h2>
+                <p className="mt-1.5 text-xs leading-5 text-ink-muted sm:text-sm">
+                  Khai báo hồ sơ để xem các chỉ số BMI, BMR, TDEE và nhu cầu
+                  tham khảo cá nhân.
+                </p>
+              </div>
+              <Link
+                to="/ho-so/dinh-duong"
+                className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-brand-600 hover:text-brand-500 sm:text-sm"
+              >
+                Hồ sơ dinh dưỡng →
+              </Link>
+            </Card>
+
+            <Card hover className="flex flex-col justify-between p-6">
+              <div>
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-raised text-ink-soft">
+                  <SlidersHorizontal className="h-5 w-5" />
+                </div>
+                <h2 className="mt-4 text-base font-bold text-ink">
+                  Khẩu vị của bạn
+                </h2>
+                <p className="mt-1.5 text-xs leading-5 text-ink-muted sm:text-sm">
+                  Lưu những nguyên liệu cần tránh và sở thích ăn uống trong hồ
+                  sơ.
+                </p>
+              </div>
+              <Link
+                to="/ho-so/so-thich-an-uong"
+                className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-brand-600 hover:text-brand-500 sm:text-sm"
+              >
+                Mở sở thích ăn uống
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </Card>
+          </div>
+
+          {/* Row 3 & Row 4: Full-width Recipe Collections */}
+          <RecipeCollection
+            title="Bài đăng mới từ cộng đồng"
+            ariaLabel="Mới từ cộng đồng"
+            recipes={newRecipes}
+            options={options}
+            loading={loading}
+            error={newError}
+            onRetry={() => setRetry((value) => value + 1)}
+          />
+          <RecipeCollection
+            title="Được yêu thích"
+            recipes={popularRecipes}
+            options={options}
+            loading={loading}
+            error={popularError}
+            onRetry={() => setRetry((value) => value + 1)}
+            popular
+          />
+        </PageContainer>
+      </div>
     </>
-  );
+  )
+}
+
+function RecipeCollection({
+  title,
+
+  ariaLabel,
+
+  recipes,
+
+  options,
+
+  loading,
+
+  error,
+
+  onRetry,
+
+  popular = false,
+}: {
+  title: string
+
+  ariaLabel?: string
+
+  recipes: RecipePost[]
+
+  options: RecipeFormOptions | null
+
+  loading: boolean
+
+  error: boolean
+
+  onRetry: () => void
+
+  popular?: boolean
+}) {
+  return (
+    <Card className="p-6 sm:p-7">
+      <div className="mb-5 flex items-center justify-between gap-3">
+        <h2 className="text-lg font-bold text-ink">{title}</h2>
+        <Link
+          to={`/kham-pha${popular ? "?sort=MOST_LIKED" : ""}`}
+          className="shrink-0 text-xs font-semibold text-ink-muted hover:text-brand-600 sm:text-sm"
+        >
+          Xem tất cả
+        </Link>
+      </div>
+      {error ? (
+        <div role="alert" className="py-6 text-xs text-ink-muted sm:text-sm">
+          <p>Không tải được công thức. Vui lòng thử lại.</p>
+          <button
+            type="button"
+            onClick={onRetry}
+            className="mt-2 font-semibold text-brand-600"
+          >
+            Thử lại
+          </button>
+        </div>
+      ) : loading ? (
+        <div
+          role="status"
+          aria-label="Đang tải công thức"
+          className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4"
+        >
+          <PublicRecipeSkeleton count={4} />
+        </div>
+      ) : recipes.length ? (
+        <div
+          aria-label={ariaLabel ?? title}
+          className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4"
+        >
+          {recipes.slice(0, 4).map((recipe) => (
+            <PublicRecipeCard
+              key={recipe.id}
+              recipe={recipe}
+              options={options}
+            />
+          ))}
+        </div>
+      ) : (
+        <p className="py-10 text-center text-xs text-ink-muted sm:text-sm">
+          Chưa có công thức công khai trong bộ sưu tập này.
+        </p>
+      )}
+    </Card>
+  )
 }

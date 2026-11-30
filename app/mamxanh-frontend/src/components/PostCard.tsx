@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Heart, MessageCircle, Clock } from 'lucide-react';
+import { MessageCircle, Clock } from 'lucide-react';
 import type { Post } from '../types';
 import { Badge } from './ui';
 
@@ -7,7 +7,7 @@ export function PostCard({ post, horizontal = false }: { post: Post; horizontal?
   return (
     <Link
       to={`/bai-viet/${post.slug}`}
-      className={`group flex overflow-hidden rounded-2xl border border-brand-100 bg-white transition-all hover:-translate-y-1 hover:border-brand-200 hover:shadow-xl hover:shadow-brand-900/5 ${
+      className={`group flex overflow-hidden rounded-2xl border border-brand-100 bg-paper transition-all hover:-translate-y-1 hover:border-brand-200 hover:shadow-xl hover:shadow-brand-900/5 ${
         horizontal ? 'flex-col sm:flex-row' : 'flex-col'
       }`}
     >
@@ -28,18 +28,15 @@ export function PostCard({ post, horizontal = false }: { post: Post; horizontal?
             </Badge>
           ))}
         </div>
-        <h3 className="mb-2 line-clamp-2 font-bold leading-snug text-ink transition-colors group-hover:text-brand-700">
+        <h3 className="mb-2 line-clamp-2 min-h-11 font-bold leading-snug text-ink transition-colors group-hover:text-brand-700">
           {post.title}
         </h3>
-        <p className="mb-4 line-clamp-2 text-sm text-ink-muted">{post.excerpt}</p>
+        <p className="mb-4 line-clamp-2 min-h-10 text-sm text-ink-muted">{post.excerpt}</p>
         <div className="mt-auto flex items-center gap-2 border-t border-brand-50 pt-3 text-xs text-ink-muted">
           <img src={post.author.avatar} alt="" className="h-6 w-6 rounded-full object-cover" />
           <span className="font-medium text-ink-soft">{post.author.name}</span>
           <span className="ml-auto inline-flex items-center gap-1">
             <Clock className="h-3.5 w-3.5" /> {post.readTime}′
-          </span>
-          <span className="inline-flex items-center gap-1">
-            <Heart className="h-3.5 w-3.5" /> {post.likes}
           </span>
           <span className="inline-flex items-center gap-1">
             <MessageCircle className="h-3.5 w-3.5" /> {post.comments}

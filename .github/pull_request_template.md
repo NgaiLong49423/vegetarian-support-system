@@ -1,23 +1,21 @@
-> **Document:** Pull Request Template  
-> **File:** `.github/pull_request_template.md`  
-> **Version:** v2.1.0
-> **Created:** 2026-06-14  
-> **Last Updated:** 2026-09-19
-> **Status:** Template  
-
 # Pull Request
 
 Bắt buộc dùng template này, giữ các mục và checklist; không tự thay bằng format mới. Mục không áp dụng xử lý theo chỉ dẫn bên dưới hoặc ghi `Không áp dụng` kèm lý do.
 
-Quy tắc áp dụng: [CONTRIBUTING.md](../CONTRIBUTING.md#workflow-làm-việc-nhóm). Với PR vào `develop`, review/approval và GitHub Actions không bắt buộc; PR vào `main` phải đạt cổng bên dưới.
+Quy tắc áp dụng: [CONTRIBUTING.md](../CONTRIBUTING.md#workflow-làm-việc-nhóm). PR vào `develop` phải pass [required validation checks](../CONTRIBUTING.md#develop-required-checks) và review gate hiện hành; PR vào `main` phải đạt cổng bên dưới. Workflow YAML không tự bật GitHub required-check settings.
 
 ## Tóm tắt và phạm vi
 
 - Thay đổi và lý do:
-- FR/Issue liên quan: `Refs #<issue-number>`
+- FR/Issue liên quan: `Refs #<issue-number>` nếu PR triển khai Issue; nếu không, ghi `Refs: N/A`
+- Reason nếu dùng `Refs: N/A` (nêu rõ không có Issue chịu trách nhiệm và scope):
 - Dependency/blocker hoặc phần chưa kiểm tra:
 
-Dùng `Refs` cho cả hai nhánh; đóng Issue sau nghiệm thu local trên `main`, không dùng closing keywords để đóng ngay khi merge.
+Dùng `Refs` cho cả hai nhánh nếu PR triển khai Issue; công việc độc lập không thuộc Issue nào dùng `Refs: N/A` kèm lý do. Đóng Issue sau nghiệm thu local trên `main`, không dùng closing keywords để đóng ngay khi merge.
+
+Tuân thủ [1 implementation Issue = 1 implementation PR](../CONTRIBUTING.md#implementation-issue-pr). Khi nhánh thực hiện một Issue đã được giao, PR phải liên kết Issue đó. Với công việc độc lập không được giao dưới Issue (ví dụ setup hoặc UI/design polish), ghi `Refs: N/A` và giải thích scope; không tạo Issue chỉ để đáp ứng mẫu PR. Không dùng `N/A` để né hoặc chia nhỏ một Issue hiện có.
+
+Ví dụ: `Refs: N/A` cùng `Reason: Standalone Frontend design refinement; no GitHub Issue is assigned to this work.`
 
 ## Bằng chứng kiểm tra
 
@@ -32,10 +30,21 @@ Thêm screenshot/video khi có thay đổi UI. Không ghi test pass nếu chưa 
 
 ## Checklist chung
 
-- [ ] Thay đổi truy về đúng FR/Issue và scope đã thống nhất
+- [ ] Nếu triển khai Issue, PR liên kết đúng Issue và scope đã thống nhất; nếu không thuộc Issue nào, đã ghi `Refs: N/A` cùng lý do
 - [ ] Đã ghi kết quả tự kiểm tra và phần còn chưa kiểm tra
 - [ ] Không có secret, `.env`, credential, file build/cá nhân
 - [ ] Tài liệu/contract/migration liên quan được cập nhật khi áp dụng
+
+## Đồng bộ trước khi merge vào `develop`
+
+Chỉ áp dụng cho PR hướng vào `develop`; không phải checklist cho PR `develop` → `main`. Xem [Develop integration baseline và đồng bộ PR](../CONTRIBUTING.md#develop-integration-baseline).
+
+- [ ] Branch đã được kiểm tra/sync với integration baseline `develop` hiện hành trước merge.
+- [ ] Git conflicts và semantic conflicts phát sinh sau sync đã được xử lý.
+- [ ] Flyway migration version đã được kiểm tra lại nếu PR có migration.
+- [ ] Verification phù hợp với scope đã chạy lại sau lần synchronization cuối có ảnh hưởng tới feature.
+- [ ] Nếu thay đổi ảnh hưởng FE/BE, Dockerfile, Compose, runtime config hoặc database initialization: đã kiểm tra bằng root Docker Compose; nếu không chạy được local thì ghi rõ blocker và chưa xác minh.
+- [ ] Required Frontend/Backend/Docker Development/Sonar và CodeQL checks liên quan pass trên commit cập nhật; thất bại/skip chưa được coi là pass. Review gate hiện hành đã đáp ứng.
 
 ## Cổng PR vào `main`
 

@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.vercel/
+.env*
+.vite/
+playwright-report/
+test-results/
+.nyc_output/
+coverage/
+*.log
+.idea/
+.vscode/
+.git/
+.gitignore
+Dockerfile*

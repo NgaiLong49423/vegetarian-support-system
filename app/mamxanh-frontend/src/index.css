@@ -1,5 +1,27 @@
 @import 'tailwindcss';
 
+/* Assistant prose only: keep consent/confirmation controls outside these selectors. */
+.ai-message-markdown { line-height: 1.75; }
+.ai-message-markdown p { margin-block: .65rem; }
+.ai-message-markdown > :first-child { margin-top: 0; }
+.ai-message-markdown > :last-child { margin-bottom: 0; }
+.ai-message-markdown :is(h1,h2,h3,h4,h5,h6) { margin-block: 1rem .4rem; font-weight: 700; line-height: 1.4; }
+.ai-message-markdown h1 { font-size: 1.2em; }
+.ai-message-markdown h2 { font-size: 1.1em; }
+.ai-message-markdown :is(h3,h4,h5,h6) { font-size: 1em; }
+.ai-message-markdown :is(ul,ol) { margin-block: .6rem; padding-inline-start: 1.5rem; }
+.ai-message-markdown ul { list-style-type: disc; }
+.ai-message-markdown ol { list-style-type: decimal; }
+.ai-message-markdown li { margin-block: .25rem; }
+.ai-message-markdown li > p { margin-block: .25rem; }
+.ai-message-markdown li > :is(ul,ol) { margin-block: .25rem; }
+.ai-message-markdown strong { font-weight: 700; }
+.ai-message-markdown em { font-style: italic; }
+.ai-message-markdown blockquote { border-inline-start: 3px solid var(--color-brand-200); padding-inline-start: .8rem; margin-block: .75rem; }
+.ai-message-markdown pre { max-width: 100%; overflow-x: auto; white-space: pre-wrap; padding: .75rem; margin-block: .75rem; border-radius: .5rem; background: var(--color-paper); }
+.ai-message-markdown code { font-size: .9em; white-space: break-spaces; }
+.ai-message-markdown hr { margin-block: 1rem; border-color: var(--color-brand-200); }
+
 @font-face {
   font-family: 'Plus Jakarta Sans';
   font-style: normal;
@@ -9,46 +31,146 @@
 }
 
 @theme {
-  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Be Vietnam Pro', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
-  /* Warm neutrals */
-  --color-cream: #fffaf5;
-  --color-cream-soft: #fff7ed;
-  --color-paper: #ffffff;
-  --color-ink: #1e1b1a;
-  --color-ink-soft: #5a4138;
-  --color-ink-muted: #8e7166;
+  /* Dark workspace neutrals */
+  --color-cream: #101010;
+  --color-cream-soft: #1b1b1b;
+  --color-paper: #292929;
+  --color-raised: #353535;
+  --color-surface: #242424;
+  --color-elevated: #353535;
+  --color-ink: #f4f4f4;
+  --color-ink-soft: #dedede;
+  --color-ink-muted: #b0b0b0;
+  --color-on-brand: #171717;
+
+  /* Header & Footer navigation frame */
+  --color-header: #181818;
+  --color-header-border: #2e2e2e;
+  --color-footer: #141414;
+  --color-footer-border: #2a2a2a;
 
   /* Orange accent (primary) */
-  --color-brand-50: #fff7ed;
-  --color-brand-100: #ffedd5;
-  --color-brand-200: #fed7aa;
-  --color-brand-300: #fdba74;
-  --color-brand-500: #f97316;
-  --color-brand-600: #ea580c;
-  --color-brand-700: #c2410c;
-  --color-brand-900: #7c2d12;
+  --color-brand-50: #242424;
+  --color-brand-100: #363636;
+  --color-brand-200: #4a4a4a;
+  --color-brand-300: #797979;
+  --color-brand-400: #e78522;
+  --color-brand-500: #ffad4d;
+  --color-brand-600: #ff9b30;
+  --color-brand-700: #ffc170;
+  --color-brand-800: #ffd18e;
+  --color-brand-900: #ffdeb2;
 
   /* Green (vegetarian / brand mark) */
-  --color-leaf-50: #f0fdf4;
-  --color-leaf-100: #dcfce7;
-  --color-leaf-500: #22c55e;
-  --color-leaf-600: #16a34a;
-  --color-leaf-700: #15803d;
+  --color-leaf-50: #203027;
+  --color-leaf-100: #2b4033;
+  --color-leaf-300: #4d795c;
+  --color-leaf-400: #76b28c;
+  --color-leaf-500: #237c46;
+  --color-leaf-600: #25834a;
+  --color-leaf-700: #a6e4bd;
+  --color-leaf-800: #c7f2d6;
 
   --radius-card: 16px;
 }
 
 html {
   scroll-behavior: smooth;
+  color-scheme: dark;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --color-cream: #f7f5f0;
+  --color-cream-soft: #fffefa;
+  --color-paper: #ffffff;
+  --color-raised: #f0eee8;
+  --color-surface: #ffffff;
+  --color-elevated: #ffffff;
+  --color-ink: #242720;
+  --color-ink-soft: #454a40;
+  --color-ink-muted: #73786f;
+  --color-on-brand: #ffffff;
+
+  --color-header: #eae4d8;
+  --color-header-border: #dcd4c5;
+  --color-footer: #e4ddd0;
+  --color-footer-border: #d8cfbf;
+
+  --color-brand-50: #fff3e8;
+  --color-brand-100: #ffe4ce;
+  --color-brand-200: #ffd0a6;
+  --color-brand-300: #c94f0a;
+  --color-brand-400: #bd4608;
+  --color-brand-500: #b84808;
+  --color-brand-600: #aa4008;
+  --color-brand-700: #963808;
+  --color-brand-800: #732d0b;
+  --color-brand-900: #57230a;
+
+  --color-leaf-50: #e9f7ed;
+  --color-leaf-100: #d5f0dd;
+  --color-leaf-300: #8fcea0;
+  --color-leaf-400: #5eb677;
+  --color-leaf-500: #32924f;
+  --color-leaf-600: #267b40;
+  --color-leaf-700: #206537;
+  --color-leaf-800: #1b512d;
 }
 
 body {
   font-family: var(--font-sans);
-  background: linear-gradient(180deg, #fffaf5 0%, #fff7ed 100%);
-  background-attachment: fixed;
+  background: var(--color-cream);
   color: var(--color-ink);
   -webkit-font-smoothing: antialiased;
+}
+
+:root {
+  accent-color: var(--color-brand-600);
+}
+
+button, a, input, select, textarea {
+  -webkit-tap-highlight-color: transparent;
+  font-family: inherit;
+  accent-color: var(--color-brand-600);
+}
+
+select, option, optgroup {
+  font-family: inherit;
+}
+
+select option {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+button:focus-visible, a:focus-visible {
+  outline: 2px solid var(--color-brand-600);
+  outline-offset: 3px;
+}
+
+button:not(:disabled), a { cursor: pointer; }
+
+.food-app select, .food-app input, .food-app textarea {
+  color-scheme: inherit;
+}
+
+.food-app input::placeholder,
+.food-app textarea::placeholder {
+  color: var(--color-ink-muted);
+  opacity: 0.85;
+}
+
+::selection {
+  background-color: var(--color-brand-600);
+  color: var(--color-on-brand);
 }
 
 /* Thin scrollbars for planner horizontal areas */
@@ -59,4 +181,1631 @@ body {
 .scrollbar-thin::-webkit-scrollbar-thumb {
   background: var(--color-brand-200);
   border-radius: 9999px;
+}
+
+/* ==========================================================================
+   Drawer Left Menu - Interactive Focus Hover Effect
+   ========================================================================== */
+.drawer-nav-item {
+  position: relative;
+  transition: all 300ms cubic-bezier(0.4, 0, 0.2, 1);
+  transform-origin: center center;
+  will-change: transform, filter, opacity;
+}
+
+/* Vạch indicator màu cam bên mép trái khi hover/focus */
+.drawer-nav-item::before {
+  content: "";
+  position: absolute;
+  top: 15%;
+  left: 0;
+  width: 4px;
+  height: 70%;
+  background-color: var(--color-brand-600);
+  border-radius: 0 4px 4px 0;
+  opacity: 0;
+  transform: scaleY(0.3);
+  transition: all 250ms ease;
+}
+
+.drawer-nav-item:hover::before,
+.drawer-nav-item:focus-visible::before {
+  opacity: 1;
+  transform: scaleY(1);
+}
+
+/* Khi mục đang active (đã có nền cam), không hiển thị vạch indicator */
+.drawer-nav-item.is-active::before {
+  opacity: 0;
+}
+
+@page {
+  size: A4;
+  margin: 14mm;
+}
+
+@media print {
+  html, body {
+    color-scheme: light;
+    background: #fff !important;
+    color: #1e1b1a;
+  }
+
+  body * {
+    visibility: hidden !important;
+  }
+
+  .recipe-detail-page,
+  .recipe-detail-page * {
+    visibility: visible !important;
+  }
+
+  .recipe-detail-page {
+    color-scheme: light;
+    --color-ink: #1e1b1a;
+    --color-ink-soft: #45403b;
+    --color-ink-muted: #666;
+    --color-paper: #fff;
+    --color-brand-50: #f5f5f5;
+    --color-brand-100: #e5e5e5;
+    --color-brand-600: #ba4a00;
+    --color-brand-700: #963c00;
+    --color-leaf-700: #246437;
+    color: var(--color-ink);
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #fff !important;
+  }
+
+  .recipe-detail-no-print {
+    display: none !important;
+  }
+
+  .recipe-detail-page .rounded-2xl {
+    border-color: #e5e7eb !important;
+    box-shadow: none !important;
+  }
+
+  .recipe-detail-page h1,
+  .recipe-detail-page h2,
+  .recipe-detail-page li {
+    break-after: avoid;
+  }
+
+  .recipe-detail-page img {
+    max-height: 95mm;
+    object-fit: contain;
+  }
+}
+
+/* Khi di chuột vào 1 item trong menu: các item còn lại sẽ mờ nhẹ và co lại */
+.drawer-nav-menu:has(.drawer-nav-item:hover) .drawer-nav-item:not(:hover) {
+  transition: all 300ms cubic-bezier(0.4, 0, 0.2, 1);
+  filter: blur(1px);
+  transform: scale(0.96, 0.96);
+  opacity: 0.7;
+}
+
+/* Mục được hover phóng to nhẹ, sắc nét và nổi bật */
+.drawer-nav-item:hover {
+  filter: blur(0);
+  transform: scale(1.02, 1.02);
+  opacity: 1;
+  z-index: 10;
+}
+
+.drawer-nav-item svg {
+  transition: transform 300ms ease;
+}
+
+.drawer-nav-item:hover svg {
+  transform: scale(1.1);
+}
+
+/* ==========================================================================
+   Drawer Backdrop & Sliding Panel Animations
+   ========================================================================== */
+.drawer-backdrop {
+  transition: opacity 320ms cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: opacity;
+}
+
+.drawer-panel {
+  transition: transform 340ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+/* ==========================================================================
+   Menu Toggle Button - Elastic Hover Motion & Animated Lines
+   ========================================================================== */
+.menu-btn-animated {
+  transition: all 250ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  will-change: transform;
+}
+
+.menu-btn-animated:hover {
+  transform: translateX(3px) scale(1.06);
+}
+
+.menu-btn-animated:active {
+  transform: scale(0.92);
+}
+
+.menu-btn-line {
+  transition: all 260ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  will-change: transform, width;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drawer-nav-item,
+  .drawer-nav-menu:has(.drawer-nav-item:hover) .drawer-nav-item:not(:hover),
+  .drawer-backdrop,
+  .drawer-panel,
+  .menu-btn-animated,
+  .menu-btn-line,
+  .heart-container,
+  .heart-container .svg-filled,
+  .heart-container .svg-celebrate {
+    transition: none !important;
+    transform: none !important;
+    animation: none !important;
+    filter: none !important;
+    opacity: 1 !important;
+  }
+}
+
+/* ==========================================================================
+   Animated Heart Like / Favorite Checkbox
+   ========================================================================== */
+.heart-container {
+  --heart-color: rgb(255, 91, 137);
+  position: relative;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  transition: transform 0.3s ease;
+  user-select: none;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+.heart-container .checkbox {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  z-index: 20;
+  cursor: pointer;
+  margin: 0;
+}
+
+.heart-container .svg-container {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  pointer-events: none;
+}
+
+.heart-container .svg-outline,
+.heart-container .svg-filled {
+  fill: var(--heart-color);
+  position: absolute;
+  width: 60%;
+  height: 60%;
+  pointer-events: none;
+}
+
+.heart-container .svg-filled {
+  animation: keyframes-svg-filled 1s;
+  display: none;
+}
+
+.heart-container .svg-celebrate {
+  position: absolute;
+  width: 180%;
+  height: 180%;
+  animation: keyframes-svg-celebrate 0.5s;
+  animation-fill-mode: forwards;
+  display: none;
+  stroke: var(--heart-color);
+  fill: var(--heart-color);
+  stroke-width: 2px;
+  pointer-events: none;
+}
+
+.heart-container .checkbox:checked ~ .svg-container .svg-filled,
+.heart-container.is-checked .svg-container .svg-filled {
+  display: block;
+}
+
+.heart-container .checkbox:checked ~ .svg-container .svg-celebrate,
+.heart-container.is-checked .svg-container .svg-celebrate {
+  display: block;
+}
+
+.heart-container:hover {
+  transform: scale(1.1);
+}
+
+.heart-container:active {
+  transform: scale(0.92);
+}
+
+@keyframes keyframes-svg-filled {
+  0% {
+    transform: scale(0);
+  }
+  25% {
+    transform: scale(1.25);
+  }
+  50% {
+    transform: scale(1);
+    filter: brightness(1.5);
+  }
+}
+
+@keyframes keyframes-svg-celebrate {
+  0% {
+    transform: scale(0);
+  }
+  50% {
+    opacity: 1;
+    filter: brightness(1.5);
+  }
+  100% {
+    transform: scale(1.4);
+    opacity: 0;
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   Header Desktop Navigation - Glass Rectangular Glider Effect
+   ========================================================================== */
+.glass-nav-group {
+  position: relative;
+  background: rgba(36, 36, 36, 0.88);
+  border: 1.5px solid rgba(74, 74, 74, 0.85);
+  border-radius: 16px;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  padding: 5px;
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.06),
+    0 4px 16px rgba(0, 0, 0, 0.35);
+  width: fit-content;
+  max-width: 100%;
+  gap: 3px;
+}
+
+.glass-nav-glider {
+  position: absolute;
+  top: 5px;
+  bottom: 5px;
+  left: 0;
+  border-radius: 11px;
+  z-index: 1;
+  background: linear-gradient(135deg, #ea580c 0%, #f97316 100%);
+  box-shadow:
+    0 3px 14px rgba(234, 88, 12, 0.38),
+    inset 0 1px 1.5px rgba(255, 255, 255, 0.35);
+  transition:
+    transform 0.32s cubic-bezier(0.25, 1, 0.3, 1),
+    width 0.3s cubic-bezier(0.25, 1, 0.3, 1),
+    opacity 0.22s ease-in-out;
+}
+
+.glass-nav-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  font-size: 13.5px;
+  line-height: 1.3;
+  padding: 0.5rem 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.15px;
+  color: var(--color-ink-soft, #dedede);
+  position: relative;
+  z-index: 2;
+  border-radius: 11px;
+  text-decoration: none;
+  transition: color 0.22s ease-in-out;
+  user-select: none;
+}
+
+.glass-nav-link:hover {
+  color: var(--color-brand-600, #ff9b30);
+}
+
+.glass-nav-link.is-active {
+  color: #ffffff !important;
+  font-weight: 700;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
+}
+
+:root[data-theme="light"] .glass-nav-group {
+  background: rgba(255, 255, 255, 0.88);
+  border: 1.5px solid rgba(220, 214, 204, 0.9);
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.95),
+    0 4px 16px rgba(0, 0, 0, 0.05);
+}
+
+:root[data-theme="light"] .glass-nav-link {
+  color: var(--color-ink-soft, #454a40);
+}
+
+:root[data-theme="light"] .glass-nav-link:hover {
+  color: var(--color-brand-600, #aa4008);
+}
+
+:root[data-theme="light"] .glass-nav-link.is-active {
+  color: #ffffff !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+:root[data-theme="light"] #account-navigation {
+  box-shadow:
+    0 10px 25px -5px rgba(0, 0, 0, 0.08),
+    0 8px 10px -6px rgba(0, 0, 0, 0.04);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glass-nav-glider {
+    transition: none !important;
+  }
+}
+
+/* ==========================================================================
+   AI Sparkle Button - Glow & Particles Effect
+   ========================================================================== */
+.sp {
+  position: relative;
+  display: inline-flex;
+  vertical-align: middle;
+  --transition: 0.35s ease-in-out;
+  --spark: 2s;
+  --cut: 1.5px;
+}
+
+.sparkle-button {
+  --active: 0;
+  --play-state: paused;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  white-space: nowrap;
+  border-radius: 9999px;
+  cursor: pointer;
+  border: 1.5px solid var(--color-brand-400, #e78522);
+  background: var(--color-brand-50, #242424);
+  color: var(--color-brand-600, #ff9b30);
+  font-weight: 600;
+  isolation: isolate;
+  user-select: none;
+  transform: scale(calc(1 + (var(--active, 0) * 0.05)));
+  transition:
+    transform var(--transition),
+    box-shadow var(--transition),
+    border-color var(--transition),
+    color var(--transition);
+  box-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.35),
+    0 0 calc(var(--active, 0) * 2.5em) calc(var(--active, 0) * 0.8em) rgba(249, 115, 22, 0.65),
+    0 0 calc(var(--active, 0) * 1em) rgba(234, 88, 12, 0.45);
+}
+
+/* Sizes */
+.sparkle-button--sm {
+  padding: 0.45rem 1.05rem;
+  font-size: 0.8125rem;
+}
+.sparkle-button--sm svg.sparkle {
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+.sparkle-button--md {
+  padding: 0.65rem 1.45rem;
+  font-size: 0.875rem;
+}
+.sparkle-button--md svg.sparkle {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.sparkle-button--lg {
+  padding: 0.85rem 1.95rem;
+  font-size: 1rem;
+}
+.sparkle-button--lg svg.sparkle {
+  width: 1.45rem;
+  height: 1.45rem;
+}
+
+/* Hover & Focus state: KHI LIA CHUỘT VÀO THÌ CAM SÁNG LÊN FULL */
+.sparkle-button:is(:hover, :focus-visible),
+.sp:has(.sparkle-button:is(:hover, :focus-visible)) {
+  --active: 1;
+  --play-state: running;
+}
+
+.sparkle-button:active {
+  transform: scale(0.98);
+}
+
+.sparkle-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* Backdrop: Nền tối hài hòa với dark theme, khi lia chuột vào thì cam sáng lên full */
+.sparkle-button .backdrop {
+  position: absolute;
+  inset: var(--cut);
+  border-radius: 9999px;
+  background: var(--color-brand-50, #242424);
+  z-index: 1;
+  transition: background var(--transition);
+}
+
+.sparkle-button:is(:hover, :focus-visible) .backdrop {
+  background:
+    radial-gradient(
+      60% 75% at 50% 100%,
+      rgba(254, 215, 170, 0.95) 0%,
+      transparent 80%
+    ),
+    radial-gradient(
+      90% 120% at 50% 120%,
+      rgba(253, 186, 116, 0.9) 0%,
+      transparent 80%
+    ),
+    linear-gradient(135deg, #fb923c 0%, #ea580c 55%, #c2410c 100%);
+}
+
+/* Viền phát sáng bên ngoài khi hover */
+.sparkle-button:before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  z-index: -1;
+  border: 2.5px solid rgba(249, 115, 22, 0.5);
+  border-radius: 9999px;
+  opacity: var(--active, 0);
+  transition: opacity var(--transition);
+  pointer-events: none;
+}
+
+/* Vệt sáng cam nhẹ nhàng, chậm rãi chạy 1 hướng bao quanh viền button */
+.sparkle-button .spark {
+  position: absolute;
+  inset: -2px;
+  border-radius: 9999px;
+  overflow: hidden;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.88;
+  transition: opacity var(--transition);
+}
+
+.sparkle-button:is(:hover, :focus-visible) .spark {
+  opacity: 1;
+}
+
+.sparkle-button .spark:before {
+  content: "";
+  position: absolute;
+  width: 250%;
+  aspect-ratio: 1;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 280deg,
+    rgba(251, 146, 60, 0.15) 305deg,
+    rgba(249, 115, 22, 0.55) 325deg,
+    rgba(254, 215, 170, 0.9) 345deg,
+    #ffffff 352deg,
+    rgba(249, 115, 22, 0.7) 358deg,
+    transparent 360deg
+  );
+  filter: drop-shadow(0 0 3px #f97316) drop-shadow(0 0 6px rgba(234, 88, 12, 0.45));
+  animation: spark-orbit-slow 7s linear infinite;
+}
+
+@keyframes spark-orbit-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+
+/* Biểu tượng Sparkle */
+.sparkle-button .sparkle {
+  position: relative;
+  z-index: 2;
+  flex-shrink: 0;
+  color: var(--color-brand-600, #ea580c);
+  transition: color var(--transition);
+}
+
+.sparkle-button:is(:hover, :focus-visible) .sparkle {
+  color: #ffffff;
+}
+
+.sparkle-button .sparkle path {
+  fill: currentColor;
+  stroke: currentColor;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: fill var(--transition), stroke var(--transition);
+  animation-duration: 0.6s;
+  animation-iteration-count: infinite;
+}
+
+.sparkle-button:is(:hover, :focus-visible) .sparkle path {
+  animation-name: sparkle-bounce;
+}
+
+@keyframes sparkle-bounce {
+  35%, 65% {
+    transform: scale(var(--scale, 1.3));
+  }
+}
+
+.sparkle-button .sparkle path:nth-of-type(1) {
+  --scale: 1.35;
+  animation-delay: 0.1s;
+}
+
+.sparkle-button .sparkle path:nth-of-type(2) {
+  --scale: 1.5;
+  animation-delay: 0.25s;
+}
+
+.sparkle-button .sparkle path:nth-of-type(3) {
+  --scale: 1.4;
+  animation-delay: 0.4s;
+}
+
+/* Chữ hiển thị */
+.sparkle-button .text {
+  position: relative;
+  z-index: 2;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--color-brand-700, #c2410c);
+  transition: color var(--transition);
+  white-space: nowrap;
+}
+
+.sparkle-button:is(:hover, :focus-visible) .text {
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+/* Vùng bụi sao particles phát sáng xung quanh */
+.particle-pen {
+  position: absolute;
+  width: 230%;
+  aspect-ratio: 1;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  -webkit-mask: radial-gradient(white 35%, transparent 70%);
+  mask: radial-gradient(white 35%, transparent 70%);
+  z-index: -1;
+  opacity: var(--active, 0);
+  transition: opacity var(--transition);
+  pointer-events: none;
+}
+
+.particle {
+  width: calc(var(--size, 0.25) * 1rem);
+  aspect-ratio: 1;
+  position: absolute;
+  top: calc(var(--y) * 1%);
+  left: calc(var(--x) * 1%);
+  opacity: var(--alpha, 0.85);
+  animation: particle-float-out calc(var(--duration, 2) * 1s) calc(var(--delay, 0) * -1s) infinite linear;
+  transform-origin: 50% 50%;
+  z-index: -1;
+  animation-play-state: var(--play-state, paused);
+}
+
+.particle path {
+  fill: #fdba74;
+  stroke: none;
+}
+
+.particle:nth-of-type(odd) path {
+  fill: #ffffff;
+}
+
+.particle:nth-of-type(even) {
+  animation-direction: reverse;
+}
+
+@keyframes particle-float-out {
+  0% {
+    transform: rotate(0deg) translateY(0px) scale(0.85);
+  }
+  50% {
+    transform: rotate(180deg) translateY(-8px) scale(1.2);
+  }
+  100% {
+    transform: rotate(360deg) translateY(0px) scale(0.85);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sparkle-button,
+  .sparkle-button .backdrop,
+  .sparkle-button .spark:before,
+  .sparkle-button .sparkle path,
+  .particle,
+  .ai-plan-card,
+  .ai-plan-card__border::before,
+  .ai-plan-cta {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+/* ==========================================================================
+   AI Subscription Plan Cards — Rotating Border Beam & 6-Point Radial Glow
+   (FREE: không sáng | PLUS: sáng nhẹ | PRO: sáng mạnh đen-cam)
+   ========================================================================== */
+@keyframes ai-card-rotate {
+  0% {
+    transform: translate(0%, -50%) rotate(0deg);
+  }
+  100% {
+    transform: translate(0%, -50%) rotate(360deg);
+  }
+}
+
+.ai-plan-card {
+  --card-black: hsl(24, 15%, 9%);
+  --card-line: hsl(24, 10%, 20%);
+  --card-primary: hsl(24, 95%, 53%);
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 1rem;
+  border: 0 !important;
+  background: transparent !important;
+  transition:
+    transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ai-plan-card > *:not(.ai-plan-card__border):not(.ai-plan-card__surface) {
+  position: relative;
+  z-index: 2;
+}
+
+/* Border container behind the inner surface */
+.ai-plan-card__border {
+  overflow: hidden;
+  pointer-events: none;
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  border-radius: 1rem;
+  background-image: linear-gradient(
+    0deg,
+    hsl(24, 30%, 45%) -50%,
+    hsl(24, 10%, 22%) 100%
+  );
+}
+
+/* Inner card surface (leaves a 1.5px / 2px glowing border around the perimeter) */
+.ai-plan-card__surface {
+  pointer-events: none;
+  position: absolute;
+  z-index: 1;
+  inset: 1.5px;
+  border-radius: calc(1rem - 1.5px);
+  background-color: var(--card-black);
+  transition: box-shadow 300ms ease, background-image 300ms ease;
+}
+
+.ai-plan-card__line {
+  width: 100%;
+  height: 1px;
+  background-color: var(--card-line);
+  border: none;
+}
+
+.ai-plan-card__check {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 1.15rem;
+  height: 1.15rem;
+  background-color: var(--card-primary);
+  border-radius: 50%;
+  box-shadow: 0 0 10px rgba(249, 115, 22, 0.35);
+}
+
+.ai-plan-card__check-svg {
+  width: 0.75rem;
+  height: 0.75rem;
+  color: var(--card-black);
+  stroke-width: 3;
+}
+
+/* --- 1. Gói FREE: Không sáng (Dark matte, static subtle border) --- */
+.ai-plan-card--free .ai-plan-card__border {
+  background-image: linear-gradient(
+    0deg,
+    hsl(0, 0%, 26%) 0%,
+    hsl(0, 0%, 16%) 100%
+  );
+}
+
+.ai-plan-card--free .ai-plan-card__surface {
+  background-color: hsl(24, 10%, 10%);
+  background-image: none;
+  box-shadow: none;
+}
+
+.ai-plan-card--free .ai-plan-card__check {
+  background-color: hsl(24, 20%, 28%);
+  box-shadow: none;
+}
+
+.ai-plan-card--free .ai-plan-card__check-svg {
+  color: #f4f4f5;
+}
+
+.ai-plan-card--free:hover {
+  transform: translateY(-2px);
+}
+
+/* --- 2. Gói PLUS: Sáng nhẹ (Soft orange radial depth + gentle rotating border beam) --- */
+.ai-plan-card--plus .ai-plan-card__border {
+  background-image: linear-gradient(
+    0deg,
+    hsla(24, 90%, 65%, 0.55) -50%,
+    hsl(24, 12%, 22%) 100%
+  );
+}
+
+.ai-plan-card--plus .ai-plan-card__border::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 200%;
+  height: 9rem;
+  transform-origin: left center;
+  background-image: linear-gradient(
+    0deg,
+    hsla(0, 0%, 100%, 0) 0%,
+    hsla(24, 95%, 54%, 0.55) 40%,
+    hsla(28, 95%, 58%, 0.55) 60%,
+    hsla(0, 0%, 40%, 0) 100%
+  );
+  animation: ai-card-rotate 10s linear infinite;
+}
+
+.ai-plan-card--plus .ai-plan-card__surface {
+  background-color: hsla(24, 15%, 9%, 1);
+  background-image:
+    radial-gradient(at 88% 40%, hsla(24, 15%, 9%, 1) 0px, transparent 85%),
+    radial-gradient(at 49% 30%, hsla(24, 15%, 9%, 1) 0px, transparent 85%),
+    radial-gradient(at 14% 26%, hsla(24, 15%, 9%, 1) 0px, transparent 85%),
+    radial-gradient(at 0% 64%, hsla(24, 95%, 24%, 0.45) 0px, transparent 85%),
+    radial-gradient(at 41% 94%, hsla(24, 95%, 32%, 0.42) 0px, transparent 85%),
+    radial-gradient(at 100% 99%, hsla(20, 90%, 14%, 0.5) 0px, transparent 85%);
+  box-shadow: 0px -12px 20px 0px rgba(251, 146, 60, 0.12) inset;
+}
+
+.ai-plan-card--plus:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px -10px rgba(234, 88, 12, 0.22);
+}
+
+.ai-plan-card--plus:hover .ai-plan-card__surface {
+  box-shadow: 0px -14px 22px 0px rgba(251, 146, 60, 0.18) inset;
+}
+
+/* --- 3. Gói PRO: Sáng mạnh như code mẫu với tông Đen - Cam chủ đạo --- */
+.ai-plan-card--pro {
+  box-shadow:
+    0 14px 36px -10px rgba(234, 88, 12, 0.34),
+    0 0 24px -6px rgba(249, 115, 22, 0.22);
+}
+
+.ai-plan-card--pro .ai-plan-card__border {
+  background-image: linear-gradient(
+    0deg,
+    hsl(28, 100%, 86%) -50%,
+    hsl(24, 20%, 32%) 100%
+  );
+}
+
+.ai-plan-card--pro .ai-plan-card__border::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 200%;
+  height: 11rem;
+  transform-origin: left center;
+  background-image: linear-gradient(
+    0deg,
+    hsla(0, 0%, 100%, 0) 0%,
+    hsl(24, 100%, 54%) 40%,
+    hsl(30, 100%, 60%) 60%,
+    hsla(0, 0%, 40%, 0) 100%
+  );
+  animation: ai-card-rotate 8s linear infinite;
+}
+
+.ai-plan-card--pro .ai-plan-card__surface {
+  inset: 2px;
+  border-radius: calc(1rem - 2px);
+  background-color: hsla(24, 15%, 9%, 1);
+  background-image:
+    radial-gradient(at 88% 40%, hsla(24, 15%, 9%, 1) 0px, transparent 85%),
+    radial-gradient(at 49% 30%, hsla(24, 15%, 9%, 1) 0px, transparent 85%),
+    radial-gradient(at 14% 26%, hsla(24, 15%, 9%, 1) 0px, transparent 85%),
+    radial-gradient(at 0% 64%, hsl(24, 99%, 26%) 0px, transparent 85%),
+    radial-gradient(at 41% 94%, hsl(24, 97%, 36%) 0px, transparent 85%),
+    radial-gradient(at 100% 99%, hsl(20, 94%, 13%) 0px, transparent 85%);
+  box-shadow: 0px -16px 24px 0px rgba(255, 237, 213, 0.25) inset;
+}
+
+.ai-plan-card--pro:hover {
+  transform: translateY(-5px);
+  box-shadow:
+    0 20px 44px -10px rgba(234, 88, 12, 0.45),
+    0 0 30px -4px rgba(249, 115, 22, 0.32);
+}
+
+/* CTA button styling matching the reference pill button with inset glow */
+.ai-plan-cta {
+  border-radius: 9999px !important;
+  transition:
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 220ms ease;
+}
+
+.ai-plan-cta--plus {
+  background-image: linear-gradient(
+    0deg,
+    hsla(24, 90%, 45%, 0.25),
+    hsla(24, 95%, 22%, 0.45) 100%
+  ) !important;
+  border: 1px solid rgba(251, 146, 60, 0.45) !important;
+  color: #ffffff !important;
+  box-shadow: inset 0 -2px 18px -6px rgba(251, 146, 60, 0.45);
+}
+
+.ai-plan-cta--pro {
+  background-image: linear-gradient(
+    0deg,
+    hsl(24, 95%, 54%),
+    hsl(20, 98%, 28%) 100%
+  ) !important;
+  border: 0 !important;
+  color: #ffffff !important;
+  box-shadow: inset 0 -2px 25px -4px rgba(255, 255, 255, 0.75);
+}
+
+.ai-plan-cta:hover:not(:disabled) {
+  transform: translateY(-1.5px);
+  filter: brightness(1.08);
+}
+
+.ai-plan-cta:focus-visible {
+  outline: 2px solid var(--color-brand-400);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   AI Plan Card & CTA - Light Mode Overrides
+   ========================================================================== */
+:root[data-theme="light"] .ai-plan-card {
+  --card-black: var(--color-paper);
+  --card-line: var(--color-brand-100);
+  --card-primary: var(--color-brand-600);
+}
+
+:root[data-theme="light"] .ai-plan-card__border {
+  background-image: linear-gradient(
+    0deg,
+    var(--color-brand-200) 0%,
+    var(--color-brand-100) 100%
+  );
+}
+
+:root[data-theme="light"] .ai-plan-card--free .ai-plan-card__border {
+  background-image: linear-gradient(
+    0deg,
+    #e2e8f0 0%,
+    #cbd5e1 100%
+  );
+}
+
+:root[data-theme="light"] .ai-plan-card--free .ai-plan-card__surface {
+  background-color: var(--color-paper);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+}
+
+:root[data-theme="light"] .ai-plan-card--free .ai-plan-card__check {
+  background-color: var(--color-brand-100);
+  box-shadow: none;
+}
+
+:root[data-theme="light"] .ai-plan-card--free .ai-plan-card__check-svg {
+  color: var(--color-brand-700);
+}
+
+:root[data-theme="light"] .ai-plan-card--plus {
+  box-shadow: 0 4px 20px -4px rgba(0, 0, 0, 0.06);
+}
+
+:root[data-theme="light"] .ai-plan-card--plus .ai-plan-card__border {
+  background-image: linear-gradient(
+    135deg,
+    var(--color-brand-300) 0%,
+    var(--color-brand-100) 100%
+  );
+}
+
+:root[data-theme="light"] .ai-plan-card--plus .ai-plan-card__surface {
+  background-color: var(--color-paper) !important;
+  background-image: none !important;
+  box-shadow: 0 6px 20px rgba(234, 88, 12, 0.08) !important;
+}
+
+:root[data-theme="light"] .ai-plan-card--plus:hover .ai-plan-card__surface {
+  box-shadow: 0 10px 28px rgba(234, 88, 12, 0.14) !important;
+}
+
+:root[data-theme="light"] .ai-plan-card--pro {
+  box-shadow:
+    0 10px 30px -8px rgba(234, 88, 12, 0.18),
+    0 0 16px -4px rgba(249, 115, 22, 0.12);
+}
+
+:root[data-theme="light"] .ai-plan-card--pro .ai-plan-card__border {
+  background-image: linear-gradient(
+    135deg,
+    var(--color-brand-500) 0%,
+    var(--color-brand-200) 100%
+  );
+}
+
+:root[data-theme="light"] .ai-plan-card--pro .ai-plan-card__surface {
+  background-color: var(--color-paper) !important;
+  background-image: none !important;
+  box-shadow: 0 8px 28px rgba(234, 88, 12, 0.12) !important;
+}
+
+:root[data-theme="light"] .ai-plan-card--pro:hover .ai-plan-card__surface {
+  box-shadow: 0 14px 36px rgba(234, 88, 12, 0.2) !important;
+}
+
+.home-hero-badge {
+  background-color: color-mix(in srgb, var(--color-paper) 90%, transparent) !important;
+  border-color: var(--color-brand-200) !important;
+  color: var(--color-brand-700) !important;
+}
+
+:root[data-theme="light"] .home-hero-badge {
+  background-color: rgba(255, 255, 255, 0.95) !important;
+  border-color: var(--color-brand-200) !important;
+  color: var(--color-brand-700) !important;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08) !important;
+}
+
+:root[data-theme="light"] .ai-plan-cta--plus {
+  background-image: none !important;
+  background-color: var(--color-brand-50) !important;
+  border: 1.5px solid var(--color-brand-600) !important;
+  color: var(--color-brand-700) !important;
+  box-shadow: none !important;
+}
+
+:root[data-theme="light"] .ai-plan-cta--plus:hover {
+  background-color: var(--color-brand-100) !important;
+}
+
+:root[data-theme="light"] .ai-plan-cta--pro {
+  background-image: linear-gradient(
+    135deg,
+    #ea580c 0%,
+    #c2410c 100%
+  ) !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 14px rgba(234, 88, 12, 0.35) !important;
+}
+
+:root[data-theme="light"] .tx-history-card {
+  background-color: var(--color-paper);
+  border-color: rgba(234, 88, 12, 0.25);
+  box-shadow: 0 6px 20px -8px rgba(0, 0, 0, 0.1);
+}
+
+:root[data-theme="light"] .tx-right-side:hover {
+  background-color: rgba(234, 88, 12, 0.04);
+}
+
+/* ==========================================================================
+   Animated Transaction History POS Card Button (Dark & Brand Orange Theme)
+   ========================================================================== */
+.tx-history-card {
+  background-color: var(--color-raised);
+  border: 1px solid rgba(249, 115, 22, 0.28);
+  display: flex;
+  width: 292px;
+  max-width: 100%;
+  height: 74px;
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+  transition: 0.3s ease-in-out;
+  box-shadow: 0 8px 24px -10px rgba(0, 0, 0, 0.45);
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.tx-history-card:hover,
+.tx-history-card:focus-visible {
+  transform: scale(1.03);
+  width: 150px;
+  border-color: rgba(251, 146, 60, 0.65);
+  box-shadow: 0 12px 28px -8px rgba(234, 88, 12, 0.38);
+}
+
+.tx-history-card:hover .tx-left-side,
+.tx-history-card:focus-visible .tx-left-side {
+  width: 100%;
+}
+
+.tx-left-side {
+  background: linear-gradient(135deg, #ea580c 0%, #f97316 100%);
+  width: 84px;
+  height: 100%;
+  border-radius: 8px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: 0.3s;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.tx-stage {
+  width: 130px;
+  height: 120px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transform: scale(0.6);
+  transform-origin: center center;
+  flex-shrink: 0;
+}
+
+.tx-right-side {
+  width: calc(100% - 84px);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  cursor: pointer;
+  justify-content: space-between;
+  white-space: nowrap;
+  transition: 0.3s;
+}
+
+.tx-right-side:hover {
+  background-color: rgba(255, 255, 255, 0.03);
+}
+
+.tx-arrow {
+  width: 15px;
+  height: 15px;
+  margin-right: 14px;
+  flex-shrink: 0;
+  color: var(--color-brand-400);
+}
+
+.tx-new {
+  font-size: 14px;
+  font-weight: 700;
+  margin-left: 14px;
+  color: var(--color-ink);
+}
+
+.tx-card {
+  width: 70px;
+  height: 46px;
+  background-color: #ffedd5;
+  border-radius: 6px;
+  position: absolute;
+  display: flex;
+  z-index: 10;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 9px 9px 9px -2px rgba(124, 45, 18, 0.55);
+}
+
+.tx-card-line {
+  width: 65px;
+  height: 13px;
+  background-color: #fb923c;
+  border-radius: 2px;
+  margin-top: 7px;
+}
+
+.tx-buttons {
+  width: 8px;
+  height: 8px;
+  background-color: #c2410c;
+  box-shadow: 0 -10px 0 0 #9a3412, 0 10px 0 0 #ea580c;
+  border-radius: 50%;
+  transform: rotate(90deg);
+  margin: 10px 0 0 -30px;
+}
+
+.tx-history-card:hover .tx-card,
+.tx-history-card:focus-visible .tx-card {
+  animation: tx-slide-top 1.2s cubic-bezier(0.645, 0.045, 0.355, 1) both;
+}
+
+.tx-history-card:hover .tx-post,
+.tx-history-card:focus-visible .tx-post {
+  animation: tx-slide-post 1s cubic-bezier(0.165, 0.84, 0.44, 1) both;
+}
+
+@keyframes tx-slide-top {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-70px) rotate(90deg);
+  }
+  60% {
+    transform: translateY(-70px) rotate(90deg);
+  }
+  100% {
+    transform: translateY(-8px) rotate(90deg);
+  }
+}
+
+.tx-post {
+  width: 63px;
+  height: 75px;
+  background-color: #27272a;
+  border: 1px solid #3f3f46;
+  position: absolute;
+  z-index: 11;
+  bottom: 10px;
+  top: 120px;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.tx-post-line {
+  width: 47px;
+  height: 9px;
+  background-color: #18181b;
+  position: absolute;
+  border-radius: 0 0 3px 3px;
+  right: 8px;
+  top: 8px;
+}
+
+.tx-post-line::before {
+  content: "";
+  position: absolute;
+  width: 47px;
+  height: 9px;
+  background-color: #3f3f46;
+  top: -8px;
+  left: 0;
+}
+
+.tx-screen {
+  width: 47px;
+  height: 23px;
+  background-color: #101010;
+  border: 1px solid rgba(251, 146, 60, 0.35);
+  position: absolute;
+  top: 22px;
+  right: 8px;
+  border-radius: 3px;
+}
+
+.tx-numbers {
+  width: 12px;
+  height: 12px;
+  background-color: #71717a;
+  box-shadow: 0 -18px 0 0 #71717a, 0 18px 0 0 #71717a;
+  border-radius: 2px;
+  position: absolute;
+  transform: rotate(90deg);
+  left: 25px;
+  top: 52px;
+}
+
+.tx-numbers-line2 {
+  width: 12px;
+  height: 12px;
+  background-color: #a1a1aa;
+  box-shadow: 0 -18px 0 0 #a1a1aa, 0 18px 0 0 #a1a1aa;
+  border-radius: 2px;
+  position: absolute;
+  transform: rotate(90deg);
+  left: 25px;
+  top: 68px;
+}
+
+@keyframes tx-slide-post {
+  50% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-70px);
+  }
+}
+
+.tx-dollar {
+  position: absolute;
+  font-size: 15px;
+  font-weight: 800;
+  width: 100%;
+  left: 0;
+  top: 1px;
+  color: #fb923c;
+  text-align: center;
+}
+
+.tx-history-card:hover .tx-dollar,
+.tx-history-card:focus-visible .tx-dollar {
+  animation: tx-fade-in-fwd 0.3s 1s backwards;
+}
+
+@keyframes tx-fade-in-fwd {
+  0% {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tx-history-card,
+  .tx-left-side,
+  .tx-right-side,
+  .tx-card,
+  .tx-post,
+  .tx-dollar,
+  .modal-backdrop-enter,
+  .modal-panel-enter {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+/* ==========================================================================
+   Subtle Modal Backdrop & Panel Entrance Micro-Animation
+   ========================================================================== */
+@keyframes modal-backdrop-fade {
+  from {
+    opacity: 0;
+    backdrop-filter: blur(0px);
+  }
+  to {
+    opacity: 1;
+    backdrop-filter: blur(8px);
+  }
+}
+
+@keyframes modal-panel-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.modal-backdrop-enter {
+  animation: modal-backdrop-fade 220ms ease-out both;
+}
+
+.modal-panel-enter {
+  animation: modal-panel-rise 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* ==========================================================================
+   Modern Mâm Xanh Themed Form Controls, Datepickers & Dialogs
+   ========================================================================== */
+
+/* Universal input/select/textarea focus elevation */
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]),
+select,
+textarea {
+  font-family: inherit;
+  transition: border-color 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+              background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]):focus,
+select:focus,
+textarea:focus {
+  border-color: var(--color-brand-500) !important;
+  box-shadow: 0 0 0 3px rgba(255, 155, 48, 0.18), 0 2px 8px -2px rgba(255, 155, 48, 0.12) !important;
+  outline: none !important;
+}
+
+:root[data-theme='light'] input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]):focus,
+:root[data-theme='light'] select:focus,
+:root[data-theme='light'] textarea:focus {
+  border-color: #ff9b30 !important;
+  box-shadow: 0 0 0 3px rgba(231, 133, 34, 0.2), 0 2px 10px -2px rgba(231, 133, 34, 0.15) !important;
+}
+
+/* Date / Time / Month Inputs */
+input[type="date"],
+input[type="datetime-local"],
+input[type="month"],
+input[type="time"] {
+  position: relative;
+  cursor: pointer;
+  letter-spacing: 0.02em;
+  font-feature-settings: "tnum";
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom styled calendar indicator with brand terracotta tint */
+input[type="date"]::-webkit-calendar-picker-indicator,
+input[type="datetime-local"]::-webkit-calendar-picker-indicator,
+input[type="month"]::-webkit-calendar-picker-indicator,
+input[type="time"]::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  padding: 5px;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+  margin-right: -2px;
+}
+
+/* Dark mode datepicker indicator */
+:root[data-theme='dark'] input[type="date"]::-webkit-calendar-picker-indicator,
+:root[data-theme='dark'] input[type="datetime-local"]::-webkit-calendar-picker-indicator,
+:root[data-theme='dark'] input[type="month"]::-webkit-calendar-picker-indicator {
+  filter: invert(0.85) sepia(60%) saturate(300%) hue-rotate(345deg) brightness(1.1);
+  background-color: rgba(255, 155, 48, 0.1);
+}
+
+:root[data-theme='dark'] input[type="date"]::-webkit-calendar-picker-indicator:hover,
+:root[data-theme='dark'] input[type="datetime-local"]::-webkit-calendar-picker-indicator:hover {
+  background-color: rgba(255, 155, 48, 0.25);
+  filter: invert(0.95) sepia(90%) saturate(500%) hue-rotate(345deg) brightness(1.2);
+  transform: scale(1.08);
+}
+
+/* Light mode datepicker indicator */
+:root[data-theme='light'] input[type="date"]::-webkit-calendar-picker-indicator,
+:root[data-theme='light'] input[type="datetime-local"]::-webkit-calendar-picker-indicator,
+:root[data-theme='light'] input[type="month"]::-webkit-calendar-picker-indicator {
+  filter: invert(0.4) sepia(90%) saturate(500%) hue-rotate(350deg) brightness(0.95);
+  background-color: rgba(231, 133, 34, 0.1);
+}
+
+:root[data-theme='light'] input[type="date"]::-webkit-calendar-picker-indicator:hover,
+:root[data-theme='light'] input[type="datetime-local"]::-webkit-calendar-picker-indicator:hover {
+  background-color: rgba(231, 133, 34, 0.22);
+  filter: invert(0.3) sepia(100%) saturate(700%) hue-rotate(350deg) brightness(0.85);
+  transform: scale(1.08);
+}
+
+/* Custom styled file input button */
+input[type="file"]::file-selector-button {
+  border: 1px solid var(--color-brand-200);
+  background: var(--color-brand-50);
+  color: var(--color-ink);
+  font-weight: 600;
+  font-size: 0.8125rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 9999px;
+  cursor: pointer;
+  margin-right: 0.75rem;
+  transition: all 0.2s ease;
+}
+
+input[type="file"]::file-selector-button:hover {
+  background: var(--color-brand-100);
+  border-color: var(--color-brand-300);
+  color: var(--color-brand-600);
+}
+
+/* Global dialog backdrop upgrade */
+dialog::backdrop {
+  background: rgba(0, 0, 0, 0.65) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+}
+
+
+/* ==========================================================================
+   Dedicated Mobile App Shell, Bottom Sheets & Touch Utilities
+   ========================================================================== */
+@keyframes mobile-sheet-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.mobile-sheet-enter {
+  animation: mobile-sheet-slide-up 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.modal-drag-pill {
+  background: rgba(251, 146, 60, 0.28);
+}
+
+:root[data-theme='light'] .modal-drag-pill {
+  background: rgba(120, 113, 108, 0.28);
+}
+
+.mobile-bottom-nav {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.16);
+}
+
+:root[data-theme='light'] .mobile-bottom-nav {
+  box-shadow: 0 -6px 24px rgba(28, 25, 23, 0.07);
+}
+
+.mobile-scroll-x {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.mobile-scroll-x::-webkit-scrollbar {
+  display: none;
+}
+
+@media (max-width: 639px) {
+  .modal-panel-enter {
+    animation-name: mobile-sheet-slide-up;
+  }
+
+  .ai-chat-sheet {
+    width: 100% !important;
+    max-width: 100vw !important;
+    height: min(85dvh, calc(100dvh - 1rem)) !important;
+    border-bottom-left-radius: 0 !important;
+    border-bottom-right-radius: 0 !important;
+    border-top-left-radius: 1.5rem !important;
+    border-top-right-radius: 1.5rem !important;
+  }
+
+  .tx-history-card {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 767px) {
+  .tx-responsive-table,
+  .tx-responsive-table tbody {
+    display: block;
+    width: 100%;
+  }
+
+  .tx-responsive-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .tx-responsive-table tbody tr {
+    display: grid;
+    gap: 0.5rem;
+    padding: 1rem;
+  }
+
+  .tx-responsive-table tbody td {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.15rem 0;
+    text-align: right;
+  }
+
+  .tx-responsive-table tbody td::before {
+    content: attr(data-label);
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--color-ink-muted);
+    text-align: left;
+    flex-shrink: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile-sheet-enter {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+
+/* Page Transition: Smooth fade-in without stacking-context traps */
+@keyframes pageFadeInUp {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.page-transition {
+  animation: pageFadeInUp 0.18s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-transition {
+    animation: none !important;
+  }
 }

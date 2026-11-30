@@ -1,132 +1,459 @@
-import { useState } from 'react';
-import { BadgeCheck, Bookmark, Heart, Leaf, Settings, UtensilsCrossed } from 'lucide-react';
-import { PageContainer } from '../components/Layout';
-import { RecipeCard } from '../components/RecipeCard';
-import { Badge, Button, Card, EmptyState } from '../components/ui';
-import { currentUser, recipes } from '../data/mockData';
-
-const tabs = ['Công thức đã lưu', 'Món yêu thích', 'Sở thích ăn chay', 'Tùy chọn'] as const;
-type Tab = (typeof tabs)[number];
-
-const preferences = [
-  { label: 'Chế độ ăn chay', value: 'Thuần Chay (Vegan)' },
-  { label: 'Dị ứng thực phẩm', value: 'Đậu phộng' },
-  { label: 'Mục tiêu năng lượng', value: '1.850 kcal / ngày' },
-  { label: 'Khẩu phần mặc định', value: '4 người ăn' },
-];
-
-const toggles = [
-  { label: 'Nhắc nhở lên kế hoạch bữa ăn hàng tuần', on: true },
-  { label: 'Gợi ý món chay theo mùa từ Gemini AI', on: true },
-  { label: 'Cảnh báo khi thiếu hụt vi chất (B12, Sắt)', on: true },
-  { label: 'Nhận bản tin cộng đồng Mâm Xanh', on: false },
-];
+import { useEffect, useState } from "react"
+import { Link } from "react-router-dom"
+import {
+  Activity,
+  ArrowLeftRight,
+  Bookmark,
+  Leaf,
+  LoaderCircle,
+  Lock,
+  Search,
+  Settings,
+  SlidersHorizontal,
+  Sparkles,
+  UserRound,
+  X,
+} from "lucide-react"
+import { PageContainer } from "../components/Layout"
+import { Button, Card, EmptyState } from "../components/ui"
+import { useAuth } from "../components/AuthContext"
+import { subscriptionApi, type MySubscriptionResponse } from "../api/subscription"
+import { useSavedRecipes } from "../components/SavedRecipesContext"
+import { AddToMealPlanButton } from "../components/AddToMealPlanButton"
+import {
+  savedRecipesApi,
+  type SavedRecipePage,
+} from "../services/savedRecipesApi"
+import { asApiError } from "../lib/apiClient"
+import { formatSubscriptionDate as formatDate } from "../utils/subscriptionDate"
 
 export function Profile() {
-  const [tab, setTab] = useState<Tab>('Công thức đã lưu');
-  const saved = recipes.slice(0, 4);
-  const favorites = recipes.slice(2, 5);
-  const [switches, setSwitches] = useState(toggles);
+  const { account } = useAuth()
+  const { setSaved, pending, revision } = useSavedRecipes()
+  const [subscription, setSubscription] = useState<MySubscriptionResponse | null>(null)
+  const [tab, setTab] = useState<"saved" | "profile">("saved")
+  const [keyword, setKeyword] = useState("")
+  const [page, setPage] = useState(0)
+  const [result, setResult] = useState<SavedRecipePage | null>(null)
+  const [ownerId, setOwnerId] = useState<number | null>(null)
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState("")
+  const [retry, setRetry] = useState(0)
+
+  useEffect(() => {
+    let active = true
+    setSubscription(null)
+    if (account) {
+      subscriptionApi
+        .getMySubscription()
+        .then((value) => {
+          if (active) setSubscription(value)
+        })
+        .catch(() => {})
+    }
+    return () => {
+      active = false
+    }
+  }, [account?.id])
+
+  const activeTier =
+    subscription?.status === "ACTIVE" ? subscription.tier : null
+  const isFree = !activeTier || activeTier === "FREE"
+
+  useEffect(() => {
+    let active = true
+    setResult(null)
+    setError("")
+    setOwnerId(account?.id ?? null)
+    if (!account || account.role === "ADMIN") {
+      setLoading(false)
+      return
+    }
+    setLoading(true)
+    const timer = window.setTimeout(
+      () => {
+        savedRecipesApi
+          .list(keyword.trim(), page, 20)
+          .then((value) => {
+            if (active) setResult(value)
+          })
+          .catch((cause) => {
+            if (active) setError(asApiError(cause).message)
+          })
+          .finally(() => {
+            if (active) setLoading(false)
+          })
+      },
+      keyword.trim() ? 200 : 0,
+    )
+    return () => {
+      active = false
+      window.clearTimeout(timer)
+    }
+  }, [account?.id, account?.role, keyword, page, retry, revision])
+
+  const remove = async (recipeId: number) => {
+    setError("")
+    try {
+      await setSaved(recipeId, false)
+      if (result?.content.length === 1 && page > 0)
+        setPage((current) => current - 1)
+    } catch (cause) {
+      setError(asApiError(cause).message)
+    }
+  }
+
+  if (!account)
+    return (
+      <PageContainer className="py-10">
+        <EmptyState
+          icon="🔖"
+          title="Góc bếp riêng của bạn"
+          description="Đăng nhập để xem hồ sơ và những công thức đã lưu trên tài khoản."
+          action={
+            <Link
+              to="/dang-nhap"
+              className="rounded-full bg-brand-600 px-5 py-2.5 text-sm font-semibold text-on-brand"
+            >
+              Đăng nhập
+            </Link>
+          }
+        />
+      </PageContainer>
+    )
+  const ownResult = ownerId === account.id ? result : null
 
   return (
-    <PageContainer className="py-8">
-      {/* header banner */}
-      <Card className="mb-6 overflow-hidden">
-        <div className="h-28 bg-gradient-to-r from-brand-500 via-brand-400 to-amber-400" />
-        <div className="flex flex-col gap-4 p-6 sm:flex-row sm:items-end">
-          <img src={currentUser.avatar} alt="" className="-mt-16 h-24 w-24 rounded-2xl object-cover ring-4 ring-white" />
-          <div className="flex-1">
-            <h1 className="flex items-center gap-2 text-2xl font-extrabold text-ink">
-              {currentUser.name} <BadgeCheck className="h-5 w-5 text-brand-600" />
-            </h1>
-            <p className="text-sm text-ink-muted">{currentUser.bio}</p>
-            <div className="mt-2 flex flex-wrap gap-2">
-              <Badge tone="leaf"><Leaf className="h-3 w-3" /> Thuần Chay</Badge>
-              <Badge tone="brand">Thành viên PRO</Badge>
+    <PageContainer className="py-7">
+      <div className="mx-auto max-w-4xl">
+        <Card className="mb-6 p-5 sm:p-7 shadow-xs">
+          <header className="flex flex-wrap items-center gap-4 sm:gap-6 py-0">
+            {account.avatarUrl ? (
+              <img
+                src={account.avatarUrl}
+                alt=""
+                className="h-20 w-20 rounded-full object-cover ring-2 ring-brand-100"
+              />
+            ) : (
+              <span
+                aria-hidden="true"
+                className="flex h-20 w-20 items-center justify-center rounded-full bg-brand-50 text-2xl font-bold text-brand-600 ring-2 ring-brand-100"
+              >
+                {account.displayName.charAt(0).toUpperCase()}
+              </span>
+            )}
+            <div className="min-w-0 flex-1">
+              <h1 className="text-2xl font-extrabold text-ink sm:text-3xl">
+                {account.displayName}
+              </h1>
+              <p className="mt-1 truncate text-xs text-ink-muted">
+                {account.email}
+              </p>
+              <p className="mt-2 text-xs font-semibold text-leaf-700">
+                {account.role === "EXPERT"
+                  ? "Chuyên gia ẩm thực"
+                  : account.role === "ADMIN"
+                    ? "Quản trị viên"
+                    : "Thành viên Mâm Xanh"}
+              </p>
+              <div className="mt-2.5 flex flex-wrap items-center gap-2.5 text-xs">
+                <span className="inline-flex items-center gap-1.5 text-ink-muted">
+                  <Sparkles className="h-3.5 w-3.5 text-brand-600" />
+                  {isFree ? "Gói AI: Miễn phí" : `Gói AI: ${activeTier}`}
+                  {!isFree && subscription?.endsAt
+                    ? ` · Hết hạn ${formatDate(subscription.endsAt)}`
+                    : ""}
+                </span>
+                <Link
+                  to="/goi-ai"
+                  className="inline-flex items-center rounded-full border border-brand-200/80 bg-brand-50 px-2.5 py-0.5 font-semibold text-brand-700 transition-colors hover:bg-brand-100 hover:border-brand-300 dark:border-brand-800 dark:bg-brand-900/30 dark:text-brand-400"
+                >
+                  {isFree ? "Nâng cấp gói" : "Đổi gói"}
+                </Link>
+                <Link
+                  to="/giao-dich"
+                  className="inline-flex items-center rounded-full border border-brand-200/60 bg-paper px-2.5 py-0.5 font-medium text-ink-soft transition-colors hover:border-brand-300 hover:text-brand-700 dark:border-brand-800 dark:bg-surface"
+                >
+                  Lịch sử giao dịch
+                </Link>
+              </div>
             </div>
-          </div>
-          <div className="flex gap-2">
-            <div className="rounded-xl border border-brand-100 px-4 py-2 text-center">
-              <p className="text-lg font-extrabold text-ink">28</p>
-              <p className="text-xs text-ink-muted">Đã lưu</p>
+            <div className="flex flex-wrap items-center gap-2">
+              {account.role !== "ADMIN" && (
+                <Link
+                  to={`/thanh-vien/${account.id}`}
+                  className="inline-flex items-center gap-2 rounded-full border border-brand-300/40 bg-paper px-3.5 py-1.5 text-sm font-semibold text-ink shadow-xs transition-all hover:border-brand-500 hover:text-brand-700 hover:shadow-sm dark:border-brand-800 dark:bg-surface"
+                >
+                  <UserRound className="h-4 w-4 text-brand-600 shrink-0" />
+                  Trang cá nhân
+                </Link>
+              )}
+              <Link
+                to="/ho-so/so-thich-an-uong"
+                className="inline-flex items-center gap-2 rounded-full border border-brand-300/40 bg-paper px-3.5 py-1.5 text-sm font-semibold text-ink shadow-xs transition-all hover:border-brand-500 hover:text-brand-700 hover:shadow-sm dark:border-brand-800 dark:bg-surface"
+              >
+                <Settings className="h-4 w-4 text-brand-600 shrink-0" />
+                Sở thích & hồ sơ
+              </Link>
             </div>
-            <div className="rounded-xl border border-brand-100 px-4 py-2 text-center">
-              <p className="text-lg font-extrabold text-ink">12</p>
-              <p className="text-xs text-ink-muted">Đã đăng</p>
-            </div>
-            <Button variant="outline"><Settings className="h-4 w-4" /> Chỉnh sửa</Button>
-          </div>
-        </div>
-      </Card>
-
-      {/* tabs */}
-      <div className="mb-6 flex flex-wrap gap-2 border-b border-brand-100">
-        {tabs.map((t) => (
+          </header>
+        </Card>
+        <nav
+          aria-label="Nội dung hồ sơ"
+          className="mobile-scroll-x mb-6 mt-5 flex flex-nowrap gap-5 whitespace-nowrap border-b border-brand-100/80 sm:gap-6 dark:border-brand-900/40"
+        >
           <button
-            key={t}
-            onClick={() => setTab(t)}
-            className={`-mb-px border-b-2 px-4 py-2.5 text-sm font-semibold transition-colors ${
-              tab === t ? 'border-brand-600 text-brand-600' : 'border-transparent text-ink-muted hover:text-ink-soft'
+            type="button"
+            aria-pressed={tab === "saved"}
+            onClick={() => setTab("saved")}
+            className={`border-b-2 pb-3 text-sm font-semibold transition-colors duration-200 ${
+              tab === "saved"
+                ? "border-brand-600 text-brand-600"
+                : "border-transparent text-ink-soft hover:text-brand-600"
             }`}
           >
-            {t}
+            Công thức đã lưu
           </button>
-        ))}
-      </div>
+          {account.role === "EXPERT" && (
+            <Link
+              to="/ho-so/chuyen-gia"
+              className="pb-3 text-sm font-semibold text-ink-soft transition-colors duration-200 hover:text-brand-600"
+            >
+              Đã tạo
+            </Link>
+          )}
+          <button
+            type="button"
+            aria-pressed={tab === "profile"}
+            onClick={() => setTab("profile")}
+            className={`border-b-2 pb-3 text-sm font-semibold transition-colors duration-200 ${
+              tab === "profile"
+                ? "border-brand-600 text-brand-600"
+                : "border-transparent text-ink-soft hover:text-brand-600"
+            }`}
+          >
+            Sức khỏe & sở thích
+          </button>
+        </nav>
 
-      {tab === 'Công thức đã lưu' && (
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {saved.map((r) => <RecipeCard key={r.id} recipe={r} />)}
-        </div>
-      )}
-
-      {tab === 'Món yêu thích' && (
-        favorites.length ? (
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {favorites.map((r) => <RecipeCard key={r.id} recipe={r} />)}
+        {tab === "profile" ? (
+          <div className="grid gap-4 sm:grid-cols-2">
+            <Card hover className="p-5">
+              <Activity className="h-6 w-6 text-brand-600" />
+              <h2 className="mt-3 font-semibold text-ink">Hồ sơ dinh dưỡng</h2>
+              <p className="mt-2 text-xs leading-5 text-ink-muted">
+                Xem và cập nhật thông tin để tính các chỉ số cá nhân.
+              </p>
+              <Link
+                to="/ho-so/dinh-duong"
+                className="mt-4 inline-block text-xs font-semibold text-brand-600 transition-colors hover:text-brand-500"
+              >
+                Mở hồ sơ dinh dưỡng →
+              </Link>
+            </Card>
+            <Card hover className="p-5">
+              <SlidersHorizontal className="h-6 w-6 text-leaf-700" />
+              <h2 className="mt-3 font-semibold text-ink">Sở thích ăn uống</h2>
+              <p className="mt-2 text-xs leading-5 text-ink-muted">
+                Quản lý trường phái ăn chay, nguyên liệu cần tránh và khẩu vị.
+              </p>
+              <Link
+                to="/ho-so/so-thich-an-uong"
+                className="mt-4 inline-block text-xs font-semibold text-brand-600 transition-colors hover:text-brand-500"
+              >
+                Mở sở thích ăn uống →
+              </Link>
+            </Card>
           </div>
+        ) : account.role === "ADMIN" ? (
+          <EmptyState
+            icon="🔒"
+            title="Danh sách riêng dành cho thành viên"
+            description="Tài khoản quản trị viên không có quyền truy cập danh sách đã lưu của thành viên."
+          />
         ) : (
-          <EmptyState icon="❤️" title="Chưa có món yêu thích" description="Nhấn biểu tượng trái tim trên các công thức để lưu vào đây." />
-        )
-      )}
-
-      {tab === 'Sở thích ăn chay' && (
-        <Card className="max-w-2xl p-6">
-          <h3 className="mb-4 flex items-center gap-2 font-bold text-ink"><UtensilsCrossed className="h-5 w-5 text-brand-600" /> Thông tin cá nhân & sở thích</h3>
-          <dl className="divide-y divide-brand-50">
-            {preferences.map((p) => (
-              <div key={p.label} className="flex items-center justify-between py-3">
-                <dt className="text-sm text-ink-muted">{p.label}</dt>
-                <dd className="text-sm font-semibold text-ink">{p.value}</dd>
-              </div>
-            ))}
-          </dl>
-        </Card>
-      )}
-
-      {tab === 'Tùy chọn' && (
-        <Card className="max-w-2xl p-6">
-          <h3 className="mb-4 font-bold text-ink">Tùy chọn thông báo cơ bản</h3>
-          <div className="space-y-1">
-            {switches.map((s, i) => (
-              <label key={s.label} className="flex cursor-pointer items-center justify-between rounded-xl px-2 py-3 hover:bg-brand-50/60">
-                <span className="text-sm text-ink-soft">{s.label}</span>
+          <>
+            <div className="mb-5 flex items-center gap-2 rounded-full border border-brand-200 bg-paper px-4 transition-all duration-200 focus-within:border-brand-600 focus-within:ring-2 focus-within:ring-brand-500/20">
+              <Search className="h-4 w-4 text-ink-muted" />
+              <input
+                aria-label="Tìm trong công thức đã lưu"
+                maxLength={120}
+                value={keyword}
+                onChange={(event) => {
+                  setKeyword(event.target.value)
+                  setPage(0)
+                }}
+                placeholder="Tìm trong công thức đã lưu..."
+                className="min-w-0 flex-1 bg-transparent py-3 text-sm text-ink outline-none"
+              />
+              {keyword && (
                 <button
                   type="button"
-                  onClick={() => setSwitches((prev) => prev.map((x, j) => (j === i ? { ...x, on: !x.on } : x)))}
-                  className={`relative h-6 w-11 rounded-full transition-colors ${s.on ? 'bg-brand-600' : 'bg-brand-200'}`}
+                  aria-label="Xóa tìm kiếm đã lưu"
+                  onClick={() => {
+                    setKeyword("")
+                    setPage(0)
+                  }}
+                  className="p-1 text-ink-muted"
                 >
-                  <span className={`absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-transform ${s.on ? 'left-[22px]' : 'left-0.5'}`} />
+                  <X className="h-4 w-4" />
                 </button>
-              </label>
-            ))}
-          </div>
-        </Card>
-      )}
-
-      <div className="mt-8 flex items-center gap-2 text-sm text-ink-muted">
-        <Bookmark className="h-4 w-4" /> Dữ liệu được lưu cục bộ trên thiết bị cho phiên bản demo.
+              )}
+            </div>
+            <div className="mb-5 flex items-center justify-between">
+              <h2 className="text-base font-semibold text-ink">Công thức</h2>
+              <span className="text-xs text-ink-muted">
+                {ownResult
+                  ? `${ownResult.totalElements} đã lưu · Mới lưu trước`
+                  : "Danh sách riêng của bạn"}
+              </span>
+            </div>
+            {error && (
+              <div
+                role="alert"
+                className="mb-4 rounded-xl border border-brand-200 bg-paper p-4 text-sm text-ink-muted"
+              >
+                <p>{error}</p>
+                <button
+                  type="button"
+                  onClick={() => setRetry((value) => value + 1)}
+                  className="mt-2 font-semibold text-brand-600"
+                >
+                  Thử lại
+                </button>
+              </div>
+            )}
+            {loading ? (
+              <div
+                role="status"
+                className="flex items-center justify-center gap-2 py-16 text-sm text-ink-muted"
+              >
+                <LoaderCircle className="h-5 w-5 animate-spin" />
+                Đang tải danh sách đã lưu…
+              </div>
+            ) : ownResult?.content.length ? (
+              <div className="grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3 lg:grid-cols-4">
+                {ownResult.content.map((item) => (
+                  <article
+                    key={item.recipeId}
+                    className="relative flex h-full min-w-0 flex-col transition-transform duration-200 motion-safe:hover:-translate-y-0.5"
+                  >
+                    {item.available ? (
+                      <>
+                        <Link
+                          to={`/cong-thuc/id/${item.recipeId}`}
+                          className="group flex flex-1 flex-col rounded-xl focus-visible:outline-offset-4"
+                        >
+                          <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-raised">
+                            {item.coverUrl ? (
+                              <img
+                                src={item.coverUrl}
+                                alt={item.title ?? ""}
+                                loading="lazy"
+                                className="h-full w-full object-cover transition-transform duration-200 motion-safe:group-hover:scale-[1.03]"
+                              />
+                            ) : (
+                              <div className="flex h-full items-center justify-center text-ink-muted">
+                                <Leaf className="h-7 w-7" />
+                              </div>
+                            )}
+                          </div>
+                          <h3 className="mt-2.5 line-clamp-2 min-h-10 text-sm font-semibold leading-5 text-ink transition-colors duration-200 group-hover:text-brand-600">
+                            {item.title}
+                          </h3>
+                          <p className="mt-1 truncate text-xs text-ink-muted">
+                            {item.authorName}
+                          </p>
+                        </Link>
+                      </>
+                    ) : (
+                      <div className="flex flex-1 flex-col">
+                        <div className="flex aspect-[4/3] items-center justify-center rounded-xl bg-raised">
+                          <Lock className="h-7 w-7 text-ink-muted" />
+                        </div>
+                        <p className="mt-2 min-h-10 text-sm font-medium leading-5 text-ink-muted">
+                          {item.unavailableMessage ??
+                            "Công thức không còn khả dụng"}
+                        </p>
+                      </div>
+                    )}
+                    {item.available && item.title && account.role !== "ADMIN" && (
+                      <div className="absolute right-12 top-2 z-10">
+                        <AddToMealPlanButton recipeId={item.recipeId} recipeTitle={item.title} />
+                      </div>
+                    )}
+                    <button
+                      type="button"
+                      aria-label={`Bỏ lưu ${
+                        item.available
+                          ? item.title
+                          : "công thức không còn khả dụng"
+                      }`}
+                      disabled={pending.has(item.recipeId)}
+                      onClick={() => remove(item.recipeId)}
+                      className="absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-full bg-brand-600 text-on-brand transition-transform duration-150 hover:scale-105 active:scale-95 disabled:opacity-50"
+                    >
+                      {pending.has(item.recipeId) ? (
+                        <LoaderCircle className="h-4 w-4 animate-spin" />
+                      ) : (
+                        <Bookmark className="h-4 w-4 fill-current" />
+                      )}
+                    </button>
+                  </article>
+                ))}
+              </div>
+            ) : (
+              !error && (
+                <EmptyState
+                  icon="🔖"
+                  title={
+                    keyword
+                      ? "Không tìm thấy công thức đã lưu"
+                      : "Chưa có công thức đã lưu"
+                  }
+                  description={
+                    keyword
+                      ? "Thử một từ khóa khác trong danh sách của bạn."
+                      : "Nhấn biểu tượng lưu trên thẻ món hoặc trang chi tiết để giữ công thức ở đây."
+                  }
+                  action={
+                    <Link
+                      to="/kham-pha"
+                      className="text-sm font-semibold text-brand-600"
+                    >
+                      Khám phá công thức →
+                    </Link>
+                  }
+                />
+              )
+            )}
+            {ownResult && ownResult.totalPages > 1 && (
+              <nav
+                aria-label="Phân trang công thức đã lưu"
+                className="mt-7 flex items-center justify-center gap-3"
+              >
+                <Button
+                  variant="outline"
+                  disabled={page === 0 || loading}
+                  onClick={() => setPage((value) => value - 1)}
+                >
+                  Trang trước
+                </Button>
+                <span className="text-xs text-ink-muted">
+                  {page + 1} / {ownResult.totalPages}
+                </span>
+                <Button
+                  variant="outline"
+                  disabled={page + 1 >= ownResult.totalPages || loading}
+                  onClick={() => setPage((value) => value + 1)}
+                >
+                  Trang sau
+                </Button>
+              </nav>
+            )}
+          </>
+        )}
       </div>
     </PageContainer>
-  );
+  )
 }

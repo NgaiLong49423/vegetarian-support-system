@@ -1,10 +1,3 @@
-> **Document:** Contribution Guide  
-> **File:** `CONTRIBUTING.md`  
-> **Version:** v3.2.1
-> **Created:** 2026-06-14  
-> **Last Updated:** 2026-09-19
-> **Status:** Active  
-
 # Hướng Dẫn Đóng Góp
 
 This document is the source of truth for the repository contribution workflow. It applies to human contributors and AI agents. AGENTS.md contains additional agent-specific instructions; ADRs record related decisions and rationale.
@@ -36,13 +29,13 @@ branch làm việc -> PR vào develop -> kiểm tra tích hợp
                 -> PR develop vào main -> kiểm tra demo local -> Done
 ```
 
-- Thành viên phát triển và debug trên local; `develop` là nhánh tích hợp, `main` là phiên bản ổn định để demo.
+- Thành viên phát triển và debug trên local; `develop` là current integration baseline của code, documentation, migration và common infrastructure đã merge; `main` là phiên bản ổn định để demo. Baseline này không thay thế authority theo concern như SRS, OpenAPI, Technology Stack hoặc architecture docs.
 - Nhánh làm việc tách từ `develop`; thay đổi đi qua PR vào `develop`, rồi PR `develop -> main`.
 - `Planning`: làm rõ scope, Acceptance Criteria, dependency và kế hoạch trước khi code. `In Progress`: triển khai và tự kiểm tra.
 - `Review` bắt đầu khi mở PR vào `develop`; sau merge Issue vẫn ở `Review` chờ nghiệm thu trên `main`. Nếu PR bị đóng hoặc cần làm lại đáng kể, chuyển về `In Progress`.
 - `Done` chỉ sau khi toàn bộ scope/Acceptance Criteria đạt trên `main` và kiểm tra demo local sau merge đạt. Merge vào `develop` hoặc `main` riêng lẻ chưa đủ.
 - Không cần hoàn thành cả module SRS mới đưa code lên `main`. Phạm vi PR gồm những thay đổi ổn định và dependency đã được đáp ứng.
-- Hiện chưa deploy hoặc bật CD. Nhóm dự kiến deploy cả hệ thống lên Azure khi app đạt điều kiện ổn định; deployment là công việc riêng, không phải điều kiện `Done` của từng FR ở giai đoạn demo local. Điều này không thay đổi lựa chọn công nghệ Azure.
+- Vercel là nền tảng hosting đã chốt cho Frontend; Azure App Service là nền tảng hosting đã chốt cho Backend. Bản UI hiện có trên Vercel vẫn được deploy thủ công và chưa cấu hình CI/CD hoặc Git auto-deploy. Deployment là công việc riêng, không phải điều kiện `Done` của từng FR ở giai đoạn demo local. Chi tiết và giới hạn bản hiện tại nằm trong [Frontend README](app/mamxanh-frontend/README.md#vercel-cho-frontend).
 - Quản lý blocker trực tiếp trên GitHub Issue hoặc GitHub Project; ghi nguyên nhân, dependency liên quan, trợ giúp cần thiết và điều kiện để tiếp tục.
 
 ### Phân rã và điều kiện nhận Issue
@@ -68,10 +61,10 @@ branch làm việc -> PR vào develop -> kiểm tra tích hợp
 ### Ownership, AI và API contract
 
 - Owner chịu trách nhiệm toàn bộ luồng FR, gồm cả FE do AI tạo/sửa. Không mặc định chia sub-issue FE/BE; dùng checklist trong Issue. Không bắt buộc có thành viên FE riêng.
-- Phân rã FR theo SRS trước, chốt API contract cho FR sắp làm trước khi tích hợp FE/BE. Owner phụ trách BE đề xuất endpoint, request/response, validation, lỗi và quyền truy cập; kiểm tra dữ liệu đủ phục vụ giao diện; Tech Lead review và duyệt.
-- Contract chưa duyệt phải ghi rõ là đề xuất. Không tự quyết API khác nhau ở FE/BE. Bản duyệt có một nơi tham chiếu chung theo quy tắc placement; thay đổi phải được thống nhất, cập nhật và báo bên bị ảnh hưởng.
-- Không cần thiết kế toàn bộ API hoặc tạo Issue/format riêng cho contract của mọi FR. FE có thể chuẩn bị giao diện/mock theo contract; phần tích hợp chờ contract được duyệt.
-- Owner ghi phần AI hỗ trợ và bằng chứng người thực hiện đã xác minh: kiểm tra API, thao tác từ UI, các test đã chạy và kết quả. AI báo hoàn thành không phải bằng chứng nghiệm thu.
+- Phân rã FR theo SRS trước khi triển khai. Theo [Engineering Autonomy Policy](#engineering-autonomy-policy), người thực hiện (developer hoặc AI coding agent) có quyền tự chủ thiết kế các endpoint, request/response DTOs, validation và error codes trong phạm vi Issue được giao.
+- **Quy tắc contract API:** Generated OpenAPI tại `/v3/api-docs` từ source Spring Boot là runtime contract. `docs/api/openapi.yaml` là snapshot được sinh từ `/v3/api-docs.yaml`, được commit để FE, BE và agent tra cứu; không chỉnh endpoint/schema/security thủ công trong snapshot. Sau khi thay đổi API, chạy `./scripts/export-openapi.ps1` khi Backend hoạt động rồi commit snapshot cùng thay đổi. CI validate runtime YAML và so sánh nội dung contract với snapshot. Cập nhật `docs/api/API.md` khi thay đổi quy ước tích hợp dùng chung. FE và BE không được tự quyết contract khác nhau; conflict phải được nêu rõ trước merge.
+- Không tạo các breaking API changes (xóa endpoint, đổi path/method, xóa/đổi tên trường response, đổi auth model) mà không có sự phối hợp, thống nhất trước với các bên tiêu thụ (consumer).
+- Owner ghi nhận phần AI hỗ trợ và bằng chứng người thực hiện đã xác minh: kiểm tra API, thao tác từ UI, các test đã chạy và kết quả. AI báo hoàn thành không phải bằng chứng nghiệm thu.
 
 ### Template bắt buộc cho PR và Bug Issue
 
@@ -82,10 +75,158 @@ branch làm việc -> PR vào develop -> kiểm tra tích hợp
 
 ### PR vào `develop`
 
-- PR dùng `Refs #<issue-number>`, ghi scope, thay đổi và kết quả tự kiểm tra; không chứa secret, `.env`, credential hoặc file build/cá nhân.
-- Review có thể được request nhưng không bắt buộc approval. GitHub Actions không phải cổng bắt buộc cho merge vào `develop`.
-- Owner vẫn tự kiểm tra phần thay đổi và ghi trung thực phần chưa kiểm tra/blocker. Cổng nhẹ cho phép tích hợp sớm, không xác nhận FR đã hoàn thành.
-- Một Issue có thể có nhiều PR liên quan; không ép quan hệ một Issue/một branch/một PR.
+- PR triển khai một GitHub Issue dùng `Refs #<issue-number>` theo quy tắc bên dưới. PR cho công việc không được giao dưới Issue ghi `Refs: N/A` và lý do; mọi PR vẫn phải nêu scope, thay đổi và kết quả tự kiểm tra, không chứa secret, `.env`, credential hoặc file build/cá nhân.
+- Required validation checks phải pass trước merge; xem [Required checks và technical enforcement](#develop-required-checks). Ruleset hiện có yêu cầu một approval; giữ gate review hiện hành, không coi AI review là approval của thành viên.
+- Owner tự kiểm tra phần thay đổi và ghi trung thực phần chưa kiểm tra/blocker. Merge vào `develop` là tích hợp, chưa xác nhận FR đã hoàn thành.
+
+<a id="implementation-issue-pr"></a>
+#### Một implementation Issue — một implementation PR
+
+- **1 implementation Issue = 1 implementation PR.** Khi một nhánh thực hiện work item đã được ghi nhận/giao qua GitHub Issue, PR phải dùng `Refs #<issue-number>` và hoàn tất scope/AC của Issue đó; review fixes/rebuttals tiếp tục trên cùng PR.
+- Sub-issue triển khai đã được Tech Lead duyệt áp dụng quy tắc trên cho từng work item; Issue cha chỉ tổng hợp phạm vi, không tạo implementation trùng. Release PR `develop -> main` tổng hợp các Issue đã tích hợp và dùng `Refs` để trace, không phải implementation PR thứ hai của chúng.
+- Sau khi Issue gốc đã hoàn thành, bug fix, refactor hoặc thay đổi bổ sung cần Issue mới và PR mới tương ứng; liên kết lịch sử khi phù hợp. Không mở lại work item đã nghiệm thu chỉ để tránh tạo Issue mới.
+- Công việc được khởi tạo và thực hiện độc lập, không thuộc một GitHub Issue hiện có (ví dụ setup, UI/design polish hoặc thử nghiệm giao diện) có thể dùng `Refs: N/A`; ghi `Reason` nêu rõ không có Issue chịu trách nhiệm và mô tả scope. Không cần tạo Issue chỉ để đáp ứng mẫu PR.
+- Không dùng `Refs: N/A` để né một Issue đã được giao, tách scope của một Issue sang nhiều PR, hoặc bỏ qua Issue cần thiết theo quyết định của nhóm. Nếu công việc được giao vào Issue trong quá trình thực hiện, PR phải chuyển sang `Refs #<issue-number>` và tuân thủ quy tắc một Issue — một PR.
+
+Ví dụ cho công việc độc lập chưa có Issue:
+
+```text
+Refs: N/A
+
+Reason:
+Standalone Frontend design refinement; no GitHub Issue is assigned to this work.
+```
+
+<a id="develop-integration-baseline"></a>
+#### Develop integration baseline và đồng bộ PR song song
+
+- **Baseline:** `develop` là current integration baseline. Chỉ code, documentation, migration và common infrastructure thực sự đã merge vào `develop` mới thuộc baseline tích hợp mà các branch khác phải tương thích trước khi merge. Quy tắc này không thay thế source of truth theo concern của repository, gồm SRS/requirements, OpenAPI contract, Technology Stack, architecture và các authority được chỉ định khác.
+- **Draft/Open work:** Draft PR, Open PR chưa merge, feature branch khác hoặc commit ngoài `develop` không tự trở thành integration baseline hoặc dependency bắt buộc, và không buộc branch khác đổi implementation chỉ vì chúng tồn tại. Dependency được xác định rõ trong GitHub Issue, bởi owner/Tech Lead, requirement, repository policy hoặc quyết định integration đã chốt vẫn phải được tôn trọng.
+- **Baseline tiến lên:** Integration baseline chỉ thay đổi khi nội dung thực sự được merge vào `develop`, theo merge gates hiện hành. PR nào được merge trước tạo baseline mới; không suy thứ tự merge từ số Issue/PR, thời điểm mở PR, tạo branch hoặc commit. Không yêu cầu giữ compatibility với Draft/Open PR chưa merge, trừ dependency đã được xác nhận.
+- **Thời điểm đồng bộ:** Owner kiểm tra/sync `develop` khi chuẩn bị Ready for Review, trước merge nếu baseline liên quan đã thay đổi kể từ lần sync gần nhất, hoặc khi owner yêu cầu. Không cần sync lặp lại cho mỗi commit không liên quan trên `develop`.
+
+```text
+PR được merge vào develop
+        ↓
+develop trở thành integration baseline mới
+        ↓
+PR liên quan còn mở sync baseline mới trên feature branch
+        ↓
+resolve Git conflict + inspect semantic conflict
+        ↓
+adapt implementation + kiểm tra migration nếu có
+        ↓
+chạy lại verification phù hợp với scope
+        ↓
+merge theo gates hiện hành
+```
+
+- **Git và semantic conflict:** Git conflict được resolve trên feature branch. Dù Git merge tự động thành công, owner vẫn kiểm tra semantic conflict: duplicate common infrastructure/service/helper; exception hierarchy hoặc API/error convention không tương thích; entity/schema assumptions thay đổi; DTO/client abstraction trùng; FE/BE contract drift; shared frontend client/component conventions và các xung đột architecture/behavior khác. “Git không báo conflict” không chứng minh branch an toàn để merge.
+- **Common infrastructure:** Nếu `develop` đã có infrastructure dùng chung, PR còn mở phải reuse, extend hoặc adapt theo baseline đó thay vì giữ implementation song song không cần thiết. Bao gồm `GlobalExceptionHandler`, `ErrorCode`, exception hierarchy, auth/security abstraction, API response/error convention, shared DTO, common utility/service, repository conventions, shared frontend API client và design/component primitives. Nếu baseline thật sự không đáp ứng feature, owner/agent surface concern trong PR hoặc xin quyết định phù hợp; không tự tạo convention cạnh tranh.
+- **Flyway:** Migration đã merge giữ nguyên version và content. Sau khi sync, migration chưa merge phải thích ứng với lịch sử mới và dùng version khả dụng tiếp theo khi collision. Không sửa migration đã baseline hóa để giải collision; thay đổi tiếp theo dùng append-only migration. Trước khi chọn version, kiểm tra migration history hiện hành trên `develop`.
+- **Resolve an toàn và re-validation:** Không chọn `ours`, `theirs`, Accept Current hoặc Accept Incoming cho toàn file khi chưa hiểu intent. Xác định phần đã thành baseline và intent feature, kết hợp đúng hai phía; nếu semantic intent chưa rõ, dừng và hỏi owner/reviewer. Sau sync, chạy lại verification phù hợp với scope và repository rules (ví dụ backend build/tests/migration validation, frontend typecheck/build/tests hoặc cross-layer API/FE-BE contract checks). Kết quả trước sync không phải bằng chứng cuối nếu synchronization có thể ảnh hưởng feature; cập nhật PR evidence khi cần.
+
+<a id="docker-development"></a>
+#### Docker development và kiểm thử tích hợp
+
+**Quy tắc chuẩn:** `docker-compose.yml` ở repository root là entry point chuẩn cho stack Docker development tích hợp FE/BE/SQL Server. Compose build các Dockerfile riêng của Frontend và Backend từ source hiện tại trong branch, khởi tạo SQL Server và chờ service phụ thuộc khỏe trước khi đưa stack lên. SQL Server image được pin bằng tag dễ đọc cộng repository manifest digest lấy từ MCR; Compose và Testcontainers dùng cùng reference. Khi nâng image, cập nhật cả hai reference trong PR, xác minh digest/architecture và tools trên MCR, chạy Backend integration tests và Docker Development gate trước merge. Không dùng `latest`, không dùng config/image ID làm digest, và không ghi nhãn image tag thành tên product release.
+
+- Dockerfile tại `app/mamxanh-frontend/` và `app/mamxanh-backend/` vẫn thuộc từng component, định nghĩa cách build component đó; chúng không phải hai môi trường tích hợp độc lập và không thay thế Compose.
+- Không yêu cầu hoặc tạo hai CI gate build riêng cho FE và BE chỉ để lặp lại việc build đã được `Docker Development` thực hiện. Có thể chạy riêng một Dockerfile để debug component; kiểm tra riêng không thay thế Compose gate khi PR ảnh hưởng stack hoặc tích hợp.
+- Mọi thay đổi source FE/BE, Dockerfile, dependency/lockfile, cấu hình runtime được Compose sử dụng, database initialization hoặc `docker-compose.yml` phải được đánh giá theo toàn stack. Trước khi Ready for Review, chạy Compose local nếu Docker khả dụng; PR sau đó phải pass `Docker Development` trên commit mới nhất.
+- Compose publish các port development chỉ trên loopback `127.0.0.1`; SQL dùng host port `1434` để tránh xung đột với SQL Server trên máy ở port `1433`. Backend chạy trực tiếp trên máy muốn dùng SQL của Compose phải kết nối `localhost:1434`; Backend trong Compose vẫn kết nối `sqlserver:1433`. `name: mamxanh-dev` là project mặc định. Nếu dùng `-p <project>` để cô lập worktree, dùng chính project name đó cho mọi lệnh lifecycle của stack: `config`, `up`, `ps`, `run`, `down` và volume reset. Tên project không tránh xung đột host ports khi chạy nhiều stack song song.
+- Docker chỉ phục vụ development và verification. Không suy ra thay đổi deployment/production từ Docker Compose; production baseline vẫn là Vercel cho Frontend, Azure App Service cho Backend và Azure SQL theo tài liệu công nghệ hiện hành.
+
+**Thiết lập lần đầu (PowerShell tại repository root):**
+
+```powershell
+if (-not (Test-Path app/mamxanh-backend/.env)) {
+    Copy-Item app/mamxanh-backend/.env.example app/mamxanh-backend/.env
+} else {
+    Write-Output 'Existing app/mamxanh-backend/.env preserved; edit it only if needed.'
+}
+```
+
+Mở `app/mamxanh-backend/.env`, thay `MSSQL_SA_PASSWORD` bằng mật khẩu local mạnh đáp ứng yêu cầu SQL Server và tạo `MAMXANH_JWT_SECRET` theo hướng dẫn trong `.env.example`; Backend cần secret JWT để khởi động. File `.env` bị ignore và không được commit/chia sẻ; `.env.example` chỉ là hợp đồng biến môi trường an toàn. Compose override connection URL/user/password của Backend để kết nối service `sqlserver`; SMTP để trống thì không gửi email thật. Không đưa secret vào command line, workflow YAML, PR log hay tài liệu.
+
+**Khởi động và xác minh:**
+
+```powershell
+$composeProject = 'mamxanh-dev'
+docker compose -p $composeProject --env-file app/mamxanh-backend/.env config --quiet
+docker compose -p $composeProject --env-file app/mamxanh-backend/.env up --build --detach --wait --wait-timeout 600
+Invoke-WebRequest http://localhost:5173/ -UseBasicParsing
+Invoke-WebRequest http://localhost:8080/v3/api-docs -UseBasicParsing
+docker compose -p $composeProject --env-file app/mamxanh-backend/.env ps
+```
+
+`config --quiet` xác nhận Compose parse/interpolate được, không chứng minh image chạy. Sau khi `up` thành công, FE phải phản hồi tại `http://localhost:5173/`, Backend OpenAPI tại `http://localhost:8080/v3/api-docs`, và `ps` phải cho thấy các service dài hạn healthy. Compose kiểm tra khởi động và endpoint smoke; nó không thay unit, integration, authorization hoặc acceptance tests của feature. Khi xác minh xong, dừng stack:
+
+```powershell
+docker compose -p $composeProject --env-file app/mamxanh-backend/.env down
+```
+
+**IntelliJ từ repository root:** các cấu hình project trong `.run/` gồm `MamXanh Docker Compose` (chạy toàn bộ stack), `MamXanh Backend`, `MamXanh Frontend` và `MamXanh Full Stack` (BE/FE chạy trực tiếp trên máy). Với Compose, bật Docker Desktop Linux containers, tạo connection tên `Docker` trong Settings → Docker, rồi chọn `MamXanh Docker Compose` → Run; cấu hình dùng env file của Backend và build images trước khi chạy. Không chạy Full Stack cùng Compose vì dùng chung cổng FE/BE. Nút Stop trong Services của Docker plugin `262.10315.125` đã được quan sát không truyền env file (`BUG-011`); tạm dừng stack bằng `docker compose -p mamxanh-dev --env-file app/mamxanh-backend/.env stop` tại root. Lệnh này giữ container và volumes để chạy lại.
+
+Lệnh `down` giữ named volumes, bao gồm dữ liệu SQL local và Frontend dependencies. Sửa `MSSQL_SA_PASSWORD` trong `.env` không tự đổi password đã khởi tạo trong SQL Server volume; volume còn giữ database state/credential cũ. Nếu cần reset database development nhưng giữ dependency Frontend, dừng project rồi xóa riêng SQL volume, sau đó khởi động lại:
+
+```powershell
+$composeProject = 'mamxanh-dev'
+docker compose -p $composeProject --env-file app/mamxanh-backend/.env down
+docker volume rm "$($composeProject)_sqlserver-data"
+# Đặt password mong muốn trong app/mamxanh-backend/.env trước khi khởi động lại.
+docker compose -p $composeProject --env-file app/mamxanh-backend/.env up --build --detach --wait --wait-timeout 600
+```
+
+> Xóa SQL volume sẽ xóa toàn bộ database development local của project đó; không chạy nếu cần giữ dữ liệu. Thay `mamxanh-dev` bằng cùng project name đã dùng cho stack nếu có override.
+
+Sau khi `package.json` hoặc `package-lock.json` thay đổi, cập nhật dependency trong named volume từ lockfile bằng one-off container; lệnh này không khởi động dependencies và không chạm SQL volume:
+
+```powershell
+$composeProject = 'mamxanh-dev'
+docker compose -p $composeProject --env-file app/mamxanh-backend/.env run --rm --no-deps frontend npm ci
+```
+
+Mọi lệnh sau đó (`up`, `down`, `run`, reset volume) phải tiếp tục dùng cùng `$composeProject`. Chỉ khi troubleshooting fallback không dùng được `run npm ci`, dừng stack và xóa riêng `<project>_frontend-node-modules`; không xóa SQL volume để làm mới Frontend dependencies.
+
+`docker compose ... down --volumes --remove-orphans` là **full reset**: xóa cả SQL data và `frontend-node-modules`. Chỉ dùng khi chủ động chấp nhận mất toàn bộ named-volume data. CI được phép làm vậy vì runner là disposable.
+
+**PR và GitHub gate:**
+
+- Workflow `.github/workflows/ci.yml` chạy `Docker Development` trên PR hướng vào `develop`/`main` và push vào hai branch đó. Job setup Node.js `24.21.0` (exact pin, đáp ứng yêu cầu Node `>=24` của Scalar CLI `2.5.2`), dùng project `mamxanh-ci` thống nhất cho `up`/cleanup, build Compose, đợi health checks, capture `/v3/api-docs`, validate bằng Scalar CLI `2.5.2`, upload OpenAPI artifact riêng theo PR/run, smoke-test route `/scalar`, rồi chạy Playwright qua Frontend thật tới Backend và xác minh trạng thái throttle trực tiếp trong SQL Server. CI tạo secret JWT/SQL tạm và dọn volume trên runner disposable sau job. HTTP `curl /scalar` chỉ chứng minh route/HTML shell trả về, không chứng minh Scalar JavaScript đã render contract hoặc request API chạy được.
+- Scalar tại `http://localhost:8080/scalar` là giao diện chính thức để team đọc và manual-test API. Browser acceptance phải xác nhận JavaScript tải/render generated `/v3/api-docs`, kiểm tra operation và gửi request phù hợp trong giao diện; đây là bằng chứng riêng với CI route smoke và không thay automated regression/authorization tests.
+- Ruleset `protect-develop` yêu cầu status context `Docker Development` và strict up-to-date. PR vào `develop` phải sync baseline theo phần trên; sau lần sync cuối có ảnh hưởng, chạy lại kiểm tra liên quan và đợi CI trên commit cập nhật.
+- Nếu Docker không chạy được local, ghi rõ nguyên nhân và kết quả nào chưa xác minh trong PR; không ghi “Docker test passed”. Required CI check vẫn phải pass trước khi merge. Việc Docker daemon của máy cá nhân unavailable không tự cho phép bỏ qua gate.
+- Khi sửa Compose, workflow hoặc Dockerfile, giữ cùng stack/entry point và cùng smoke criteria nhất quán; không tạo nhánh cấu hình local riêng hoặc yêu cầu thành viên pull image `latest` thủ công ngoài định nghĩa đã review trong Git.
+
+<a id="develop-required-checks"></a>
+#### Required checks và technical enforcement cho `develop`
+
+Project Owner chốt hard gates: Frontend Playwright/Istanbul/NYC phải đạt **>80% cho Lines, Statements, Functions và Branches**; Backend JaCoCo phải đạt **>80% cho BUNDLE Lines, Branches, Methods và Instructions**. Đúng 80% vẫn fail; gate dùng số đếm covered/total thay vì tỷ lệ đã làm tròn. JaCoCo không đo Statements. Command/check fail không được coi là pass. Summary và report artifacts được thu thập dù coverage gate fail khi report đã được sinh. Xem [Test Strategy](docs/testing/TEST-STRATEGY.md#8-cách-hiểu-coverage) và app README cho lệnh, metric và report paths.
+
+| Required check context | Phạm vi |
+|---|---|
+| `Frontend` | Typecheck, build và Playwright coverage hard gate |
+| `Backend` | `clean verify`: JUnit, package và JaCoCo hard gate |
+| `Docker Development` | Build và chạy smoke test toàn bộ development stack từ Docker Compose |
+| `Sonar` | Đọc LCOV/JaCoCo qua artifacts, static analysis và chờ Sonar Quality Gate; scan/gate fail hoặc timeout làm check fail |
+| `Analyze (javascript-typescript)` | CodeQL default setup: JavaScript/TypeScript validation |
+| `Analyze (java-kotlin)` | CodeQL default setup: Java validation |
+| `Analyze (actions)` | CodeQL default setup: GitHub Actions validation |
+
+CodeQL là GitHub default setup, không có workflow YAML local. Ba tên CodeQL và `Frontend`/`Backend` đã được thấy trên GitHub check runs; `Sonar` và `Docker Development` là job riêng trong workflow và cần xác nhận context sau lần chạy đầu. Mọi PR validation liên quan phải pass; khi bổ sung validation job mới, cập nhật danh sách required contexts cùng workflow, không coi job mới là advisory mặc định.
+
+Không yêu cầu `release-source` cho PR `develop`: workflow này chỉ kiểm tra PR vào `main`. Dependabot Updates là utility, deployment/manual/release jobs không chạy PR không phải merge gate của `develop`. `SonarCloud Code Analysis` là report từ Sonar app và có thể `neutral`; dùng job `Sonar` chờ Quality Gate làm gate. Kody/Kodus + Gemini chỉ advisory AI reviewer; chưa đưa thành required check trước khi đánh giá đủ PR, false positives và có quyết định riêng của owner.
+
+**Trạng thái enforcement ngày 2026-10-02:** Ruleset `protect-develop` đang active, yêu cầu PR và một approval, chặn force push/xóa branch, bật strict up-to-date và có owner/admin bypass. Required status check `Docker Development` đã được cấu hình trực tiếp trên Ruleset. Các context khác trong bảng mô tả policy validation nhưng chưa được xác nhận là required trong Ruleset; cần kiểm tra sau khi các check tương ứng chạy trên PR. Workflow YAML riêng không tự bật GitHub settings.
+
+Để duy trì/mở rộng technical merge blocking, owner cấu hình Ruleset/Branch Protection ngoài repository; trạng thái hiện tại được xác minh ở trên:
+
+1. Target đúng `refs/heads/develop`; require PR before merging, giữ approval/review gate hiện hành.
+2. Ruleset hiện yêu cầu `Docker Development`. Sau khi có PR run, xác minh context được GitHub nhận diện đúng và một lần chạy fail chặn merge. Bổ sung các contexts còn lại trong bảng từ PR check runs thực tế, với source GitHub Actions khi có tùy chọn; xác minh CodeQL checks chạy trên PR target `develop` trước khi require.
+3. Bật require branches to be up to date (strict mode); sau sync phải chạy lại checks trên commit cập nhật.
+4. Giữ block force pushes và branch deletion. Owner bypass là quyền quản trị hiện có, không làm member PR được bỏ qua gates.
+5. Dùng PR kiểm tra để xác nhận mỗi check fail thực sự khóa merge; không ghi technical enforcement hoàn tất chỉ từ YAML hoặc checklist. Sonar secret/Quality Gate phải sẵn sàng; không skip Sonar và báo xanh khi secret/report thiếu.
 
 ### PR vào `main` và nghiệm thu
 
@@ -104,7 +245,7 @@ Sau merge, owner cung cấp bằng chứng chức năng; Tech Lead tổ chức k
 
 Nếu kiểm tra thất bại, Issue bị ảnh hưởng chưa `Done`; nếu đã đóng sai trong chính đợt đó thì mở lại và đưa về `Review`, tạo Bug Issue liên kết. Issue đã nghiệm thu từ trước giữ lịch sử; lỗi mới có Bug Issue riêng. Lỗi nghiêm trọng làm bản demo không dùng được do Tech Lead quyết định sửa ngay hoặc revert, giữ cổng approval/checks cho PR vào `main`.
 
-**Trạng thái công cụ:** tại kiểm tra repository ngày 2026-09-18, `.github/workflows/release-source.yml` chỉ kiểm tra source PR vào `main` phải là `develop`; chưa có workflow build/test trong thư mục này. Cổng build/test bắt buộc ở trên là quyết định đã chốt, chưa có bằng chứng được triển khai đầy đủ. Khi đưa code triển khai vào `main`, phải có CI build/test phù hợp và xác minh required checks; tài liệu này không tự cấu hình GitHub hoặc tạo pipeline.
+**Trạng thái công cụ:** `.github/workflows/ci.yml` chạy Frontend/Backend verification cho PR và push vào `develop`/`main`, cùng job Sonar nhận artifacts và chờ Quality Gate. `.github/workflows/release-source.yml` kiểm tra PR vào `main` phải có source `develop`. Build/test automation có trong repository; GitHub required checks và server-side Sonar settings phải được xác minh riêng, không suy ra từ workflow YAML.
 
 ### Review và phản hồi
 
@@ -127,7 +268,60 @@ Nếu kiểm tra thất bại, Issue bị ảnh hưởng chưa `Done`; nếu đ�
 
 - [GitHub Project #15](https://github.com/users/NgaiLong49423/projects/15) quản lý owner, SP, deadline, status và blocker; linked PR giữ bằng chứng kiểm tra/review.
 - Không dùng automation `PR merged -> Done` hoặc `Issue closed -> Done` để bỏ qua nghiệm thu local sau merge. Không bật automation trong thay đổi tài liệu này.
-- Source Trace và lifecycle requirement tuân theo SRS và quy tắc requirement-to-Issue trong AGENTS.md; workflow không tự tạo hoặc đồng bộ Issue thật.
+---
+
+## Engineering Autonomy Policy
+
+Chính sách Tự chủ Kỹ thuật (Engineering Autonomy Policy) phân định rõ ràng giữa các quyết định kỹ thuật cục bộ thuộc quyền chủ động của người thực hiện (thành viên hoặc AI coding agent) và các thay đổi cấu trúc lớn cấp hệ thống đòi hỏi phải có Decision Issue cùng biểu quyết đồng thuận 3/5 từ nhóm. Chính sách này giúp loại bỏ nút thắt quy trình, tránh biến mọi điều chỉnh kỹ thuật thường nhật thành rào cản làm chậm tiến độ.
+
+### 1. Database Schema Autonomy (Tự chủ tiến hóa Lược đồ Cơ sở dữ liệu)
+
+- **Quyền tự chủ (Autonomous Evolution):** Developer và coding agent có toàn quyền tự chủ thực hiện các thay đổi schema cục bộ trên các bảng hiện có phục vụ trực tiếp cho Issue được giao:
+  - Bổ sung cột mới trên bảng đã có.
+  - Điều chỉnh nullability hoặc giá trị mặc định (DEFAULT) tương thích với yêu cầu nghiệp vụ.
+  - Thêm index phục vụ tối ưu hóa hiệu năng truy vấn.
+  - Thêm ràng buộc CHECK hoặc ràng buộc khóa ngoại (Foreign Key) **nhằm triển khai một mối quan hệ (relationship) đã được requirement hoặc schema baseline chấp thuận**.
+  - *Thủ tục:* Không cần mở Decision Issue, không cần biểu quyết 3/5.
+  - *Quy tắc bắt buộc:* Phải tạo file Flyway migration mới (append-only), cập nhật entity JPA, DTO, repository, unit/integration test tương ứng, và cập nhật snapshot `database/schema.sql`. Tuyệt đối không chỉnh sửa lịch sử migration đã chia sẻ (`V1`, `V2`).
+  - *Ranh giới Diagram:* Quyền tự chủ schema **chỉ áp dụng** cho migration, JPA code, test và snapshot `database/schema.sql`. Nó **tuyệt đối không cấp quyền** chỉnh sửa ERD trong `docs/diagrams/ERD/`.
+- **Ngưỡng bắt buộc Decision Issue & Biểu quyết 3/5 (Structural/Cross-module Redesign):**
+  - Tạo bảng / thực thể mới trong cơ sở dữ liệu.
+  - Xóa bảng hiện có.
+  - Chia tách (split) hoặc gộp (merge) bảng.
+  - **Tạo mối quan hệ (relationship) hoặc bản số (cardinality) mới chưa có trong baseline**, hoặc thay đổi mối quan hệ hiện tại.
+  - Thay đổi kiểu dữ liệu phá vỡ tính tương thích (breaking data type change).
+  - Thay đổi hệ quản trị cơ sở dữ liệu (DBMS) hoặc kiến trúc lưu trữ dữ liệu.
+
+### 2. Dependency Autonomy (Tự chủ Thư viện và Phụ thuộc)
+
+- **Baseline bắt buộc theo Technology Stack Authority:** Các technology, provider hoặc framework có trạng thái `Confirmed` trong [docs/architecture/TECHNOLOGY-STACK.md](docs/architecture/TECHNOLOGY-STACK.md) là baseline bắt buộc; thành viên và coding agent không được tự ý thay thế. Không hard-code technology hoặc version chưa được authority document chốt.
+- **Quyền tự chủ (Auxiliary Implementation Dependencies):** Developer và coding agent có quyền tự chủ bổ sung các dependency phụ trợ khi có lý do kỹ thuật rõ ràng phục vụ cho Issue (ví dụ: thư viện kiểm thử như Testcontainers, công cụ mapping như MapStruct, utility helpers, client SDK phụ trợ, dev/build plugins).
+  - *Quy tắc bắt buộc:* Khai báo tường minh trong `pom.xml` hoặc `package.json`, khóa phiên bản ổn định, và bắt buộc phải có mã nguồn hoặc test sử dụng thực tế trong dự án.
+- **Ngưỡng bắt buộc Decision Issue & Biểu quyết 3/5 (Core/Project-wide Dependencies):**
+  - Thêm một framework hoặc runtime mới thay thế hoặc cạnh tranh với Confirmed baseline.
+  - Thay đổi ORM (Hibernate/JPA sang framework khác).
+  - Thay đổi kiến trúc xác thực (Authentication/Security Framework).
+  - Bổ sung Message Broker (Kafka, RabbitMQ) hoặc Distributed Cache (Redis).
+  - Thay đổi database driver hoặc engine kết nối.
+
+### 3. API Design Autonomy (Tự chủ Thiết kế API và Đồng bộ Hợp đồng)
+
+- **Quyền tự chủ (Non-breaking API Additions):** Developer và coding agent có quyền tự chủ thiết kế các REST endpoint mới, request/response DTOs, cơ chế validation, và các stable business error codes cần thiết để hoàn thành nghiệp vụ của Issue.
+  - *Quy tắc đồng bộ OpenAPI:* API implementation và OpenAPI annotations/DTOs phải làm generated `/v3/api-docs` phản ánh runtime contract. `docs/api/openapi.yaml` là snapshot do script xuất từ `/v3/api-docs.yaml`; CI validate và so sánh nội dung contract của snapshot với runtime. Cập nhật `docs/api/API.md` khi convention tích hợp chung thay đổi.
+- **Ngưỡng yêu cầu phối hợp và phê duyệt (Breaking API Changes):**
+  - Xóa bỏ một endpoint đang hoạt động.
+  - Thay đổi URI path hoặc HTTP method của endpoint hiện có.
+  - Xóa bỏ hoặc đổi tên các trường trong payload response mà client đang sử dụng.
+  - Thay đổi kiểu dữ liệu các trường hiện có gây lỗi phân tích cú pháp (breaking type change).
+  - Thay đổi mô hình xác thực/ủy quyền hoặc cấu trúc envelope lỗi dùng chung toàn hệ thống.
+  - *Yêu cầu:* Phải mở trao đổi phối hợp với bên tiêu thụ (consumer), thống nhất phiên bản/kế hoạch chuyển đổi trước khi thực hiện.
+
+### 4. Ranh giới bất biến: Bảo vệ Diagram Artifact Workspace
+
+- `docs/diagrams/` là **human-maintained presentation workspace** (không gian trình diễn do con người duy trì và trình bày).
+- **Engineering Autonomy tuyệt đối không mở rộng quyền ghi sang `docs/diagrams/`.** Toàn bộ thư mục này duy trì trạng thái **read-only** đối với AI coding agent theo mặc định.
+- Việc thay đổi Flyway migration, `database/schema.sql`, JPA entity quan hệ, API contract hay tài liệu kỹ thuật **không tự động cấp quyền sửa, tạo mới, xóa, regenerate hoặc export diagram** trong `docs/diagrams/`.
+- Coding agent chỉ được phép chỉnh sửa diagram khi và chỉ khi người dùng đưa ra **explicit authorization trong task hiện tại**, nêu rõ công việc diagram và định danh artifact cụ thể. Nếu không có ủy quyền cụ thể, agent chỉ được phép ghi nhận cảnh báo rằng diagram có thể đã cũ và cần con người cập nhật.
 
 ---
 
@@ -135,8 +329,10 @@ Nếu kiểm tra thất bại, Issue bị ảnh hưởng chưa `Done`; nếu đ�
 
 **Branch** (nhánh) là một nhánh mã nguồn độc lập được tách ra từ nhánh chính (như `main` hoặc `master`) để phát triển tính năng hoặc sửa lỗi mà không làm ảnh hưởng trực tiếp đến mã nguồn hiện tại của dự án.
 
-Khi làm việc, tạo nhánh từ `develop` và đặt tên theo cấu trúc:
+Khi làm việc, tạo nhánh từ `develop`. Nếu nhánh triển khai Issue, đặt tên theo cấu trúc:
 `[loại-nhánh]/[issue-number]-[tên-ngắn-gọn]`
+
+Nếu công việc không thuộc Issue nào, bỏ số Issue và dùng `[loại-nhánh]/[tên-ngắn-gọn]` (ví dụ `feature/frontend-polish` hoặc `chore/dev-environment`). Trong PR, ghi `Refs: N/A` cùng lý do theo [quy tắc Issue/PR](#implementation-issue-pr).
 
 ### Các tiền tố nhánh thông dụng:
 * **`feature/`**: Sử dụng khi phát triển một tính năng mới.
@@ -317,9 +513,11 @@ chore: update .gitignore
 Để gửi một pull request thành công:
 1. **Đặt tiêu đề rõ ràng:** Tiêu đề PR nên tuân theo định dạng tương tự commit message và dùng tiếng Anh (ví dụ: `feat(auth): add login page`).
 2. **Mô tả chi tiết nội dung:** Điền đầy đủ thông tin vào mẫu PR, mô tả rõ các thay đổi bạn đã thực hiện và lý do thay đổi.
-3. **Liên kết Issue:** PR vào `develop` và `main` dùng `Refs #123`. Tech Lead xác nhận và đóng Issue sau khi kiểm tra demo local trên `main` đạt; không dùng closing keywords để đóng trước nghiệm thu.
+3. **Liên kết Issue:** Nếu PR triển khai một GitHub Issue, dùng `Refs #123`. Công việc độc lập không thuộc Issue nào dùng `Refs: N/A` và ghi lý do theo [quy tắc Issue/PR](#implementation-issue-pr). Tech Lead xác nhận và đóng Issue sau khi kiểm tra demo local trên `main` đạt; không dùng closing keywords để đóng trước nghiệm thu.
 4. **Kiểm tra hoạt động:** Chắc chắn rằng dự án của bạn vẫn chạy được và không làm hỏng các tính năng cũ.
 5. **Dọn dẹp code:** Đảm bảo không có code thừa, comment nháp hay các file rác trước khi gửi PR.
+
+Các yêu cầu đồng bộ integration baseline cho PR vào `develop` được quy định tại [Develop integration baseline và đồng bộ PR song song](#develop-integration-baseline); không lặp lại checklist tại đây.
 
 ---
 
@@ -341,7 +539,7 @@ GitHub Issues/Projects manage progress, owners, dates and blockers; linked PRs h
 
 ## Shared Editing Rules
 
-Preserve existing contributor changes and stay within the requested scope. Changes to architecture, database schema, public APIs or core dependencies require authorization. Follow the [Documentation Language Policy](docs/README.md#documentation-language-policy). Update affected links and metadata, and record meaningful changes in the changelog. Verify against the actual repository and state any failed or unavailable checks.
+Preserve existing contributor changes and stay within the requested scope. Structural changes to architecture, new database tables or relationships, breaking API changes, or project-wide core dependencies require explicit authorization and decision records according to the [Engineering Autonomy Policy](#engineering-autonomy-policy). Local schema evolution, auxiliary dependencies, and non-breaking API additions needed by an assigned Issue are permitted under autonomous engineering conventions with appropriate tests, migrations, and contract documentation updates. Presentation diagrams under `docs/diagrams/` remain protected and read-only for agents unless explicitly authorized. Follow the [Documentation Language Policy](docs/README.md#documentation-language-policy). Update affected links and metadata according to the [Document Metadata Policy](docs/README.md#document-metadata-policy), and record meaningful changes in the changelog. Verify against the actual repository and state any failed or unavailable checks.
 
 ## Changelog Format
 
@@ -355,7 +553,7 @@ Each entry has:
 
 Several distinct topics may share a date. Update the same topic entry while the same work is in progress. When committed, update its status/reference in place instead of copying it into another entry. Keep committed work separate from later uncommitted changes.
 
-Use the evidenced change date (project timezone: Asia/Saigon), not the date on which old history is reformatted. If only a commit/checkpoint date is known, say so in the entry. Never invent dates, PR numbers, commit hashes or release status. Historical document versions may be retained to explain successive decisions; the metadata Version tracks the changelog document, not the application.
+Use the evidenced change date (project timezone: Asia/Saigon), not the date on which old history is reformatted. If only a commit/checkpoint date is known, say so in the entry. Never invent dates, PR numbers, commit hashes or release status. Historical document versions may be retained to explain successive decisions. CHANGELOG has no document-version header; application release versions must be supported by release evidence.
 
 Template (placeholders below are instructions, not real history):
 

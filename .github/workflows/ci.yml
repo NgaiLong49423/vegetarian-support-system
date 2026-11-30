@@ -24,6 +24,8 @@ jobs:
     steps:
       - name: Check out source
         uses: actions/checkout@v4
+        with:
+          lfs: true
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
@@ -41,9 +43,71 @@ jobs:
       - name: Build
         run: npm run build
 
+      - name: Install Playwright Chromium and Linux dependencies
+        run: |
+          sudo rm -f /etc/resolv.conf && printf "nameserver 8.8.8.8\nnameserver 1.1.1.1\n" | sudo tee /etc/resolv.conf
+          echo 'Acquire::Retries "3";' | sudo tee /etc/apt/apt.conf.d/80retries
+          sudo sed -i "s|azure.archive.ubuntu.com|archive.ubuntu.com|g" /etc/apt/sources.list /etc/apt/sources.list.d/* /etc/apt/apt-mirrors.txt 2>/dev/null || true
+          npx playwright install --with-deps chromium
+
+      - name: Test strict frontend coverage gate
+        run: npm run test:e2e:coverage:gate-tests
+
+      - name: Run Playwright E2E coverage gate
+        run: npm run test:e2e:coverage
+
+      - name: Summarize Frontend E2E coverage
+        if: always()
+        run: |
+          if [[ -s coverage/strict-summary.md ]]; then
+            cat coverage/strict-summary.md | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            echo '## Frontend — Playwright E2E coverage' | tee -a "$GITHUB_STEP_SUMMARY"
+            echo 'Coverage report unavailable: instrumented build, browser tests, or NYC report did not produce a complete summary.' | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Upload frontend LCOV report
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: frontend-lcov
+          path: app/mamxanh-frontend/coverage/lcov.info
+          if-no-files-found: warn
+
+      - name: Upload Frontend HTML coverage report
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: frontend-e2e-coverage-html
+          path: app/mamxanh-frontend/coverage/
+          if-no-files-found: warn
+
+      - name: Upload Frontend UI evidence
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: recipe-view-ui-${{ github.event.pull_request.number || github.run_id }}-${{ github.run_attempt }}
+          path: |
+            app/mamxanh-frontend/test-results/**/detail-*.png
+            app/mamxanh-frontend/test-results/**/explore-*.png
+            app/mamxanh-frontend/test-results/**/home-*.png
+            app/mamxanh-frontend/test-results/**/landing-*.png
+            app/mamxanh-frontend/test-results/**/registration-scroll.png
+            app/mamxanh-frontend/test-results/**/animated-calendar.png
+          if-no-files-found: warn
+
+      - name: Upload weekly meal planner UI evidence
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: weekly-meal-planner-ui
+          path: .agents/outputs/fr09-stage4/ui/*.png
+          if-no-files-found: warn
+
   backend:
     name: Backend
     runs-on: ubuntu-latest
+
     defaults:
       run:
         working-directory: app/mamxanh-backend
@@ -51,6 +115,8 @@ jobs:
     steps:
       - name: Check out source
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up Java
         uses: actions/setup-java@v4
@@ -59,5 +125,177 @@ jobs:
           java-version: 21
           cache: maven
 
+      - name: Test strict backend coverage gate
+        run: bash ./mvnw --batch-mode -Dtest=JaCoCoCoverageGateTest test
+
       - name: Test and package
-        run: bash ./mvnw --batch-mode verify
+        run: bash ./mvnw --batch-mode clean verify
+
+      - name: Summarize Backend JaCoCo coverage
+        if: always()
+        run: |
+          if [[ ! -s target/site/jacoco/strict-coverage-summary.md && -s target/site/jacoco/jacoco.xml ]]; then
+            set +e
+            bash ./mvnw --batch-mode -DskipTests test-compile exec:java@strict-jacoco-coverage-gate > "$RUNNER_TEMP/backend-coverage-gate.log" 2>&1
+            set -e
+          fi
+          if [[ -s target/site/jacoco/strict-coverage-summary.md ]]; then
+            cat target/site/jacoco/strict-coverage-summary.md | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            echo '## Backend — JaCoCo coverage' | tee -a "$GITHUB_STEP_SUMMARY"
+            echo 'Coverage summary unavailable: Maven tests, JaCoCo report generation, or the summary checker did not complete.' | tee -a "$GITHUB_STEP_SUMMARY"
+            if [[ -s "$RUNNER_TEMP/backend-coverage-gate.log" ]]; then
+              tail -n 30 "$RUNNER_TEMP/backend-coverage-gate.log" | tee -a "$GITHUB_STEP_SUMMARY"
+            fi
+          fi
+
+      - name: Upload backend coverage and bytecode
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: backend-analysis
+          path: |
+            app/mamxanh-backend/target/site/jacoco/jacoco.xml
+            app/mamxanh-backend/target/classes/
+            app/mamxanh-backend/target/test-classes/
+          if-no-files-found: warn
+
+      - name: Upload Backend JaCoCo HTML report
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: backend-jacoco-html
+          path: app/mamxanh-backend/target/site/jacoco/
+          if-no-files-found: warn
+
+  docker-development:
+    name: Docker Development
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - name: Set up Node.js for pinned Scalar CLI
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24.21.0
+
+      - name: Install Frontend dependencies and Chromium
+        working-directory: app/mamxanh-frontend
+        run: |
+          npm ci
+          sudo rm -f /etc/resolv.conf && printf "nameserver 8.8.8.8\nnameserver 1.1.1.1\n" | sudo tee /etc/resolv.conf
+          echo 'Acquire::Retries "3";' | sudo tee /etc/apt/apt.conf.d/80retries
+          sudo sed -i "s|azure.archive.ubuntu.com|archive.ubuntu.com|g" /etc/apt/sources.list /etc/apt/sources.list.d/* /etc/apt/apt-mirrors.txt 2>/dev/null || true
+          npx playwright install --with-deps chromium
+
+      - name: Build and smoke-test the shared development stack
+        run: |
+          set -euo pipefail
+          export MSSQL_SA_PASSWORD="$(openssl rand -hex 20)Aa1!"
+          export MAMXANH_JWT_SECRET="$(openssl rand -hex 32)"
+          export MAMXANH_DEMO_PASSWORD="$(openssl rand -hex 24)Aa1!"
+          export MAMXANX_E2E_COMPOSE_PROJECT=mamxanh-ci
+          cleanup() {
+            status=$?
+            if [ "$status" -ne 0 ]; then
+              docker compose -p mamxanh-ci ps --all || true
+              docker compose -p mamxanh-ci logs --no-color sample-data backend || true
+            fi
+            docker compose -p mamxanh-ci down --volumes --remove-orphans || true
+            return "$status"
+          }
+          trap cleanup EXIT
+
+          docker compose -p mamxanh-ci up --build --detach --wait --wait-timeout 600
+          npm --prefix app/mamxanh-frontend run test:e2e:integration
+          curl --fail --silent --show-error http://localhost:5173/
+          curl --fail --silent --show-error http://localhost:8080/v3/api-docs.yaml \
+            --output "$RUNNER_TEMP/openapi-runtime.yaml"
+          npx --yes @scalar/cli@2.5.2 document validate "$RUNNER_TEMP/openapi-runtime.yaml"
+          python -m pip install --disable-pip-version-check --no-input 'PyYAML==6.0.2'
+          python - "$RUNNER_TEMP/openapi-runtime.yaml" docs/api/openapi.yaml <<'PY'
+          import sys
+          import yaml
+
+          runtime_path, snapshot_path = sys.argv[1:]
+          with open(runtime_path, encoding="utf-8") as runtime_file:
+              runtime_spec = yaml.safe_load(runtime_file)
+          with open(snapshot_path, encoding="utf-8") as snapshot_file:
+              snapshot_spec = yaml.safe_load(snapshot_file)
+
+          if runtime_spec != snapshot_spec:
+              print("docs/api/openapi.yaml differs from the generated Backend OpenAPI contract.")
+              print("With the Backend running, execute: ./scripts/export-openapi.ps1")
+              raise SystemExit(1)
+          PY
+          curl --fail --silent --show-error http://localhost:8080/scalar \
+            --output "$RUNNER_TEMP/scalar-route.html"
+          grep --fixed-strings 'API Reference' "$RUNNER_TEMP/scalar-route.html"
+          grep --fixed-strings '@scalar/api-reference@1.72.3' "$RUNNER_TEMP/scalar-route.html"
+
+      - name: Upload Docker integration failure evidence
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: docker-integration-failure-${{ github.event.pull_request.number || github.run_id }}-${{ github.run_attempt }}
+          path: |
+            app/mamxanh-frontend/test-results/**/error-context.md
+            app/mamxanh-frontend/test-results/**/test-failed-*.png
+          if-no-files-found: warn
+          retention-days: 7
+
+      - name: Upload generated runtime OpenAPI
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: openapi-runtime-${{ github.event.pull_request.number || github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/openapi-runtime.yaml
+          if-no-files-found: warn
+
+  sonar:
+    name: Sonar
+    runs-on: ubuntu-latest
+    needs: [frontend, backend]
+    if: ${{ always() }}
+    steps:
+      - name: Require successful coverage jobs
+        env:
+          FRONTEND_RESULT: ${{ needs.frontend.result }}
+          BACKEND_RESULT: ${{ needs.backend.result }}
+        run: |
+          test "$FRONTEND_RESULT" = success
+          test "$BACKEND_RESULT" = success
+
+      - name: Check out source
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Download frontend LCOV report
+        uses: actions/download-artifact@v4
+        with:
+          name: frontend-lcov
+          path: app/mamxanh-frontend/coverage
+
+      - name: Download backend coverage and bytecode
+        uses: actions/download-artifact@v4
+        with:
+          name: backend-analysis
+          path: app/mamxanh-backend/target
+
+      - name: Require both coverage reports
+        run: |
+          test -s app/mamxanh-frontend/coverage/lcov.info
+          test -s app/mamxanh-backend/target/site/jacoco/jacoco.xml
+
+      - name: SonarQube Scan
+        uses: SonarSource/sonarqube-scan-action@v8.2.1
+        with:
+          args: -Dsonar.qualitygate.wait=true -Dsonar.qualitygate.timeout=300
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}

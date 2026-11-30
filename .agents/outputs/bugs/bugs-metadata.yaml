@@ -1,0 +1,1068 @@
+# Đồng bộ develop: BUG-067–069 của FR-10 chuyển thành BUG-082–084, giữ bản ghi develop ở mã gốc.
+schema_version: 1
+last_updated: 2026-11-28
+# BUG-040–046 đã được cấp trong workspace FR-53/#55; BUG-047 thuộc nhánh fix/158.
+# Bản ghi thanh toán trùng BUG-037–039 được cấp mã BUG-048–050, có liên kết lịch sử trong từng file.
+# BUG-066 được cấp khi đồng bộ PR #161 ngày 2026-10-25 vì BUG-065 đã được dùng cho lỗi OpenAPI.
+# BUG-078–080 đã được cấp trên nhánh feature/17-ai-usage-telemetry, tránh cấp trùng khi tích hợp.
+# Đồng bộ PR #227: bản ghi quyền FR-21 của nhánh feature đổi BUG-086 → BUG-095; BUG-086 trên develop được giữ nguyên.
+next_id: 124
+
+status_definitions:
+  RECORDED: Đã ghi nhận lỗi có bằng chứng; chưa ghi nhận điều tra đang diễn ra hoặc kết quả sửa đã xác minh.
+  TRACKING: Đang theo dõi hoặc điều tra; chưa xác minh lỗi đã được sửa.
+  RESOLVED: Đã ghi cách xử lý và bằng chứng kiểm chứng trong file lỗi.
+
+# Đồng bộ PR #194: mã gốc FR-10 → mã sau tích hợp: BUG-054 → BUG-070, BUG-055 → BUG-071, BUG-056 → BUG-072, BUG-057 → BUG-073, BUG-058 → BUG-074, BUG-059 → BUG-075, BUG-060 → BUG-076, BUG-066 → BUG-077.
+# Bản ghi BUG-060 của FR-11 tại 79394340 trùng lỗi privacy đã hợp nhất dưới BUG-076; giữ BUG-060 của develop.
+bugs:
+# BUG-122 là file local có sẵn chưa có trong index; giữ nguyên file, cấp mã tiếp theo chưa dùng.
+  - id: BUG-123
+    title: Kiểm thử phục hồi kết quả AI Shopping thất bại trên develop
+    status: RECORDED
+    severity: Unknown
+    area: Backend/AI Shopping/CI
+    file: .agents/outputs/bugs/BUG-123.md
+    created: 2026-11-28
+    updated: 2026-11-28
+    related_issue: Unknown
+# Merge origin/develop 2026-11-26: BUG-120 của nhánh đổi thành BUG-121, giữ BUG-120 đã có trên develop.
+  - id: BUG-121
+    title: Trang chỉnh sửa công thức không cho phép quản lý và tải ảnh minh họa
+    status: RESOLVED
+    severity: Medium
+    area: Frontend/Chỉnh sửa công thức
+    file: .agents/outputs/bugs/BUG-121.md
+    created: 2026-11-25
+    updated: 2026-11-26
+    related_issue: Unknown
+# Sổ Issue chưa có mục cho FR-61 trong SRS; kiểm tra thấy FR-62–FR-66 đã có Issue liên quan.
+  - id: BUG-120
+    title: Sổ Issue chưa có mục cho FR-61 hiện có trong SRS
+    status: RECORDED
+    severity: Unknown
+    area: Quy trình tài liệu/Issue Management
+    file: .agents/outputs/bugs/BUG-120.md
+    created: 2026-11-24
+    updated: 2026-11-24
+    related_issue: Unknown
+# Merge origin/develop 2026-11-21: BUG-112–116 của nhánh đổi thành BUG-115–119, giữ BUG-112–114 đã có trên develop.
+  - id: BUG-119
+    title: Docker CI báo contract OpenAPI lệch snapshot
+    status: TRACKING
+    severity: Unknown
+    area: Backend/API/OpenAPI CI
+    file: .agents/outputs/bugs/BUG-119.md
+    created: 2026-11-21
+    updated: 2026-11-24
+    related_issue: Unknown
+  - id: BUG-118
+    title: Test quyền Expert thất bại vì Mockito có stub không dùng
+    status: TRACKING
+    severity: Unknown
+    area: Backend/AI/Unit test
+    file: .agents/outputs/bugs/BUG-118.md
+    created: 2026-11-21
+    updated: 2026-11-21
+    related_issue: Unknown
+  - id: BUG-117
+    title: Index tri thức AI đóng gói không khớp catalog hiện hành
+    status: TRACKING
+    severity: Unknown
+    area: Backend/AI/Knowledge Index
+    file: .agents/outputs/bugs/BUG-117.md
+    created: 2026-11-21
+    updated: 2026-11-21
+    related_issue: Unknown
+  - id: BUG-116
+    title: Flyway dừng khi tiêu đề bài demo bị trùng
+    status: TRACKING
+    severity: Medium
+    area: Backend/Database seed
+    file: .agents/outputs/bugs/BUG-116.md
+    created: 2026-11-21
+    updated: 2026-11-21
+    related_issue: Unknown
+  - id: BUG-115
+    title: Một số luồng AI trực tiếp chưa xin consent trước khi gửi dữ liệu
+    status: TRACKING
+    severity: Unknown
+    area: Backend/Frontend/AI/Consent
+    file: .agents/outputs/bugs/BUG-115.md
+    created: 2026-11-21
+    updated: 2026-11-21
+    related_issue: Unknown
+  - id: BUG-114
+    title: Script kiểm chứng đòi sai số lượng công thức fixture
+    status: RESOLVED
+    severity: Low
+    area: Backend/Database/Demo Fixtures
+    file: .agents/outputs/bugs/BUG-114.md
+    created: 2026-11-21
+    updated: 2026-11-21
+    related_issue: Unknown
+  - id: BUG-113
+    title: Cảnh báo dị ứng tự mở rộng sang nguyên liệu cùng nhóm
+    status: RESOLVED
+    severity: Medium
+    area: Backend/Nutrition/Dietary Safety
+    file: .agents/outputs/bugs/BUG-113.md
+    created: 2026-11-21
+    updated: 2026-11-21
+    related_issue: Unknown
+  - id: BUG-112
+    title: Phô mai trong catalog lọt qua kiểm tra kiểu ăn chay
+    status: RESOLVED
+    severity: High
+    area: Backend/Nutrition/Dietary Safety
+    file: .agents/outputs/bugs/BUG-112.md
+    created: 2026-11-21
+    updated: 2026-11-21
+    related_issue: Unknown
+  - id: BUG-111
+    title: Endpoint dinh dưỡng lịch ăn lỗi khi BMI đã lưu bị null
+    status: RESOLVED
+    severity: Unknown
+    area: Backend/Nutrition/Meal Plan
+    file: .agents/outputs/bugs/BUG-111.md
+    created: 2026-11-20
+    updated: 2026-11-20
+    related_issue: Unknown
+  - id: BUG-110
+    title: Prompt gộp soạn form và đăng bài không chạy tuần tự trong một lượt
+    status: RECORDED
+    severity: Unknown
+    area: Backend/AI Assistant/Recipe authoring
+    file: .agents/outputs/bugs/BUG-110.md
+    created: 2026-11-06
+    updated: 2026-11-06
+    related_issue: Unknown
+  - id: BUG-109
+    title: Thực đơn AI áp dụng món nấm dù người dùng yêu cầu tránh nấm
+    status: RECORDED
+    severity: Unknown
+    area: AI Assistant/Meal Plan
+    file: .agents/outputs/bugs/BUG-109.md
+    created: 2026-11-06
+    updated: 2026-11-06
+    related_issue: Unknown
+  - id: BUG-108
+    title: Sửa tên món ăn kích hoạt consent cho hồ sơ cá nhân
+    status: RESOLVED
+    severity: Medium
+    area: Backend/AI Assistant/Consent
+    file: .agents/outputs/bugs/BUG-108.md
+    created: 2026-11-06
+    updated: 2026-11-06
+    related_issue: Unknown
+  - id: BUG-107
+    title: Agent không xác nhận đúng kết quả điều hướng
+    status: RESOLVED
+    severity: High
+    area: Backend/Frontend/AI Assistant/Điều hướng
+    file: .agents/outputs/bugs/BUG-107.md
+    created: 2026-11-05
+    updated: 2026-11-05
+    related_issue: Unknown
+  - id: BUG-106
+    title: Chatbot trả lời câu hỏi nấu ăn phổ quát bị timeout
+    status: TRACKING
+    severity: High
+    area: Backend/AI Assistant/ADK latency và chọn tool
+    file: .agents/outputs/bugs/BUG-106.md
+    created: 2026-11-04
+    updated: 2026-11-05
+    related_issue: Unknown
+  - id: BUG-105
+    title: Timeout ADK bị báo thành lỗi xử lý chung
+    status: RESOLVED
+    severity: Medium
+    area: Backend/AI Assistant/Phản hồi timeout
+    file: .agents/outputs/bugs/BUG-105.md
+    created: 2026-11-04
+    updated: 2026-11-04
+    related_issue: Unknown
+  - id: BUG-104
+    title: Chatbot bỏ qua emoji trong câu trả lời thông thường
+    status: TRACKING
+    severity: Low
+    area: Backend/AI Chatbot/Phong cách trả lời
+    file: .agents/outputs/bugs/BUG-104.md
+    created: 2026-11-05
+    updated: 2026-11-05
+    related_issue: Unknown
+  - id: BUG-103
+    title: Confirmation hiển thị tên tool thay vì tên Shopping List dự kiến
+    status: RESOLVED
+    severity: Medium
+    area: Backend/AI Assistant/Confirmation preview
+    file: .agents/outputs/bugs/BUG-103.md
+    created: 2026-11-05
+    updated: 2026-11-05
+    related_issue: Unknown
+  - id: BUG-102
+    title: Chế độ AI Agent không yêu cầu xác nhận cho thao tác ghi rủi ro thấp
+    status: RESOLVED
+    severity: High
+    area: Backend/AI Assistant/Execution Mode
+    file: .agents/outputs/bugs/BUG-102.md
+    created: 2026-11-05
+    updated: 2026-11-05
+    related_issue: Unknown
+  - id: BUG-101
+    title: Agent không hiển thị yêu cầu consent khi tool bị chặn vì thiếu consent
+    status: RESOLVED
+    severity: High
+    area: Backend/AI Assistant/Consent
+    file: .agents/outputs/bugs/BUG-101.md
+    created: 2026-11-05
+    updated: 2026-11-05
+    related_issue: Unknown
+  - id: BUG-100
+    title: Agent có thể bắt đầu tool step tiếp theo sau khi lượt chạy bị hủy
+    status: RESOLVED
+    severity: High
+    area: Backend/AI Assistant/Agent cancellation
+    file: .agents/outputs/bugs/BUG-100.md
+    created: 2026-11-05
+    updated: 2026-11-05
+    related_issue: Unknown
+  - id: BUG-099
+    title: Hủy lượt chat SSE trước khi nhận sessionId chưa được nối với lượt đang chạy
+    status: RESOLVED
+    severity: High
+    area: Backend/AI Assistant/SSE cancellation
+    file: .agents/outputs/bugs/BUG-099.md
+    created: 2026-11-05
+    updated: 2026-11-05
+    related_issue: Unknown
+  - id: BUG-098
+    title: AUTO có thể thực hiện thao tác rủi ro cao mà không xác nhận
+    status: RESOLVED
+    severity: High
+    area: Backend/AI Assistant/Execution Mode
+    file: .agents/outputs/bugs/BUG-098.md
+    created: 2026-11-04
+    updated: 2026-11-04
+    related_issue: Unknown
+  - id: BUG-097
+    title: Bài live tạo index G3 không khởi tạo ngân sách và giới hạn thiếu embedding
+    status: RESOLVED
+    severity: Medium
+    area: Backend/AI/Live Evaluation/Knowledge Index
+    file: .agents/outputs/bugs/BUG-097.md
+    created: 2026-11-03
+    updated: 2026-11-03
+    related_issue: Unknown
+  - id: BUG-096
+    title: Thời hạn liên kết đặt lại mật khẩu trong kho tri thức không chính xác
+    status: RESOLVED
+    severity: Medium
+    area: Backend/Knowledge Base/Tài khoản/Khôi phục mật khẩu
+    file: .agents/outputs/bugs/BUG-096.md
+    created: 2026-11-03
+    updated: 2026-11-03
+    related_issue: Unknown
+  - id: BUG-086
+    title: Chatbot dùng timeout Gemini chung 60 giây vượt giới hạn 10 giây
+    status: RESOLVED
+    severity: Unknown
+    area: Backend/AI/Chatbot
+    file: .agents/outputs/bugs/BUG-086.md
+    created: 2026-10-24
+    updated: 2026-10-24
+    related_issue: 10
+  - id: BUG-094
+    title: Chatbox hiển thị Markdown của AI dưới dạng văn bản thuần
+    status: RESOLVED
+    severity: Medium
+    area: Frontend/AI Chatbox/Hiển thị phản hồi
+    file: .agents/outputs/bugs/BUG-094.md
+    created: 2026-11-01
+    updated: 2026-11-01
+    related_issue: Unknown
+  - id: BUG-092
+    title: Telemetry từ chối model Gemini 3.5 Flash-Lite hợp lệ
+    status: RESOLVED
+    severity: Medium
+    area: Backend/AI telemetry/persistence
+    file: .agents/outputs/bugs/BUG-092.md
+    created: 2026-10-31
+    updated: 2026-10-31
+    related_issue: Unknown
+  - id: BUG-091
+    title: Chat báo chuyển trang dù công cụ điều hướng thất bại
+    status: RESOLVED
+    severity: High
+    area: Backend/AI Assistant/Điều hướng
+    file: .agents/outputs/bugs/BUG-091.md
+    created: 2026-10-31
+    updated: 2026-10-31
+    related_issue: Unknown
+  - id: BUG-090
+    title: Dữ liệu demo tạo gói Pro với quota token bằng 0
+    status: RESOLVED
+    severity: Medium
+    area: Backend/AI quota/Demo seed
+    file: .agents/outputs/bugs/BUG-090.md
+    created: 2026-10-31
+    updated: 2026-10-31
+    related_issue: Unknown
+  - id: BUG-089
+    title: Regex model ID chặn mọi thao tác lưu cấu hình AI
+    status: RECORDED
+    severity: Unknown
+    area: Backend/Admin AI configuration/API validation
+    file: .agents/outputs/bugs/BUG-089.md
+    created: 2026-10-31
+    updated: 2026-10-31
+    related_issue: 212
+  - id: BUG-088
+    title: Form cấu hình model cho phép bỏ quyền của model mặc định rồi gửi cấu hình không hợp lệ
+    status: RECORDED
+    severity: Unknown
+    area: Frontend/Backend/Admin AI configuration
+    file: .agents/outputs/bugs/BUG-088.md
+    created: 2026-10-31
+    updated: 2026-10-31
+    related_issue: 212
+  - id: BUG-087
+    title: Hướng dẫn Frontend ghi trang quản lý người dùng vẫn là bản minh họa
+    status: RESOLVED
+    severity: Unknown
+    area: Frontend/Documentation/Admin user management
+    file: .agents/outputs/bugs/BUG-087.md
+    created: 2026-10-31
+    updated: 2026-10-31
+    related_issue: 212
+  - id: BUG-095
+    title: Quyền gói AI soạn công thức chưa thống nhất giữa SRS và API
+    status: RECORDED
+    severity: Unknown
+    area: Backend/AI/Recipe assistance/Feature entitlement
+    file: .agents/outputs/bugs/BUG-095.md
+    created: 2026-10-30
+    updated: 2026-10-30
+    related_issue: Unknown
+  - id: BUG-085
+    title: Thông báo nâng gói AI chưa chỉ rõ gói tối thiểu
+    status: RESOLVED
+    severity: Unknown
+    area: Frontend/AI/Subscription upgrade
+    file: .agents/outputs/bugs/BUG-085.md
+    created: 2026-10-29
+    updated: 2026-10-29
+    related_issue: 16
+  - id: BUG-084
+    title: Chatbot chuyển yêu cầu lập thực đơn tuần tới AI mà chưa kiểm tra quyền gói
+    status: RESOLVED
+    severity: High
+    area: Backend/AI/Feature Entitlement và ranh giới Chatbot
+    file: .agents/outputs/bugs/BUG-084.md
+    created: 2026-10-27
+    updated: 2026-10-27
+    related_issue: 16
+  - id: BUG-083
+    title: Chatbot bỏ sót yêu cầu tìm món ở câu hỏi tiếp và suy diễn sai khi thiếu danh
+      mục
+    status: RESOLVED
+    severity: Medium
+    area: Backend/Recipe/AI chat và ngữ cảnh hội thoại
+    file: .agents/outputs/bugs/BUG-083.md
+    created: 2026-10-25
+    updated: 2026-10-27
+    related_issue: 16
+  - id: BUG-082
+    title: Adapter AI soạn bài chấp nhận phản hồi chưa hoàn tất của provider
+    status: RESOLVED
+    severity: Medium
+    area: Backend/AI/Recipe assistance
+    file: .agents/outputs/bugs/BUG-082.md
+    created: 2026-10-25
+    updated: 2026-10-25
+    related_issue: 16
+  - id: BUG-081
+    title: Công thức xuất hiện trùng giữa gợi ý AI và danh sách liên quan
+    status: RESOLVED
+    severity: Unknown
+    area: Frontend/Recipe/Related recipes
+    file: .agents/outputs/bugs/BUG-081.md
+    created: 2026-10-29
+    updated: 2026-10-29
+    related_issue: Unknown
+  - id: BUG-080
+    title: Tạo đơn payOS chưa commit khiến mất dấu giao dịch khi lỗi hoặc webhook đến
+      sớm
+    status: RESOLVED
+    severity: High
+    area: Backend/Subscription/payOS
+    file: .agents/outputs/bugs/BUG-080.md
+    created: 2026-10-29
+    updated: 2026-10-29
+    related_issue: Unknown
+  - id: BUG-079
+    title: Hướng dẫn nấu AI phát sự kiện thiếu token metadata
+    status: RESOLVED
+    severity: High
+    area: Backend/FR-34 và FR-11
+    file: .agents/outputs/bugs/BUG-079.md
+    created: 2026-10-28
+    updated: 2026-10-28
+    related_issue: 17
+  - id: BUG-078
+    title: Hàng đợi RAM làm mất telemetry khi ghi SQL lỗi hoặc queue đầy
+    status: RESOLVED
+    severity: High
+    area: Backend/AI telemetry
+    file: .agents/outputs/bugs/BUG-078.md
+    created: 2026-10-28
+    updated: 2026-10-28
+    related_issue: 17
+  - id: BUG-077
+    title: Modal soạn công thức gắn nhãn AI sinh nội dung tại trình duyệt mà không kiểm
+      tra gói
+    status: RECORDED
+    severity: High
+    area: Frontend/Recipe/AI entitlement
+    file: .agents/outputs/bugs/BUG-077.md
+    created: 2026-10-25
+    updated: 2026-10-29
+    related_issue: 16
+  - id: BUG-076
+    title: Log DEBUG của Spring có thể chứa câu hỏi và câu trả lời chatbot
+    status: RESOLVED
+    severity: Medium
+    area: Backend/AI/Privacy/Logging
+    file: .agents/outputs/bugs/BUG-076.md
+    created: 2026-10-23
+    updated: 2026-10-27
+    related_issue: 16, 17
+  - id: BUG-075
+    title: Phản hồi Chatbot bị cắt trả sai mã lỗi so với hợp đồng API
+    status: RESOLVED
+    severity: Medium
+    area: Backend/AI và Recipe chat API
+    file: .agents/outputs/bugs/BUG-075.md
+    created: 2026-10-22
+    updated: 2026-10-27
+    related_issue: 16
+  - id: BUG-074
+    title: API hiển thị gói chưa tới ngày hiệu lực là đang hoạt động
+    status: RESOLVED
+    severity: Medium
+    area: Backend/Subscription và Frontend/Gói AI
+    file: .agents/outputs/bugs/BUG-074.md
+    created: 2026-10-22
+    updated: 2026-10-27
+    related_issue: 16
+  - id: BUG-073
+    title: Log lỗi Chatbot làm mất nguyên nhân lỗi Gemini
+    status: RESOLVED
+    severity: Medium
+    area: Backend/AI observability
+    file: .agents/outputs/bugs/BUG-073.md
+    created: 2026-10-22
+    updated: 2026-10-27
+    related_issue: 16
+  - id: BUG-072
+    title: Câu trả lời dài làm câu hỏi tiếp theo của Chatbot bị từ chối
+    status: RESOLVED
+    severity: Medium
+    area: Backend/Recipe chat DTO và Frontend/Chatbot
+    file: .agents/outputs/bugs/BUG-072.md
+    created: 2026-10-22
+    updated: 2026-10-27
+    related_issue: 16
+  - id: BUG-071
+    title: Retry Gemini kéo dài quá timeout và khiến Chatbot thường xuyên báo lỗi
+    status: RESOLVED
+    severity: High
+    area: Backend/AI SDK và Frontend/Chatbot
+    file: .agents/outputs/bugs/BUG-071.md
+    created: 2026-10-22
+    updated: 2026-10-27
+    related_issue: 16
+  - id: BUG-070
+    title: Tính năng AI yêu cầu Pro hướng dẫn nâng cấp sai gói
+    status: RESOLVED
+    severity: Medium
+    area: Backend/Subscription và Frontend/AI
+    file: .agents/outputs/bugs/BUG-070.md
+    created: 2026-10-22
+    updated: 2026-10-27
+    related_issue: 16
+  - id: BUG-069
+    title: Script kiểm chứng fixture không đọc danh sách recipe dạng JSON
+    status: RESOLVED
+    severity: Low
+    area: Database/Demo/Verification
+    file: .agents/outputs/bugs/BUG-069.md
+    created: 2026-10-29
+    updated: 2026-10-29
+    related_issue: Unknown
+  - id: BUG-068
+    title: Migration V26 lỗi khi tạo ràng buộc cho cột nguồn quy đổi
+    status: TRACKING
+    severity: Low
+    area: Backend/Database/Flyway
+    file: .agents/outputs/bugs/BUG-068.md
+    created: 2026-10-27
+    updated: 2026-10-27
+    related_issue: Unknown
+  - id: BUG-067
+    title: Form tạo công thức cho chọn đơn vị chưa quy đổi được cho nguyên liệu
+    status: TRACKING
+    severity: Low
+    area: Frontend/Recipe ingredient units
+    file: .agents/outputs/bugs/BUG-067.md
+    created: 2026-10-27
+    updated: 2026-10-27
+    related_issue: Unknown
+  - id: BUG-066
+    title: Chuyển món trong Lịch ăn đôi khi làm mất focus thay vì trả về tiêu đề "Lịch
+      ăn của bạn"
+    status: RECORDED
+    severity: Low
+    area: Frontend/Lịch ăn
+    file: .agents/outputs/bugs/BUG-066.md
+    created: 2026-10-19
+    updated: 2026-10-19
+    related_issue: 38
+  - id: BUG-065
+    title: OpenAPI báo sai mã thành công khi gửi báo cáo công thức
+    status: RECORDED
+    severity: Unknown
+    area: Backend/Recipe Report/OpenAPI
+    file: .agents/outputs/bugs/BUG-065.md
+    created: 2026-10-25
+    updated: 2026-10-25
+    related_issue: 187
+  - id: BUG-064
+    title: Khám phá bỏ qua nguyên liệu được chuyển từ danh mục hoặc trang chi tiết
+    status: RESOLVED
+    severity: Unknown
+    area: Frontend/Ingredient discovery
+    file: .agents/outputs/bugs/BUG-064.md
+    created: 2026-10-23
+    updated: 2026-10-23
+    related_issue: Unknown
+  - id: BUG-063
+    title: Thêm công thức vào đi chợ trả 400 khi một nguyên liệu có nhiều đơn vị
+    status: RESOLVED
+    severity: Unknown
+    area: Frontend/Shopping recipe selection
+    file: .agents/outputs/bugs/BUG-063.md
+    created: 2026-10-23
+    updated: 2026-10-23
+    related_issue: Unknown
+  - id: BUG-062
+    title: Khám phá ẩn huy hiệu tỷ lệ Like và nhãn Mới trên thẻ công thức
+    status: RESOLVED
+    severity: Unknown
+    area: Frontend/Explore/Recipe card
+    file: .agents/outputs/bugs/BUG-062.md
+    created: 2026-10-23
+    updated: 2026-10-23
+    related_issue: Unknown
+  - id: BUG-061
+    title: Dependency follow-redirects trong lockfile có cảnh báo bảo mật mức cao
+    status: RECORDED
+    severity: High
+    area: Frontend/Dependencies
+    file: .agents/outputs/bugs/BUG-061.md
+    created: 2026-10-23
+    updated: 2026-10-23
+    related_issue: Unknown
+  - id: BUG-060
+    title: Snapshot OpenAPI thiếu API hướng dẫn nấu đã có trên develop
+    status: RECORDED
+    severity: Unknown
+    area: Backend/AI/OpenAPI
+    file: .agents/outputs/bugs/BUG-060.md
+    created: 2026-10-23
+    updated: 2026-10-23
+    related_issue: Unknown
+  - id: BUG-059
+    title: Thêm nguyên liệu từ 0 giờ đến 7 giờ sáng (giờ Việt Nam) bị từ chối vì ngày
+      tham khảo mặc định "ở tương lai"
+    status: RESOLVED
+    severity: Medium
+    area: Frontend/Backend Quản trị danh mục nguyên liệu
+    file: .agents/outputs/bugs/BUG-059.md
+    created: 2026-10-16
+    updated: 2026-10-26
+    related_issue: 46
+  - id: BUG-058
+    title: Kiểm tra mã lỗi API không tương thích với kiểu TypeScript tùy chọn
+    status: RESOLVED
+    severity: Medium
+    area: Frontend/AI recipe planner
+    file: .agents/outputs/bugs/BUG-058.md
+    created: 2026-10-23
+    updated: 2026-10-23
+    related_issue: Unknown
+  - id: BUG-057
+    title: AI bị từ chối do nhận nhầm tên nguyên liệu trong thao tác nấu
+    status: RESOLVED
+    severity: Medium
+    area: Backend/Recipe/AI validation
+    file: .agents/outputs/bugs/BUG-057.md
+    created: 2026-10-23
+    updated: 2026-10-23
+    related_issue: Unknown
+  - id: BUG-056
+    title: Gemini cắt JSON hướng dẫn khi hết ngân sách token
+    status: RESOLVED
+    severity: Medium
+    area: Backend/AI/Gemini
+    file: .agents/outputs/bugs/BUG-056.md
+    created: 2026-10-23
+    updated: 2026-10-23
+    related_issue: Unknown
+  - id: BUG-055
+    title: Seed gia vị vẫn tắt tính dinh dưỡng theo quy tắc nguồn cũ
+    status: RESOLVED
+    severity: Medium
+    area: Database/Demo/Nutrition
+    file: .agents/outputs/bugs/BUG-055.md
+    created: 2026-10-22
+    updated: 2026-10-22
+    related_issue: Unknown
+  - id: BUG-054
+    title: Seed AI bỏ sót phép gán kẽm khiến nguyên liệu demo còn NULL
+    status: RESOLVED
+    severity: Medium
+    area: Database/Demo/Flyway
+    file: .agents/outputs/bugs/BUG-054.md
+    created: 2026-10-22
+    updated: 2026-10-22
+    related_issue: Unknown
+  - id: BUG-053
+    title: Tìm nguyên liệu có dấu tiếng Việt trả rỗng dù có dữ liệu
+    status: RESOLVED
+    severity: Medium
+    area: Backend/Nutrition/SQL Server search
+    file: .agents/outputs/bugs/BUG-053.md
+    created: 2026-10-20
+    updated: 2026-10-21
+    related_issue: Unknown
+  - id: BUG-052
+    title: Guest bị chặn khi đọc thống kê công thức công khai của tác giả
+    status: RESOLVED
+    severity: Medium
+    area: Backend/Security/Public profile
+    file: .agents/outputs/bugs/BUG-052.md
+    created: 2026-10-20
+    updated: 2026-10-21
+    related_issue: Unknown
+  - id: BUG-051
+    title: Thời gian tạo đơn và thanh toán dùng hai múi giờ khác nhau
+    status: RESOLVED
+    severity: Medium
+    area: Backend/Frontend/Subscription
+    file: .agents/outputs/bugs/BUG-051.md
+    created: 2026-10-20
+    updated: 2026-10-20
+    related_issue: 142
+  - id: BUG-050
+    title: Hostname của healthcheck làm lệch server URL trong OpenAPI
+    status: TRACKING
+    severity: Medium
+    area: Docker/Backend/OpenAPI
+    file: .agents/outputs/bugs/BUG-050.md
+    created: 2026-10-17
+    updated: '2026-10-20'
+    related_issue: 142
+  - id: BUG-049
+    title: Webhook chấp nhận chữ ký thử khi thiếu cấu hình payOS
+    status: TRACKING
+    severity: High
+    area: Backend/Payment/Security
+    file: .agents/outputs/bugs/BUG-049.md
+    created: 2026-10-17
+    updated: '2026-10-20'
+    related_issue: 142
+  - id: BUG-048
+    title: Thiếu cấu hình payOS vẫn dẫn tới thông báo thanh toán thành công
+    status: TRACKING
+    severity: High
+    area: Backend/Frontend/Payment
+    file: .agents/outputs/bugs/BUG-048.md
+    created: 2026-10-17
+    updated: '2026-10-20'
+    related_issue: 142
+  - id: BUG-047
+    title: Upload ảnh trả thành công bằng URL giả khi Azure chưa được cấu hình
+    status: RESOLVED
+    severity: Unknown
+    area: Backend/Frontend/Docker/Azure Storage
+    file: .agents/outputs/bugs/BUG-047.md
+    created: 2026-10-19
+    updated: 2026-10-19
+    related_issue: 158
+  - id: BUG-040
+    title: Seed bật hỗ trợ tính dinh dưỡng cho số liệu minh họa
+    status: RECORDED
+    severity: Unknown
+    area: Backend/Database demo seed
+    file: .agents/outputs/bugs/BUG-040.md
+    created: 2026-10-20
+    updated: 2026-10-20
+    related_issue: Unknown
+  - id: BUG-039
+    title: Bình luận coi công thức không còn công khai là danh sách rỗng
+    status: RECORDED
+    severity: Unknown
+    area: Frontend/RecipeComments
+    file: .agents/outputs/bugs/BUG-039.md
+    created: 2026-10-19
+    updated: 2026-10-19
+    related_issue: Unknown
+  - id: BUG-038
+    title: Footer che thao tác gửi lại email trên biểu mẫu đăng ký
+    status: RESOLVED
+    severity: Unknown
+    area: Frontend/Auth
+    file: .agents/outputs/bugs/BUG-038.md
+    created: 2026-10-18
+    updated: 2026-10-18
+    related_issue: Unknown
+  - id: BUG-037
+    title: Nhãn thực vật hiển thị cố định cho mọi loại ăn chay
+    status: RESOLVED
+    severity: Unknown
+    area: Frontend/Recipe Detail
+    file: .agents/outputs/bugs/BUG-037.md
+    created: 2026-10-18
+    updated: 2026-10-18
+    related_issue: Unknown
+  - id: BUG-036
+    title: Giao diện quản trị dùng dữ liệu mẫu nhưng hiển thị như chức năng đã hoạt
+      động
+    status: RESOLVED
+    severity: Unknown
+    area: Frontend/Admin prototype
+    file: .agents/outputs/bugs/BUG-036.md
+    created: 2026-10-18
+    updated: 2026-10-18
+    related_issue: Unknown
+  - id: BUG-035
+    title: OpenAPI lượt xem mô tả sai schema phản hồi lỗi
+    status: RESOLVED
+    severity: Medium
+    area: Backend/Recipe Views/OpenAPI
+    file: .agents/outputs/bugs/BUG-035.md
+    created: 2026-10-15
+    updated: 2026-10-16
+    related_issue: 57
+  - id: BUG-034
+    title: Ghi nhận lượt xem trả 503 vì lấy khóa trước khi transaction SQL được kích
+      hoạt
+    status: RESOLVED
+    severity: High
+    area: Backend/Ghi nhận lượt xem
+    file: .agents/outputs/bugs/BUG-034.md
+    created: 2026-10-12
+    updated: 2026-10-16
+    related_issue: 57
+  - id: BUG-033
+    title: Sắp xếp Xem nhiều nhất tính cả lượt xem có thời gian tương lai
+    status: RESOLVED
+    severity: Medium
+    area: Backend/Thống kê lượt xem
+    file: .agents/outputs/bugs/BUG-033.md
+    created: 2026-10-11
+    updated: 2026-10-16
+    related_issue: 57
+  - id: BUG-032
+    title: Administrator dùng chức năng chỉ dành cho Member nhận mã lỗi chỉnh sửa công
+      thức
+    status: RECORDED
+    severity: Low
+    area: Backend/Auth
+    file: .agents/outputs/bugs/BUG-032.md
+    created: 2026-10-11
+    updated: 2026-10-15
+    related_issue: Unknown
+  - id: BUG-031
+    title: API danh sách và chi tiết công thức trả tỷ lệ Like chưa làm tròn theo FR-57
+    status: RESOLVED
+    severity: Medium
+    area: Backend/Thống kê bình chọn công thức
+    file: .agents/outputs/bugs/BUG-031.md
+    created: 2026-10-11
+    updated: 2026-10-15
+    related_issue: 56
+  - id: BUG-030
+    title: API bình chọn trả 500 khi recipeId không dương
+    status: RESOLVED
+    severity: Medium
+    area: Backend/Validation API bình chọn
+    file: .agents/outputs/bugs/BUG-030.md
+    created: 2026-10-11
+    updated: 2026-10-15
+    related_issue: 56
+  - id: BUG-029
+    title: Schema bình chọn không chấp nhận currentReaction null dù API trả giá trị
+      này
+    status: RECORDED
+    severity: Medium
+    area: Backend/Recipe Reaction/OpenAPI
+    file: .agents/outputs/bugs/BUG-029.md
+    created: 2026-10-15
+    updated: 2026-10-15
+    related_issue: 56
+  - id: BUG-028
+    title: Workflow triển khai FR còn ghi ngưỡng coverage cũ
+    status: RECORDED
+    severity: Medium
+    area: Quy trình agent/Quality gate
+    file: .agents/outputs/bugs/BUG-028.md
+    created: 2026-10-11
+    updated: 2026-10-15
+    related_issue: Unknown
+  - id: BUG-027
+    title: CI không tải ảnh Git LFS làm kiểm thử landing thất bại
+    status: RESOLVED
+    severity: Unknown
+    area: Frontend/CI/Git LFS
+    file: .agents/outputs/bugs/BUG-027.md
+    created: 2026-10-12
+    updated: 2026-10-14
+    related_issue: Unknown
+  - id: BUG-026
+    title: Schema OpenAPI của nguyên liệu và media trong công thức bị trùng tên, mô
+      tả sai response thật
+    status: RECORDED
+    severity: Medium
+    area: Backend/Recipe/API
+    file: .agents/outputs/bugs/BUG-026.md
+    created: 2026-10-13
+    updated: 2026-10-13
+    related_issue: 45
+  - id: BUG-025
+    title: CI không tải font Git LFS cho chức năng xuất lịch PDF
+    status: RECORDED
+    severity: Medium
+    area: Frontend/CI/PDF
+    file: .agents/outputs/bugs/BUG-025.md
+    created: 2026-10-14
+    updated: 2026-10-14
+    related_issue: 38
+  - id: BUG-024
+    title: Schema OpenAPI của mục lịch ăn không cho phép các giá trị null thực tế
+    status: RESOLVED
+    severity: Medium
+    area: Backend/Meal Plan/API
+    file: .agents/outputs/bugs/BUG-024.md
+    created: 2026-10-13
+    updated: 2026-10-13
+    related_issue: 15
+  - id: BUG-023
+    title: Formatter oxfmt làm mất dấu phân cách trong type TypeScript viết một dòng
+    status: RECORDED
+    severity: Medium
+    area: Frontend/Tooling
+    file: .agents/outputs/bugs/BUG-023.md
+    created: 2026-10-13
+    updated: 2026-10-13
+    related_issue: 15
+  - id: BUG-022
+    title: Contract thanh toán FR-13 chưa khớp giữa Backend, OpenAPI và Frontend
+    status: RECORDED
+    severity: Unknown
+    area: Backend/Frontend/Subscription
+    file: .agents/outputs/bugs/BUG-022.md
+    created: 2026-10-11
+    updated: 2026-10-17
+    related_issue: 19
+  - id: BUG-021
+    title: Expert khác hoặc Administrator thay, xóa được ảnh của Recipe Post không thuộc
+      mình
+    status: RESOLVED
+    severity: High
+    area: Backend/Recipe Media
+    file: .agents/outputs/bugs/BUG-021.md
+    created: 2026-10-10
+    updated: 2026-10-11
+    related_issue: 11
+  - id: BUG-020
+    title: Frontend đọc sai trường kết quả khi tải ảnh công thức lên
+    status: RECORDED
+    severity: High
+    area: Frontend/Recipe Media
+    file: .agents/outputs/bugs/BUG-020.md
+    created: 2026-10-11
+    updated: 2026-10-11
+    related_issue: 117
+  - id: BUG-019
+    title: Giới hạn multipart mặc định 1 MB chặn ảnh công thức từ 1 MB tới 5 MB
+    status: RESOLVED
+    severity: Medium
+    area: Backend/Cấu hình tải tệp
+    file: .agents/outputs/bugs/BUG-019.md
+    created: 2026-10-11
+    updated: 2026-10-11
+    related_issue: 29
+  - id: BUG-018
+    title: Thay danh sách ảnh của Recipe Post đã có ảnh luôn trả 500
+    status: RESOLVED
+    severity: Medium
+    area: Backend/Recipe Media
+    file: .agents/outputs/bugs/BUG-018.md
+    created: 2026-10-11
+    updated: 2026-10-11
+    related_issue: 11
+  - id: BUG-017
+    title: Lịch ăn dùng thông báo bài bị tác giả xóa thay cho trạng thái không khả dụng
+    status: RECORDED
+    severity: Low
+    area: Frontend/Lịch ăn
+    file: .agents/outputs/bugs/BUG-017.md
+    created: 2026-10-11
+    updated: 2026-10-11
+    related_issue: 26
+  - id: BUG-016
+    title: API hồ sơ dinh dưỡng trả 500 thay cho lỗi nghiệp vụ 400/403
+    status: RECORDED
+    severity: Medium
+    area: Backend/Nutrition Profile
+    file: .agents/outputs/bugs/BUG-016.md
+    created: 2026-10-06
+    updated: 2026-10-10
+    related_issue: 78
+  - id: BUG-015
+    title: Bộ kiểm thử trong database/queries.sql dừng ở mã lý do báo cáo cũ
+    status: RECORDED
+    severity: Medium
+    area: Cơ sở dữ liệu/Kịch bản kiểm thử SQL
+    file: .agents/outputs/bugs/BUG-015.md
+    created: 2026-10-10
+    updated: 2026-10-10
+    related_issue: 31
+  - id: BUG-014
+    title: Integration test gửi báo cáo để sót Recipe Post trong SQL Server
+    status: RESOLVED
+    severity: Medium
+    area: Backend/Test cleanup
+    file: .agents/outputs/bugs/BUG-014.md
+    created: 2026-10-06
+    updated: 2026-10-06
+    related_issue: 31
+  - id: BUG-013
+    title: Backend chấp nhận link YouTube thiếu mã video
+    status: RECORDED
+    severity: Medium
+    area: Backend/Recipe validation
+    file: .agents/outputs/bugs/BUG-013.md
+    created: 2026-10-06
+    updated: 2026-10-06
+    related_issue: Unknown
+  - id: BUG-012
+    title: Schema báo cáo lưu trạng thái và mã lý do lỗi thời
+    status: RESOLVED
+    severity: Medium
+    area: Backend/Cơ sở dữ liệu báo cáo
+    file: .agents/outputs/bugs/BUG-012.md
+    created: 2026-10-06
+    updated: 2026-10-06
+    related_issue: 31
+  - id: BUG-011
+    title: Nút Stop của IntelliJ không truyền env file cho Docker Compose
+    status: RECORDED
+    severity: Medium
+    area: Development/IntelliJ Docker
+    file: .agents/outputs/bugs/BUG-011.md
+    created: 2026-10-05
+    updated: 2026-10-05
+    related_issue: Unknown
+  - id: BUG-010
+    title: Cấu hình local lưu mật khẩu SQL Server dạng plaintext
+    status: RECORDED
+    severity: High
+    area: Backend/Configuration Security
+    file: .agents/outputs/bugs/BUG-010.md
+    created: 2026-09-28
+    updated: 2026-09-28
+    related_issue: Unknown
+  - id: BUG-009
+    title: Seed Docker lỗi do QUOTED_IDENTIFIER tắt
+    status: RESOLVED
+    severity: Medium
+    area: Backend/Database seed
+    file: .agents/outputs/bugs/BUG-009.md
+    created: 2026-10-03
+    updated: 2026-10-03
+    related_issue: Unknown
+  - id: BUG-008
+    title: Hướng dẫn Frontend mô tả sai cách dùng hồ sơ dinh dưỡng
+    status: RECORDED
+    severity: Low
+    area: Tài liệu/Frontend
+    file: .agents/outputs/bugs/BUG-008.md
+    created: 2026-10-01
+    updated: 2026-10-01
+    related_issue: 78
+  - id: BUG-007
+    title: Migration đồng thuận dinh dưỡng lỗi trên SQL Server mới
+    status: TRACKING
+    severity: High
+    area: Backend/Database migration
+    file: .agents/outputs/bugs/BUG-007.md
+    created: 2026-10-01
+    updated: 2026-10-01
+    related_issue: 78
+  - id: BUG-006
+    title: Mục Nhánh làm việc bị gán sai trong một số GitHub Issue
+    status: RESOLVED
+    severity: High
+    area: GitHub Issue/Phân công nhánh
+    file: .agents/outputs/bugs/BUG-006.md
+    created: 2026-09-28
+    updated: 2026-09-28
+    related_issue: 64, 68
+  - id: BUG-005
+    title: Frontend vẫn dùng đánh giá sao thay cho Like/Dislike của FR-57
+    status: RECORDED
+    severity: High
+    area: Frontend/Recipe Discovery và Recipe Detail
+    file: .agents/outputs/bugs/BUG-005.md
+    created: 2026-09-27
+    updated: 2026-09-27
+    related_issue: 56
+  - id: BUG-004
+    title: FR-03 chưa thống nhất việc mật khẩu bắt buộc có số
+    status: RESOLVED
+    severity: Medium
+    area: Documentation/Authentication
+    file: .agents/outputs/bugs/BUG-004.md
+    created: 2026-09-22
+    updated: 2026-09-22
+    related_issue: Unknown
+  - id: BUG-003
+    title: Nhóm lý do báo cáo công thức chưa thống nhất giữa SRS gốc và FR-27
+    status: RECORDED
+    severity: Medium
+    area: Documentation/Requirements
+    file: .agents/outputs/bugs/BUG-003.md
+    created: 2026-09-21
+    updated: 2026-09-21
+    related_issue: Unknown
+  - id: BUG-002
+    title: Bảng dinh dưỡng công thức dùng 8 chỉ tiêu tĩnh, chưa tính đủ 9 chỉ tiêu
+    status: RECORDED
+    severity: Medium
+    area: Frontend/Recipe Detail
+    file: .agents/outputs/bugs/BUG-002.md
+    created: 2026-09-21
+    updated: 2026-09-21
+    related_issue: Unknown
+  - id: BUG-001
+    title: Tài liệu database ghi chưa có ERD dù sơ đồ đã tồn tại
+    status: RECORDED
+    severity: Medium
+    area: Documentation/Database
+    file: .agents/outputs/bugs/BUG-001.md
+    created: 2026-09-20
+    updated: 2026-09-21
+    related_issue: Unknown

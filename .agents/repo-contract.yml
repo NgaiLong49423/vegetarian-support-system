@@ -61,6 +61,135 @@ reading_policy:
   auto_inventory_all_contents: false
   auto_register_unknown_files: false
   auto_delete_unknown_files: false
+diagram_artifact_protection:
+  path: docs/diagrams/
+  agent_default_access: read_only
+  prohibited_without_explicit_current_task_authorization: [create, edit, rename, delete, regenerate, export]
+  authorization_requirement: user_must_name_diagram_work_and_affected_artifact
+environment_configuration_policy:
+  secret_categories: [passwords, api_keys, access_tokens, refresh_tokens, jwt_signing_secrets, oauth_client_secrets, cloud_storage_keys, private_keys, service_credentials]
+  prohibited_locations: [source_code, tracked_configuration, env_example, documentation, test_fixtures, scripts, comments, agent_reports]
+  approved_sources: [environment_variables, approved_provider_agnostic_secret_management]
+  environment_dependent_configuration:
+    rule: externalize_only_when_configuration_legitimately_varies_between_environments
+    examples: [database_urls, service_urls, frontend_backend_origins, deployment_ports, external_service_endpoints]
+  stable_configuration:
+    rule: keep_directly_in_application_configuration_when_non_secret_and_stable_across_environments
+    do_not_externalize_merely_for_externalization: true
+    examples: [spring.application.name, spring.jpa.open-in-view]
+  env_file_policy:
+    local_files: [.env, .env.*]
+    local_files_must_be_untracked_and_ignored: true
+    tracked_contract_file: .env.example
+    tracked_contract_must_not_contain_real_credentials: true
+    matching_example_must_cover_all_local_env_variable_names: true
+    sync_matching_example_when_local_env_variable_is: [added, removed, renamed]
+    matching_example_values_must_be_safe_placeholders: true
+    matching_example_scope: same_component_as_local_env
+    inspect_existing_env_files_and_tracked_templates_before_gitignore_change: true
+    avoid_duplicate_example_contracts_without_repository_evidence: true
+  configuration_placement:
+    rule: place_configuration_with_the_component_that_consumes_it
+    repository_root_environment_files: repository_wide_tooling_only
+    backend_runtime_configuration_scope: app/mamxanh-backend/
+    frontend_runtime_configuration_scope: app/mamxanh-frontend/
+    root_environment_files_must_not_be_application_runtime_catch_all: true
+    identify_runtime_consumer_before_adding_or_moving_variable: true
+  trackable_configuration_files:
+    rule: configuration_files_may_be_tracked_when_they_contain_stable_non_secret_settings_and_supported_environment_variable_placeholders
+    real_secret_and_local_runtime_values: must_remain_outside_git
+    preserve_stable_non_secret_settings_directly: true
+    before_tracking_existing_local_configuration: inspect_for_real_values_and_sanitize_when_needed
+    do_not_unignore_or_commit_unsanitized_local_configuration: true
+  frontend_public_environment:
+    rule: all_client_exposed_environment_variables_are_public_after_frontend_build
+    vite_default_public_prefixes: [VITE_]
+    include_prefixes_configured_through: envPrefix
+    secrets_forbidden_in_client_exposed_variables: true
+    secret_requiring_operations: backend_only
+  spring_boot_runtime_loading:
+    do_not_assume_dotenv_is_loaded_automatically: true
+    inspect_before_changing: [intellij_run_configurations, operating_system_environment, docker_or_compose, ci_cd, existing_configuration_loader, spring_profiles]
+    prohibited_without_repository_evidence_or_explicit_approval: [dotenv_dependency, configuration_framework, bootstrap_mechanism, runtime_dependency_for_dotenv]
+  configuration_duplication:
+    environment_variable_contract: .env.example
+    spring_profiles_are_not_replaced_by_env_example: true
+    retain_profile_files_with_meaningful_behavior: true
+    removal_or_consolidation_requires: evidence_of_placeholder_only_duplication_without_independent_purpose
+  rotation_reporting:
+    trigger: repository_evidence_of_real_credential_committed_or_exposed_through_tracked_history
+    required_report: ROTATION REQUIRED
+    report_fields: [credential_type, affected_file_or_location, reason]
+    never_reproduce_secret_value: true
+    prohibited_without_explicit_authorization: [revoke_credential, rotate_credential, rewrite_git_history, force_push, purge_repository_history]
+repository_local_codex_mcp:
+  config_path: .codex/config.toml
+  launcher: scripts/codex.ps1
+  local_env_file: .env
+  credentials:
+    stitch:
+      environment_variable: STITCH_API_KEY
+      header_name: X-Goog-Api-Key
+      secret_value_must_not_be_printed_or_logged: true
+  startup:
+    project_must_be_trusted: true
+    launcher_loads_env_for_codex_process_and_children: true
+    existing_desktop_or_connector_session_inherits_project_env: false
+    restart_through_launcher_after_env_or_config_changes: true
+  authentication_diagnostics:
+    distinguish_repository_local_mcp_from_platform_connector: true
+    platform_connector_auth_uses_repository_env_file: false
+    successful_read_only_project_list_confirms_access_only: true
+
+engineering_autonomy:
+  policy_reference: "CONTRIBUTING.md#engineering-autonomy-policy"
+  overrides_diagram_protection: false
+  local_schema_evolution:
+    allowed_autonomous: [add_columns_to_existing_table, local_constraints_and_indexes, implement_approved_baseline_foreign_keys, nullability_and_defaults_compatible_with_requirements]
+    requires_decision_issue_and_vote: [new_table_or_entity, drop_table, split_or_merge_table, new_or_changed_relationship_or_cardinality, cross_module_relation_redesign, breaking_data_type_change, database_engine_swap]
+    rule: new_append_only_flyway_migration_and_snapshot_sync
+    diagram_boundary: "docs/diagrams/ERD/ remains read-only under diagram_artifact_protection"
+  auxiliary_dependencies:
+    baseline_authority: "docs/architecture/TECHNOLOGY-STACK.md confirmed entries"
+    allowed_autonomous: [test_libraries, validation_and_mapping_utilities, helper_client_sdks, build_and_dev_tools]
+    requires_decision_issue_and_vote: [new_framework, orm_swap, auth_architecture_swap, message_broker, distributed_cache, database_driver_swap]
+    rule: declare_in_manifest_with_active_usage
+  api_design_evolution:
+    allowed_autonomous: [new_endpoints_in_scope, new_request_response_dtos, business_validations_and_error_codes]
+    documentation_rule: generated_openapi_is_runtime_contract; manual_yaml_is_planned_reference_during_migration; update_api_md_when_shared_integration_conventions_change
+    requires_coordination_and_approval: [delete_active_endpoint, rename_endpoint, change_http_method, remove_or_rename_response_fields, change_auth_model, change_error_envelope]
+pull_request_integration:
+  policy_authority: "CONTRIBUTING.md#develop-integration-baseline"
+  integration_baseline: develop
+  baseline_scope: [merged_code, merged_documentation, merged_migrations, merged_common_infrastructure]
+  baseline_advances_when: content_is_actually_merged_into_develop
+  unmerged_work_is_baseline: false
+  explicit_dependency_still_applies: [github_issue, owner_or_tech_lead, requirement, repository_policy, confirmed_integration_dependency]
+  merge_order_basis: current_repository_merge_gates_not_issue_or_pr_order_or_creation_time
+  synchronization_triggers: [preparing_ready_for_review, before_merge_after_relevant_baseline_change, owner_requested]
+  continuous_sync_for_unrelated_commits: false
+  before_integration: [sync_current_develop_when_relevant, resolve_git_conflicts_on_feature_branch, inspect_semantic_conflicts, reuse_or_adapt_merged_common_infrastructure, check_flyway_history_and_versions_when_applicable, rerun_scope_relevant_verification]
+  conflict_resolution:
+    semantic_conflict_inspection_required_even_without_git_conflict: true
+    blind_whole_file_ours_theirs_selection_allowed: false
+    unclear_semantic_intent: stop_and_escalate_to_owner_or_reviewer
+  flyway:
+    merged_migration_version_and_content_immutable: true
+    unmerged_collision: use_next_available_version_after_sync
+    follow_up_changes: append_only_migration
+  verification:
+    rerun_after_synchronization: true
+    scope_and_repository_rules_determine_checks: true
+    required_checks_authority: "CONTRIBUTING.md#develop-required-checks"
+    required_ci_job_contexts: [Frontend, Backend, Docker Development, Sonar]
+    required_codeql_contexts: ["Analyze (javascript-typescript)", "Analyze (java-kotlin)", "Analyze (actions)"]
+    frontend_coverage_minimum_percent: {lines: 60, statements: 60, functions: 60, branches: 60}
+    backend_jacoco: {element: BUNDLE, counter: LINE, value: COVEREDRATIO, minimum: 0.80}
+    lowering_thresholds_or_excluding_production_to_pass: forbidden
+    sonar: reads_reports_after_artifact_download_and_waits_for_quality_gate
+    github_merge_enforcement: requires_external_required_check_ruleset_and_strict_up_to_date_configuration
+    ruleset_changes: separate_owner_approval_required
+    ai_review: advisory_not_required_status_check
 progress:
   source: GitHub Issues and Projects
   evidence: linked Pull Requests
@@ -80,6 +209,7 @@ agent_paths:
   eval_runs: .agents/evals/runs/
   scripts: .agents/scripts/
   requested_outputs: .agents/outputs/<task>/
+  bug_records: .agents/outputs/bugs/
   automatic_reports: false
 quality_loops:
   evaluator_optimizer_workflow: .agents/workflows/evaluator-optimizer.md
@@ -100,6 +230,7 @@ canonical_docs:
   non_functional_requirements: docs/requirements/srs/NON-FUNCTIONAL-REQUIREMENTS.md
   architecture: docs/architecture/ARCHITECTURE.md
   technology_stack: docs/architecture/TECHNOLOGY-STACK.md
+  backend_package_structure: docs/architecture/BACKEND-PACKAGE-STRUCTURE-PROPOSAL.md
   test_strategy: docs/testing/TEST-STRATEGY.md
   contribution_rules: CONTRIBUTING.md
   workflow: docs/decisions/001-team-workflow.md
@@ -109,13 +240,36 @@ canonical_docs:
   labels: .github/labels.yml
 database_state:
   schema_snapshot: database/schema.sql
-  status: empty_placeholder_not_approved_schema
-  migration_owner: backend_flyway_when_scaffolded
+  status: implemented_baseline_synced_with_flyway
+  migration_owner: backend_flyway
+requirements_baseline:
+  version: v2.0.0
+  scope_rule: current_srs_registry_presence_means_implementation_scope
+  history: docs/archive/requirements/v1/
+  acceptance_criteria_owner: docs/requirements/srs/FUNCTIONAL-REQUIREMENTS.md
+  use_case_owner: docs/requirements/use-cases/
+document_metadata_policy:
+  authority: docs/README.md
+  classify_before_action: true
+  category_a:
+    purpose: presentation_and_reader_facing
+    management_header: excluded
+    document_version_bump: not_required
+    history_sources: [git_history, pull_requests, document_register]
+  category_b:
+    purpose: governed_authoritative_documents
+    fields: governed_by_authority_and_document_purpose
+  category_c:
+    purpose: machine_readable_and_agent_specific
+    functional_metadata: preserve
+  ambiguous_classification: retain_existing_metadata_and_report
+  protected_artifacts: obey_diagram_artifact_protection
+
 doc_sync_rules:
   - when: requirements_change
     check: [docs/requirements/SRS.md, docs/requirements/srs/FUNCTIONAL-REQUIREMENTS.md, docs/requirements/srs/BUSINESS-RULES.md, docs/requirements/srs/NON-FUNCTIONAL-REQUIREMENTS.md, docs/requirements/PRD.md, docs/architecture/ARCHITECTURE.md, docs/testing/TEST-STRATEGY.md, README.md, CHANGELOG.md]
   - when: architecture_or_technology_changes
-    check: [docs/architecture/ARCHITECTURE.md, docs/architecture/TECHNOLOGY-STACK.md, docs/requirements/SRS.md, docs/README.md, README.md]
+    check: [docs/architecture/ARCHITECTURE.md, docs/architecture/TECHNOLOGY-STACK.md, docs/architecture/BACKEND-PACKAGE-STRUCTURE-PROPOSAL.md, docs/requirements/SRS.md, docs/README.md, README.md]
   - when: test_strategy_changes
     check: [docs/testing/TEST-STRATEGY.md, docs/requirements/SRS.md, CONTRIBUTING.md]
   - when: layout_or_agent_policy_changes
@@ -123,6 +277,6 @@ doc_sync_rules:
   - when: workflow_changes
     check: [CONTRIBUTING.md, docs/decisions/001-team-workflow.md, docs/decisions/002-five-member-team-operating-agreement.md, .github/pull_request_template.md]
   - when: database_changes
-    check: [database/README.md, database/schema.sql, app/backend/, docs/diagrams/ERD/]
+    check: [database/README.md, database/schema.sql, app/mamxanh-backend/, docs/diagrams/ERD/]
   - when: labels_change
     check: [.github/labels.yml, .github/ISSUE_TEMPLATE/]

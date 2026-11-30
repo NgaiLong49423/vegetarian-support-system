@@ -21,7 +21,9 @@ Thumbs.db
 
 # Environment files
 .env
-application-local.properties
+.env.*
+!.env.example
+!.env.docker.example
 
 # Maven wrapper generated files
 .mvn/wrapper/maven-wrapper.jar
@@ -33,7 +35,11 @@ __pycache__/
 .pytest_cache/
 
 # AI Agent runtime and evaluation outputs
-.agents/outputs/
+.agents/outputs/*
+!.agents/outputs/bugs/
+.agents/outputs/bugs/*
+!.agents/outputs/bugs/bugs-metadata.yaml
+!.agents/outputs/bugs/BUG-*.md
 .agents/evals/promptfoo/workspaces/
 active_run.json
 recorded-mutations.json
@@ -46,6 +52,10 @@ promptfoo-output*
 
 # Pinned evaluation dependencies
 node_modules/
+
+# Test and coverage artifacts
+test-results/
+playwright-report/
 
 # Draw.io temporary and backup files
 .$*.bkp

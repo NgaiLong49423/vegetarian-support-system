@@ -185,6 +185,8 @@ Report it when, for example:
 
 ### 9. Metadata and Changelog Policy Are Specialized Concerns
 
+Classify first using `docs/README.md`: Category A reader-facing documents do not require a management header or document-version bump; Category B follows its applicable governance; preserve Category C functional metadata. Do not report missing Category A headers as defects. Preserve ambiguous and protected artifacts until their status is resolved.
+
 Do not invent document version rules from this skill.
 
 If a dedicated metadata/versioning skill or repository policy exists, defer document version/status metadata interpretation to it.
